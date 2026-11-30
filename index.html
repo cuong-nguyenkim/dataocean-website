@@ -138,7 +138,7 @@
      "name": "Chi phí Data Ocean được tính như thế nào?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Quy mô gói xác định theo số domain dữ liệu cần kết nối và quản trị, không theo số node, dung lượng hay lượng truy vấn. Chi phí gồm license các ứng dụng quản trị của Data Ocean, dịch vụ triển khai theo mốc nghiệm thu và bảo trì hỗ trợ hằng năm; lớp hạ tầng dữ liệu dùng mã nguồn mở, không có phí license. Doanh nghiệp chọn mua vĩnh viễn hoặc thuê theo năm."
+      "text": "Chi phí xác định theo số domain dữ liệu cần kết nối và quản trị, không theo số node, dung lượng hay lượng truy vấn. Chi phí gồm license các ứng dụng quản trị của Data Ocean, dịch vụ triển khai theo mốc nghiệm thu và bảo trì hỗ trợ hằng năm; lớp hạ tầng dữ liệu dùng mã nguồn mở, không có phí license. Doanh nghiệp chọn mua vĩnh viễn hoặc thuê theo năm."
      }
     },
     {
@@ -382,22 +382,6 @@ ul,ol{margin:0;padding:0;list-style:none}
 .road-foot h4{font-size:1.08rem;color:var(--abyss)}
 .road-foot p{margin-top:8px;font-size:.97rem;color:#35405C}
 
-/* Gói triển khai */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--abyss)}
-.plan{padding:30px 32px 34px 0}
-.plan + .plan{padding-left:32px;border-left:1px solid var(--line)}
-.plan .size{font-family:var(--display);font-stretch:120%;font-weight:760;font-size:3rem;line-height:1;color:var(--signal)}
-.plan h3{margin-top:10px;font-size:1.26rem;color:var(--abyss)}
-.plan .scope{margin-top:6px;font-weight:600;color:var(--ink)}
-.plan p.txt{margin-top:12px;font-size:.96rem;color:#35405C}
-.discovery{margin-top:8px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;background:var(--foam);border-radius:12px;padding:32px 36px}
-.discovery h3{font-size:1.34rem;color:var(--abyss)}
-.discovery p{font-size:.98rem;color:#35405C}
-.discovery p + p{margin-top:10px}
-.own{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
-.own h4{font-size:1.06rem;color:var(--abyss)}
-.own p{margin-top:8px;font-size:.95rem;color:#35405C}
-
 /* Giới thiệu */
 .about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}
 .about h3{font-size:1.2rem;color:#fff}
@@ -430,7 +414,7 @@ footer{background:var(--trench);color:#B5C3E6;border-top:1px solid var(--line-de
 
 /* ---------- Màn hình hẹp ---------- */
 @media (max-width:1020px){
-  .hero-grid,.duo,.comply,.about,.contact,.discovery{grid-template-columns:minmax(0,1fr);gap:48px}
+  .hero-grid,.duo,.comply,.about,.contact{grid-template-columns:minmax(0,1fr);gap:48px}
   .nav-links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--foam);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 28px 16px}
   .nav-links.open{display:flex}
   .nav-links a{padding:12px 0;border-bottom:1px solid var(--line)}
@@ -444,12 +428,10 @@ footer{background:var(--trench);color:#B5C3E6;border-top:1px solid var(--line-de
   .five li + li{padding-left:0;border-left:0}
   .road{flex-direction:column;gap:22px}
   .phase .bar{height:auto;flex-direction:row;align-items:baseline;gap:16px}
-  .plans,.own,.road-foot,.split-note,.foot{grid-template-columns:minmax(0,1fr)}
-  .plan,.plan + .plan{padding:28px 0;border-left:0}
-  .plan + .plan{border-top:1px solid var(--line)}
+  .road-foot,.split-note,.foot{grid-template-columns:minmax(0,1fr)}
   .split-note div + div{border-left:0;border-top:1px solid var(--line-deep)}
   .foot nav{justify-content:flex-start}
-  .own,.road-foot{gap:28px}
+  .road-foot{gap:28px}
 }
 @media (max-width:720px){
   body{font-size:16px}
@@ -468,7 +450,6 @@ footer{background:var(--trench);color:#B5C3E6;border-top:1px solid var(--line-de
   .ledger td{padding:0;border:0}
   .ledger td + td{margin-top:8px}
   .ledger td:last-child::before{content:"Hệ quả: ";color:var(--slate);font-weight:400}
-  .discovery{padding:26px 22px}
   .card-contact{padding:24px 22px}
   .brand b{font-size:1.05rem}
   .nav .btn-small{display:none}
@@ -491,7 +472,6 @@ footer{background:var(--trench);color:#B5C3E6;border-top:1px solid var(--line-de
       <a href="#khac-biet">Khác biệt</a>
       <a href="#tuan-thu">Tuân thủ</a>
       <a href="#lo-trinh">Lộ trình</a>
-      <a href="#goi-trien-khai">Gói triển khai</a>
       <a href="#gioi-thieu">Giới thiệu</a>
       <a class="only-m" href="#lien-he">Liên hệ</a>
     </nav>
@@ -747,7 +727,7 @@ footer{background:var(--trench);color:#B5C3E6;border-top:1px solid var(--line-de
           <li>Giám sát và bằng chứng tuân thủ</li>
         </ol>
         <dl>
-          <div><dt>Gói tuân thủ dữ liệu Việt Nam (Core VN)</dt><dd>Đi kèm mọi gói triển khai. Bao phủ Luật Bảo vệ dữ liệu cá nhân, Luật Dữ liệu, Luật An ninh mạng, Luật Lưu trữ, Luật Giao dịch điện tử; ánh xạ ISO 27001/27701.</dd></div>
+          <div><dt>Gói tuân thủ dữ liệu Việt Nam (Core VN)</dt><dd>Đi kèm mọi dự án triển khai. Bao phủ Luật Bảo vệ dữ liệu cá nhân, Luật Dữ liệu, Luật An ninh mạng, Luật Lưu trữ, Luật Giao dịch điện tử; ánh xạ ISO 27001/27701.</dd></div>
           <div><dt>Gói tuân thủ ngành</dt><dd>Ngân hàng, Năng lượng và Dầu khí, OT/SCADA, Sản xuất, Y tế.</dd></div>
           <div><dt>Cập nhật khi luật thay đổi</dt><dd>Khi văn bản pháp lý mới ban hành, gói được cập nhật trong phạm vi bảo trì hỗ trợ.</dd></div>
         </dl>
@@ -778,33 +758,6 @@ footer{background:var(--trench);color:#B5C3E6;border-top:1px solid var(--line-de
   </div>
 </section>
 
-<!-- ================= GÓI ================= -->
-<section class="band band-paper" id="goi-trien-khai" style="padding-top:0">
-  <div class="wrap">
-    <div class="head">
-      <h2>Ba gói triển khai, một thước đo duy nhất</h2>
-      <p>Quy mô gói xác định theo số domain dữ liệu cần kết nối và quản trị. Doanh nghiệp không bị tính thêm khi dữ liệu tăng trưởng; con số được phê duyệt là con số cuối cùng.</p>
-    </div>
-    <div class="plans">
-      <div class="plan"><div class="size" aria-hidden="true">S</div><h3>Khởi động</h3><p class="scope">Đến 5 domain dữ liệu</p><p class="txt">Cho doanh nghiệp muốn kiểm chứng trước khi cam kết lớn. Gồm giai đoạn 1–4 của lộ trình; nền tảng vận hành thật ở quy mô một mảng nghiệp vụ.</p></div>
-      <div class="plan"><div class="size" aria-hidden="true">M</div><h3>Chuẩn</h3><p class="scope">6–15 domain dữ liệu</p><p class="txt">Triển khai toàn diện. Đủ năm giai đoạn trong 120 ngày, bàn giao nền tảng hoàn chỉnh sẵn sàng cho AI.</p></div>
-      <div class="plan"><div class="size" aria-hidden="true">L</div><h3>Tập đoàn</h3><p class="scope">Trên 15 domain, nhiều đơn vị thành viên</p><p class="txt">Lộ trình chuẩn cộng giai đoạn nhân rộng cho các đơn vị thành viên; phạm vi và tiến độ thiết kế riêng.</p></div>
-    </div>
-    <div class="discovery">
-      <div><h3>Chưa sẵn sàng cho cả lộ trình? Bắt đầu bằng gói Discovery</h3></div>
-      <div>
-        <p>Năm tuần cho giai đoạn 1 và 2: đánh giá hiện trạng dữ liệu và xây dựng blueprint kiến trúc 3–5 năm. Đầu ra thuộc sở hữu của doanh nghiệp, dùng được để lập dự toán, đấu thầu hoặc tự triển khai.</p>
-        <p>Toàn bộ phí Discovery được khấu trừ vào gói triển khai nếu ký tiếp trong 6 tháng.</p>
-      </div>
-    </div>
-    <div class="own">
-      <div><h4>Mua vĩnh viễn</h4><p>License thuộc sở hữu doanh nghiệp, bảo trì hỗ trợ theo tỷ lệ cố định hằng năm. Phù hợp khối nhà nước và doanh nghiệp lập dự toán đầu tư.</p></div>
-      <div><h4>Thuê theo năm</h4><p>Một khoản cố định mỗi năm, đã gồm bảo trì hỗ trợ, cam kết tối thiểu hai năm. Phù hợp doanh nghiệp chi từ ngân sách vận hành.</p></div>
-      <div><h4>Báo giá</h4><p>Bảng giá license và báo giá chi tiết theo từng gói được cung cấp theo yêu cầu. <a class="link" href="#lien-he">Liên hệ Data Ocean</a></p></div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= HỎI ĐÁP ================= -->
 <section class="band" id="hoi-dap">
   <div class="wrap">
@@ -830,7 +783,7 @@ footer{background:var(--trench);color:#B5C3E6;border-top:1px solid var(--line-de
         </details>
         <details>
           <summary>Chi phí Data Ocean được tính như thế nào?</summary>
-          <p>Quy mô gói xác định theo số domain dữ liệu cần kết nối và quản trị, không theo số node, dung lượng hay lượng truy vấn. Chi phí gồm license các ứng dụng quản trị của Data Ocean, dịch vụ triển khai theo mốc nghiệm thu và bảo trì hỗ trợ hằng năm; lớp hạ tầng dữ liệu dùng mã nguồn mở, không có phí license. Doanh nghiệp chọn mua vĩnh viễn hoặc thuê theo năm.</p>
+          <p>Chi phí xác định theo số domain dữ liệu cần kết nối và quản trị, không theo số node, dung lượng hay lượng truy vấn. Chi phí gồm license các ứng dụng quản trị của Data Ocean, dịch vụ triển khai theo mốc nghiệm thu và bảo trì hỗ trợ hằng năm; lớp hạ tầng dữ liệu dùng mã nguồn mở, không có phí license. Doanh nghiệp chọn mua vĩnh viễn hoặc thuê theo năm.</p>
         </details>
         <details>
           <summary>Dữ liệu nhạy cảm được lưu ở đâu?</summary>
@@ -877,7 +830,7 @@ footer{background:var(--trench);color:#B5C3E6;border-top:1px solid var(--line-de
       <ol>
         <li>Rà soát các hệ thống nguồn đang vận hành.</li>
         <li>Xác định ba điểm nghẽn dữ liệu đang gây tốn kém nhất.</li>
-        <li>Phác thảo use case ưu tiên và phạm vi phù hợp cho gói Discovery hoặc gói triển khai.</li>
+        <li>Phác thảo use case ưu tiên và phạm vi triển khai phù hợp.</li>
       </ol>
     </div>
     <div class="card-contact">
@@ -911,7 +864,6 @@ footer{background:var(--trench);color:#B5C3E6;border-top:1px solid var(--line-de
         <a href="#quan-tri">Quản trị và AI</a>
         <a href="#tuan-thu">Tuân thủ</a>
         <a href="#lo-trinh">Lộ trình</a>
-        <a href="#goi-trien-khai">Gói triển khai</a>
         <a href="#hoi-dap">Hỏi đáp</a>
         <a href="#lien-he">Liên hệ</a>
       </nav>

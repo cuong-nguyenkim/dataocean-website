@@ -30,7 +30,6 @@ Trang web tĩnh một trang, chạy trên GitHub Pages. Không cần build: sử
 | Quản trị dữ liệu, minh hoạ ChatToData | `QUẢN TRỊ + AI` |
 | Văn bản pháp lý, Policy Pack | `TUÂN THỦ` |
 | Lộ trình 120 ngày | `LỘ TRÌNH` |
-| Gói S, M, L và Discovery | `GÓI` |
 | Câu hỏi thường gặp | `HỎI ĐÁP`; sửa xong thì sửa cùng nội dung trong khối `FAQPage` của `application/ld+json` ở đầu file |
 | Giới thiệu công ty, đoạn tiếng Anh | `GIỚI THIỆU` |
 | Email liên hệ | tìm `info@dataocean.vn` trong `index.html` và `llms.txt`, thay tất cả |
