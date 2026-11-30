@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Ocean — Nền tảng dữ liệu thống nhất cho chuyển đổi số và AI</title>
+<meta name="description" content="Data Ocean Hybrid Data Platform hợp nhất dữ liệu doanh nghiệp vào một kiến trúc Lakehouse mở, có sẵn quản trị, bảo mật và tuân thủ pháp lý Việt Nam, sẵn sàng cho BI và AI.">
+<link rel="canonical" href="https://dataocean.vn/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Data Ocean">
+<meta property="og:title" content="Data Ocean — Nền tảng dữ liệu thống nhất cho chuyển đổi số và AI">
+<meta property="og:description" content="Hợp nhất dữ liệu, quản trị theo chuẩn quốc tế, tuân thủ pháp lý Việt Nam, sẵn sàng cho AI.">
+<meta property="og:url" content="https://dataocean.vn/">
+<meta property="og:image" content="https://dataocean.vn/assets/og-image.png">
+<meta name="theme-color" content="#0A1D4D">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bevietnampro-regular.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Data Ocean",
+  "legalName": "Công ty Cổ phần Data Ocean",
+  "url": "https://dataocean.vn/",
+  "logo": "https://dataocean.vn/assets/apple-touch-icon.png",
+  "email": "info@dataocean.vn",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Tầng 5, Toà nhà Lucky, số 81 Trần Thái Tông, phường Cầu Giấy",
+    "addressLocality": "Hà Nội",
+    "addressCountry": "VN"
+  }
+}
+</script>
+<style>
+@font-face{font-family:"Archivo";src:url("assets/fonts/archivo-var.woff2") format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url("assets/fonts/bevietnampro-regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url("assets/fonts/bevietnampro-medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Be Vietnam Pro";src:url("assets/fonts/bevietnampro-semibold.woff2") format("woff2");font-weight:600;font-display:swap}
+
+:root{
+  --abyss:#0A1D4D;      /* navy thương hiệu */
+  --trench:#061233;     /* đáy sâu nhất */
+  --signal:#1265FF;     /* xanh thương hiệu, dùng cho hành động */
+  --signal-ink:#0B4FD1;
+  --foam:#F3F6FB;       /* nền trang */
+  --paper:#FFFFFF;
+  --ink:#0E1A3A;
+  --slate:#566079;
+  --line:#D6DEEC;
+  --line-deep:rgba(255,255,255,.16);
+  --teal:#0C8F9B;       /* lớp AI */
+  --amber:#B8730F;      /* tuân thủ */
+  --amber-soft:#FBF1DE;
+  --display:"Archivo","Be Vietnam Pro",system-ui,sans-serif;
+  --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1180px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--foam);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--signal-ink)}
+h1,h2,h3,h4{font-family:var(--display);font-stretch:114%;font-weight:680;line-height:1.16;letter-spacing:-.012em;margin:0;text-wrap:balance}
+p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid #FFB020;outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--paper);padding:10px 14px;border-radius:6px;z-index:100}
+.skip:focus{left:12px}
+
+/* ---------- Thanh điều hướng ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(243,246,251,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;gap:28px;min-height:68px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--abyss);margin-right:auto}
+.brand img{width:38px;height:38px}
+.brand b{white-space:nowrap;font-family:var(--display);font-stretch:118%;font-weight:760;font-size:1.16rem;letter-spacing:.035em}
+.nav-links{display:flex;gap:26px}
+.nav-links a{color:var(--ink);text-decoration:none;font-size:.94rem;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
+.nav-links a:hover{border-bottom-color:var(--signal)}
+.nav-links .only-m{display:none}
+.nav-toggle{display:none;white-space:nowrap;background:none;border:1px solid var(--line);border-radius:8px;padding:8px 12px;font:500 .94rem var(--body);color:var(--ink);cursor:pointer}
+
+.btn{display:inline-block;font:600 1rem var(--body);text-decoration:none;border-radius:8px;padding:14px 22px;border:2px solid transparent;cursor:pointer;line-height:1.2}
+.btn-primary{background:var(--signal);color:#fff}
+.btn-primary:hover{background:var(--signal-ink)}
+.btn-small{padding:10px 16px;font-size:.94rem}
+.btn-light{background:#fff;color:var(--abyss)}
+.btn-light:hover{background:#E6EEFF}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+.btn-ghost:hover{border-color:#fff}
+.link{font-weight:600;color:var(--signal-ink);text-underline-offset:4px}
+
+/* ---------- Hero ---------- */
+.hero{padding:76px 0 92px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:72px;align-items:start}
+.hero h1{font-size:clamp(2.05rem,3.3vw,2.85rem);font-weight:720;font-stretch:112%;color:var(--abyss);line-height:1.12}
+.hero h1 span{display:block}
+.hero .lead{margin-top:26px;font-size:1.16rem;color:#2B3654;max-width:34em}
+.hero-actions{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
+.hero-note{margin-top:14px;font-size:.93rem;color:var(--slate)}
+.hero-facts{margin-top:52px;padding-top:26px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.hero-facts dt{font-family:var(--display);font-stretch:112%;font-weight:680;color:var(--abyss);font-size:1.02rem}
+.hero-facts dd{margin:4px 0 0;font-size:.92rem;color:var(--slate);line-height:1.5}
+
+/* Mặt cắt 9 lớp */
+.section-cut{position:relative}
+.cut-title{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:12px}
+.cut-title h2{font-size:1.06rem;font-weight:680;color:var(--abyss)}
+.cut-title p{font-size:.86rem;color:var(--slate)}
+.cut{display:grid;grid-template-columns:minmax(0,1fr) 50px;gap:5px}
+.strata{display:grid;gap:5px}
+.stratum{position:relative;display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:9px 16px;border:0;border-radius:6px;color:#fff;text-align:left;font:500 .98rem var(--body);cursor:pointer;transition:transform .18s ease,box-shadow .18s ease;background:var(--c)}
+.stratum .n{font-family:var(--display);font-weight:700;font-size:.92rem;width:1.1em;opacity:.78;flex:none}
+.stratum .nm{font-weight:600}
+.stratum .en{margin-left:auto;font-size:.8rem;opacity:.74;white-space:nowrap}
+.stratum:hover{transform:translateX(-5px)}
+.stratum[aria-pressed="true"]{transform:translateX(-12px);box-shadow:inset 5px 0 0 #fff,0 10px 22px -10px rgba(6,18,51,.65)}
+.rail{writing-mode:vertical-rl;justify-content:center;padding:14px 6px;min-height:0;background:var(--trench)}
+.rail:hover{transform:translateX(5px)}
+.rail[aria-pressed="true"]{transform:translateX(8px);box-shadow:inset -5px 0 0 #fff,0 10px 22px -10px rgba(6,18,51,.65)}
+.rail .n{width:auto;margin-bottom:8px}
+.cut-detail{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px 22px 22px;min-height:178px}
+.cut-detail h3{font-size:1.14rem;color:var(--abyss)}
+.cut-detail .role{margin-top:6px;color:#2B3654;font-size:.98rem}
+.cut-detail ul{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px}
+.cut-detail li{font-size:.86rem;line-height:1.35;padding:5px 10px;border-radius:5px;background:#EAF0FB;color:#1B2C5C}
+
+@media (prefers-reduced-motion:no-preference){
+  .js .stratum{animation:rise .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--d) * 70ms + 120ms)}
+  @keyframes rise{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+}
+
+/* ---------- Khối nội dung chung ---------- */
+.band{padding:96px 0}
+.band-paper{background:var(--paper)}
+.band-deep{background:var(--abyss);color:#fff}
+.band-trench{background:var(--trench);color:#fff}
+.head{max-width:46em;margin-bottom:52px}
+.head h2{font-size:clamp(1.8rem,3.1vw,2.65rem);color:var(--abyss)}
+.band-deep .head h2,.band-trench .head h2{color:#fff}
+.head p{margin-top:18px;font-size:1.1rem;color:#35405C}
+.band-deep .head p,.band-trench .head p{color:#C9D5F2}
+
+/* Bảng nút thắt */
+.ledger{width:100%;border-collapse:collapse}
+.ledger th{font:500 .86rem var(--body);color:var(--slate);text-align:left;padding:0 24px 12px 0;border-bottom:2px solid var(--abyss)}
+.ledger td{padding:22px 24px 22px 0;border-bottom:1px solid var(--line);vertical-align:top;font-size:.98rem;color:#2B3654}
+.ledger td:first-child{font-family:var(--display);font-stretch:112%;font-weight:680;font-size:1.14rem;color:var(--abyss);width:25%;line-height:1.25}
+.ledger td:last-child{padding-right:0;color:var(--ink);font-weight:500;width:34%}
+.pull{margin-top:56px;max-width:27em;font-family:var(--display);font-stretch:112%;font-weight:620;font-size:clamp(1.3rem,2.1vw,1.7rem);line-height:1.32;color:var(--abyss);border-left:5px solid var(--signal);padding-left:24px}
+
+/* Năm điểm khác biệt */
+.five{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--line-deep)}
+.five li{grid-column:span 2;padding:34px 34px 38px 0;border-bottom:1px solid var(--line-deep)}
+.five li:nth-child(-n+2){grid-column:span 3;padding-top:38px}
+.five h3{font-size:1.32rem;color:#fff}
+.five li:nth-child(-n+2) h3{font-size:1.62rem}
+.five p{margin-top:12px;color:#C9D5F2;font-size:.99rem}
+.five li + li{padding-left:34px;border-left:1px solid var(--line-deep)}
+.five li:nth-child(3){padding-left:0;border-left:0}
+.split-note{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1px solid var(--line-deep);border-radius:10px;overflow:hidden}
+.split-note div{padding:24px 28px}
+.split-note div + div{border-left:1px solid var(--line-deep);background:rgba(255,255,255,.05)}
+.split-note h4{font-size:1.02rem;color:#fff}
+.split-note p{margin-top:8px;font-size:.95rem;color:#C9D5F2}
+
+/* Quản trị + AI */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:76px;align-items:start}
+.gov dt{font-family:var(--display);font-stretch:112%;font-weight:680;font-size:1.1rem;color:var(--abyss)}
+.gov dd{margin:5px 0 0;color:#35405C;font-size:.98rem}
+.gov div{padding:20px 0;border-bottom:1px solid var(--line)}
+.gov div:first-child{border-top:2px solid var(--abyss)}
+.ai h3{font-size:1.5rem;color:var(--abyss)}
+.ai > p{margin-top:12px;color:#35405C}
+.chat{margin-top:26px;border:1px solid var(--line);border-radius:14px;background:var(--foam);padding:22px;font-size:.95rem}
+.chat .q{margin-left:auto;max-width:86%;background:var(--abyss);color:#fff;padding:12px 16px;border-radius:14px 14px 3px 14px;width:fit-content}
+.chat .a{margin-top:14px;background:var(--paper);border:1px solid var(--line);border-radius:3px 14px 14px 14px;padding:16px 18px}
+.bars{margin-top:12px;display:grid;gap:9px}
+.bars div{display:grid;grid-template-columns:76px 1fr 44px;gap:10px;align-items:center;font-size:.88rem}
+.bars i{display:block;height:12px;border-radius:3px;background:var(--teal);width:var(--w)}
+.bars b{font-weight:600;text-align:right}
+.chat .src{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);font-size:.84rem;color:var(--slate);display:grid;gap:3px}
+.chat .src strong{color:var(--teal);font-weight:600}
+.caption{margin-top:10px;font-size:.84rem;color:var(--slate)}
+.checks{margin-top:24px;display:grid;gap:10px}
+.checks li{padding-left:22px;position:relative;font-size:.97rem;color:#2B3654}
+.checks li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:2px;background:var(--teal)}
+
+/* Tuân thủ */
+.zones{display:grid;grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr);align-items:stretch}
+.zone{padding:30px 32px;border-radius:12px}
+.zone h3{font-size:1.22rem}
+.zone p.sub{font-size:.9rem;margin-top:4px}
+.zone ul{margin-top:16px;display:grid;gap:8px;font-size:.97rem}
+.zone li{padding-left:18px;position:relative}
+.zone li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:2px;background:currentColor;opacity:.6}
+.zone-in{background:var(--abyss);color:#fff}
+.zone-in p.sub{color:#C9D5F2}
+.zone-out{background:var(--paper);border:1.5px dashed #9FB1D4;color:var(--ink)}
+.zone-out p.sub{color:var(--slate)}
+.gate{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16px 14px;position:relative;font-size:.88rem;color:#5E4308;font-weight:500;line-height:1.45}
+.gate::before{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:repeating-linear-gradient(90deg,var(--amber) 0 8px,transparent 8px 14px)}
+.gate span{position:relative;background:var(--amber-soft);border:1px solid #E7C98D;border-radius:8px;padding:10px 12px}
+.comply{margin-top:60px;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:64px;align-items:start}
+.comply h3{font-size:1.4rem;color:var(--abyss)}
+.comply .intro{margin-top:10px;color:#35405C;font-size:.99rem}
+.laws{margin-top:20px;border-top:2px solid var(--abyss)}
+.laws details{border-bottom:1px solid var(--line)}
+.laws summary{cursor:pointer;padding:15px 30px 15px 0;font-weight:600;position:relative;list-style:none}
+.laws summary::-webkit-details-marker{display:none}
+.laws summary::after{content:"+";position:absolute;right:4px;top:11px;font-size:1.4rem;font-weight:400;color:var(--signal-ink)}
+.laws details[open] summary::after{content:"–"}
+.laws details ul{padding:0 0 18px;display:grid;gap:12px}
+.laws li{font-size:.94rem;color:#35405C}
+.laws li b{display:block;color:var(--ink);font-weight:600}
+.pack{background:var(--paper);border:1px solid var(--line);border-top:5px solid var(--amber);border-radius:10px;padding:28px 30px 30px}
+.pack ol{margin-top:16px;counter-reset:l;display:grid;gap:7px}
+.pack ol li{counter-increment:l;padding-left:30px;position:relative;font-size:.96rem}
+.pack ol li::before{content:counter(l);position:absolute;left:0;top:.18em;width:20px;height:20px;border-radius:50%;background:var(--amber-soft);color:#5E4308;font:600 .78rem/20px var(--body);text-align:center}
+.pack dl{margin:22px 0 0;display:grid;gap:14px;border-top:1px solid var(--line);padding-top:20px}
+.pack dt{font-weight:600}
+.pack dd{margin:2px 0 0;font-size:.94rem;color:#35405C}
+.fine{margin-top:16px;font-size:.84rem;color:var(--slate)}
+
+/* Lộ trình */
+.road{display:flex;gap:4px}
+.phase{flex:var(--w) 1 0;min-width:0}
+.phase .bar{background:var(--c);color:#fff;padding:14px 16px;border-radius:6px;height:104px;display:flex;flex-direction:column;justify-content:space-between}
+.phase .wk{font-size:.86rem;opacity:.86}
+.phase h3{font-size:1.02rem;color:#fff;font-stretch:108%}
+.phase p{margin-top:14px;font-size:.92rem;color:#35405C;padding-right:12px}
+.phase p b{display:block;color:var(--ink);font-weight:600;margin-bottom:2px}
+.road-foot{margin-top:40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;padding-top:28px;border-top:1px solid var(--line)}
+.road-foot h4{font-size:1.08rem;color:var(--abyss)}
+.road-foot p{margin-top:8px;font-size:.97rem;color:#35405C}
+
+/* Gói triển khai */
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--abyss)}
+.plan{padding:30px 32px 34px 0}
+.plan + .plan{padding-left:32px;border-left:1px solid var(--line)}
+.plan .size{font-family:var(--display);font-stretch:120%;font-weight:760;font-size:3rem;line-height:1;color:var(--signal)}
+.plan h3{margin-top:10px;font-size:1.26rem;color:var(--abyss)}
+.plan .scope{margin-top:6px;font-weight:600;color:var(--ink)}
+.plan p.txt{margin-top:12px;font-size:.96rem;color:#35405C}
+.discovery{margin-top:8px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;background:var(--foam);border-radius:12px;padding:32px 36px}
+.discovery h3{font-size:1.34rem;color:var(--abyss)}
+.discovery p{font-size:.98rem;color:#35405C}
+.discovery p + p{margin-top:10px}
+.own{margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.own h4{font-size:1.06rem;color:var(--abyss)}
+.own p{margin-top:8px;font-size:.95rem;color:#35405C}
+
+/* Giới thiệu */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px}
+.about h3{font-size:1.2rem;color:#fff}
+.about p{margin-top:10px;color:#C9D5F2;font-size:1rem}
+
+/* Liên hệ */
+.contact{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:72px;align-items:start}
+.contact h2{font-size:clamp(1.9rem,3.4vw,2.9rem);color:#fff}
+.contact .lead{margin-top:20px;font-size:1.1rem;color:#C9D5F2;max-width:32em}
+.contact ol{margin-top:26px;counter-reset:s;display:grid;gap:12px;max-width:34em}
+.contact ol li{counter-increment:s;padding-left:38px;position:relative;color:#E4EAF9;font-size:.98rem}
+.contact ol li::before{content:counter(s);position:absolute;left:0;top:.1em;width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);font:600 .82rem/21px var(--body);text-align:center}
+.card-contact{background:rgba(255,255,255,.06);border:1px solid var(--line-deep);border-radius:14px;padding:30px 32px}
+.card-contact h3{font-size:1.14rem;color:#fff}
+.card-contact .mail{display:block;margin-top:14px;font-family:var(--display);font-stretch:104%;font-weight:620;font-size:1.22rem;color:#fff;word-break:break-all;text-decoration:none}
+.card-contact .row{margin-top:22px;display:flex;flex-wrap:wrap;gap:12px}
+.card-contact .hint{margin-top:18px;font-size:.88rem;color:#B5C3E6}
+#copied{margin-left:4px;font-size:.88rem;color:#9FE3EA}
+
+footer{background:var(--trench);color:#B5C3E6;border-top:1px solid var(--line-deep);padding:40px 0 48px;font-size:.9rem}
+.foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:48px}
+.foot .brand{color:#fff;margin-bottom:14px}
+.foot .brand img{background:#fff;border-radius:9px;padding:3px}
+.foot a{color:#DCE5FA}
+.foot p + p{margin-top:4px}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-content:start;justify-content:flex-end}
+.foot nav a{text-decoration:none}
+.foot nav a:hover{text-decoration:underline}
+.copy{margin-top:28px;padding-top:18px;border-top:1px solid var(--line-deep);color:#8C9CC4;font-size:.84rem}
+
+/* ---------- Màn hình hẹp ---------- */
+@media (max-width:1020px){
+  .hero-grid,.duo,.comply,.about,.contact,.discovery{grid-template-columns:minmax(0,1fr);gap:48px}
+  .nav-links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--foam);border-bottom:1px solid var(--line);flex-direction:column;gap:0;padding:8px 28px 16px}
+  .nav-links.open{display:flex}
+  .nav-links a{padding:12px 0;border-bottom:1px solid var(--line)}
+  .nav-toggle{display:inline-block}
+  .nav-links .only-m{display:block}
+  .nav-in{gap:12px}
+  .zones{grid-template-columns:minmax(0,1fr)}
+  .gate{padding:18px 0}
+  .gate::before{left:50%;right:auto;top:0;bottom:0;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--amber) 0 8px,transparent 8px 14px)}
+  .five li,.five li:nth-child(-n+2){grid-column:span 6;padding:28px 0;border-left:0}
+  .five li + li{padding-left:0;border-left:0}
+  .road{flex-direction:column;gap:22px}
+  .phase .bar{height:auto;flex-direction:row;align-items:baseline;gap:16px}
+  .plans,.own,.road-foot,.split-note,.foot{grid-template-columns:minmax(0,1fr)}
+  .plan,.plan + .plan{padding:28px 0;border-left:0}
+  .plan + .plan{border-top:1px solid var(--line)}
+  .split-note div + div{border-left:0;border-top:1px solid var(--line-deep)}
+  .foot nav{justify-content:flex-start}
+  .own,.road-foot{gap:28px}
+}
+@media (max-width:720px){
+  body{font-size:16px}
+  .wrap{padding:0 20px}
+  .hero{padding:44px 0 64px}
+  .band{padding:68px 0}
+  .head{margin-bottom:36px}
+  .hero-facts{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:40px}
+  .stratum .en{display:none}
+  .cut{grid-template-columns:minmax(0,1fr) 44px}
+  .stratum[aria-pressed="true"]{transform:translateX(-6px)}
+  .ledger thead{display:none}
+  .ledger,.ledger tbody,.ledger tr,.ledger td{display:block;width:100% !important}
+  .ledger tr{padding:22px 0;border-bottom:1px solid var(--line)}
+  .ledger tr:first-child{border-top:2px solid var(--abyss)}
+  .ledger td{padding:0;border:0}
+  .ledger td + td{margin-top:8px}
+  .ledger td:last-child::before{content:"Hệ quả: ";color:var(--slate);font-weight:400}
+  .discovery{padding:26px 22px}
+  .card-contact{padding:24px 22px}
+  .brand b{font-size:1.05rem}
+  .nav .btn-small{display:none}
+  .card-contact .mail{font-size:1rem;word-break:normal;overflow-wrap:anywhere}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#noi-dung">Đến nội dung chính</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#dau-trang" aria-label="Data Ocean, về đầu trang">
+      <img src="assets/logo-mark-160.png" alt="" width="38" height="38">
+      <b>DATA OCEAN</b>
+    </a>
+    <nav class="nav-links" id="menu" aria-label="Mục chính">
+      <a href="#vi-sao">Vì sao</a>
+      <a href="#nen-tang">Nền tảng</a>
+      <a href="#khac-biet">Khác biệt</a>
+      <a href="#tuan-thu">Tuân thủ</a>
+      <a href="#lo-trinh">Lộ trình</a>
+      <a href="#goi-trien-khai">Gói triển khai</a>
+      <a href="#gioi-thieu">Giới thiệu</a>
+      <a class="only-m" href="#lien-he">Liên hệ</a>
+    </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">Mục lục</button>
+    <a class="btn btn-primary btn-small" href="#lien-he">Đặt buổi đánh giá</a>
+  </div>
+</header>
+
+<main id="noi-dung">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="dau-trang">
+  <div class="wrap hero-grid">
+    <div>
+      <h1><span>Doanh nghiệp không thiếu dữ&nbsp;liệu.</span><span>Chỉ thiếu dữ&nbsp;liệu đáng&nbsp;tin.</span></h1>
+      <p class="lead">Data Ocean Hybrid Data Platform gom dữ liệu từ mọi hệ thống về một kiến trúc Lakehouse mở, có sẵn quản trị và bảo mật. Dữ liệu nhạy cảm ở lại trong nước; báo cáo và AI cùng dùng một nguồn số liệu đã được kiểm soát.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#lien-he">Đặt buổi đánh giá 2 giờ</a>
+        <a class="link" href="#lo-trinh">Xem lộ trình 120 ngày</a>
+      </div>
+      <p class="hero-note">Buổi đánh giá hiện trạng dữ liệu không mất phí, không ràng buộc.</p>
+      <dl class="hero-facts">
+        <div><dt>Mở</dt><dd>Dữ liệu ở định dạng mở, trên hạ tầng của chính doanh nghiệp.</dd></div>
+        <div><dt>Hybrid</dt><dd>On-premise, private cloud hoặc kết hợp cloud quốc tế.</dd></div>
+        <div><dt>Tuân thủ</dt><dd>Bám khung pháp lý dữ liệu Việt Nam ngay từ thiết kế.</dd></div>
+      </dl>
+    </div>
+
+    <div class="section-cut" id="nen-tang">
+      <div class="cut-title">
+        <h2>Mặt cắt nền tảng: 9 lớp chức năng</h2>
+        <p>Chọn một lớp để xem chi tiết</p>
+      </div>
+      <div class="cut">
+        <div class="strata" role="group" aria-label="Các lớp của nền tảng, từ khai thác xuống nguồn dữ liệu">
+          <button class="stratum" type="button" data-layer="8" style="--c:#2470E6;--d:7" aria-pressed="false"><span class="n">8</span><span class="nm">Phân tích và ứng dụng</span><span class="en">Analytics &amp; Applications</span></button>
+          <button class="stratum" type="button" data-layer="7" style="--c:#1E62D0;--d:6" aria-pressed="false"><span class="n">7</span><span class="nm">AI và GenAI</span><span class="en">AI &amp; GenAI</span></button>
+          <button class="stratum" type="button" data-layer="6" style="--c:#1955BA;--d:5" aria-pressed="false"><span class="n">6</span><span class="nm">Quản trị dữ liệu chủ</span><span class="en">Master Data Management</span></button>
+          <button class="stratum" type="button" data-layer="5" style="--c:#1549A4;--d:4" aria-pressed="false"><span class="n">5</span><span class="nm">Quản trị dữ liệu</span><span class="en">Data Governance</span></button>
+          <button class="stratum" type="button" data-layer="4" style="--c:#113D8E;--d:3" aria-pressed="true"><span class="n">4</span><span class="nm">Lakehouse</span><span class="en">Lưu trữ và xử lý lõi</span></button>
+          <button class="stratum" type="button" data-layer="3" style="--c:#0E3278;--d:2" aria-pressed="false"><span class="n">3</span><span class="nm">Điều phối</span><span class="en">Orchestration</span></button>
+          <button class="stratum" type="button" data-layer="2" style="--c:#0B2762;--d:1" aria-pressed="false"><span class="n">2</span><span class="nm">Thu thập và tích hợp</span><span class="en">Ingestion &amp; Integration</span></button>
+          <button class="stratum" type="button" data-layer="1" style="--c:#081D4C;--d:0" aria-pressed="false"><span class="n">1</span><span class="nm">Nguồn dữ liệu</span><span class="en">Data Sources</span></button>
+        </div>
+        <button class="stratum rail" type="button" data-layer="9" style="--d:3" aria-pressed="false"><span class="n">9</span><span class="nm">Bảo mật và giám sát</span></button>
+      </div>
+      <div class="cut-detail" id="layer-detail" aria-live="polite">
+        <h3>Lớp 4. Lakehouse</h3>
+        <p class="role">Lớp lưu trữ và xử lý lõi: linh hoạt như Data Lake, nhất quán và có kỷ luật như Data Warehouse.</p>
+        <ul>
+          <li>Lưu trữ đối tượng tương thích chuẩn S3</li>
+          <li>Apache Iceberg + catalog Lakekeeper</li>
+          <li>Medallion: Raw, Staging, Golden</li>
+          <li>Apache Spark</li>
+          <li>Trino</li>
+          <li>dbt</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VÌ SAO ================= -->
+<section class="band band-paper" id="vi-sao">
+  <div class="wrap">
+    <div class="head">
+      <h2>Năm nút thắt dữ liệu mà doanh nghiệp nào cũng gặp</h2>
+      <p>Đầu tư hàng chục tỷ đồng vào phần mềm nghiệp vụ, nhưng vẫn mất nhiều ngày để trả lời một câu hỏi tưởng chừng đơn giản của ban lãnh đạo. Nguyên nhân không nằm ở một phần mềm cụ thể, mà ở cách dữ liệu được tổ chức.</p>
+    </div>
+    <table class="ledger">
+      <thead><tr><th scope="col">Nút thắt</th><th scope="col">Biểu hiện thực tế</th><th scope="col">Hệ quả</th></tr></thead>
+      <tbody>
+        <tr><td>Dữ liệu phân tán</td><td>ERP, CRM, HRM, e-Office, EAM, IoT/SCADA mỗi hệ thống sinh dữ liệu theo chuẩn riêng, nằm trong silo tách biệt.</td><td>Không có nguồn số liệu chính thống; báo cáo nào cũng phải đối soát thủ công.</td></tr>
+        <tr><td>Tích hợp rời rạc</td><td>Kết nối point-to-point từng cặp hệ thống; thêm một hệ thống là viết lại pipeline từ đầu.</td><td>Chi phí IT tăng dần mà không tạo giá trị tương ứng; nhiều nơi vẫn nhập tay dữ liệu đã có sẵn.</td></tr>
+        <tr><td>Áp lực tuân thủ</td><td>Luật Dữ liệu, Luật Bảo vệ dữ liệu cá nhân, Luật An ninh mạng, Luật Chuyển đổi số cùng hệ thống nghị định hướng dẫn.</td><td>Không phân loại được dữ liệu quan trọng, không truy vết được nguồn gốc, không đáp ứng nổi yêu cầu giải trình.</td></tr>
+        <tr><td>Không có dữ liệu thời gian thực</td><td>ETL chạy qua đêm, dashboard trễ vài giờ đến vài ngày.</td><td>Lãnh đạo quyết định dựa trên bức tranh của ngày hôm qua.</td></tr>
+        <tr><td>Rào cản với AI</td><td>Dữ liệu thiếu, sai, trùng lặp; không có metadata mô tả, không có lineage chứng minh nguồn gốc.</td><td>Mô hình AI không đủ tin cậy để vận hành thật; dự án dừng ở mức thử nghiệm.</td></tr>
+      </tbody>
+    </table>
+    <p class="pull">Nếu dữ liệu sai, công cụ BI chỉ tô màu lên dữ liệu sai và khiến quyết định sai đến nhanh hơn.</p>
+  </div>
+</section>
+
+<!-- ================= KHÁC BIỆT ================= -->
+<section class="band band-deep" id="khac-biet">
+  <div class="wrap">
+    <div class="head">
+      <h2>Năm điểm khác biệt của Data Ocean</h2>
+      <p>Câu hỏi thực tế của doanh nghiệp Việt Nam không phải “nền tảng nào tốt nhất thế giới”, mà là nền tảng nào đủ mạnh, tuân thủ được pháp lý trong nước, không khoá mình vào một nhà cung cấp và nằm trong khả năng chi trả.</p>
+    </div>
+    <ul class="five">
+      <li><h3>Kiến trúc mở</h3><p>Xây trên Apache Iceberg, Kafka, Spark, Trino, OpenMetadata, OPA. Dữ liệu nằm ở định dạng mở trên hạ tầng của khách hàng; đổi công cụ không phải chuyển đổi lại dữ liệu.</p></li>
+      <li><h3>Hybrid từ gốc</h3><p>Dữ liệu cá nhân và dữ liệu quan trọng, cốt lõi ở lại trong nước. Chỉ dữ liệu đã tổng hợp hoặc ẩn danh mới lên cloud quốc tế, và mọi luồng chuyển vùng đều được ghi lineage, audit.</p></li>
+      <li><h3>Thời gian thực</h3><p>Pipeline Kafka, Flink, Spark Streaming và CDC. Dữ liệu sẵn sàng ngay khi phát sinh, không chờ batch qua đêm.</p></li>
+      <li><h3>Golden Record qua MDM</h3><p>Một bản ghi chuẩn duy nhất cho khách hàng, nhà cung cấp, nhân sự, tài sản, sản phẩm. Đây là điều kiện để BI và AI cho kết quả nhất quán.</p></li>
+      <li><h3>Chi phí cố định theo phạm vi</h3><p>Giá tính theo số domain dữ liệu, không theo node, dung lượng hay lượng truy vấn. Dữ liệu tăng không làm tăng phí.</p></li>
+    </ul>
+    <div class="split-note">
+      <div><h4>Hạ tầng dữ liệu: mã nguồn mở</h4><p>Lưu trữ, xử lý, truy vấn, điều phối dùng công nghệ mã nguồn mở, không có phí license. Doanh nghiệp sở hữu dữ liệu và không bị khoá.</p></div>
+      <div><h4>Ứng dụng quản trị: sản phẩm thương mại của Data Ocean</h4><p>DataOcean MDM, nền tảng quản lý tác nghiệp dữ liệu CMP và Text-to-Data là phần mềm có bản quyền, được đầu tư phát triển dài hạn và hỗ trợ theo SLA.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUẢN TRỊ + AI ================= -->
+<section class="band band-paper" id="quan-tri">
+  <div class="wrap">
+    <div class="head">
+      <h2>Dữ liệu đúng, đủ, sạch và luôn sẵn sàng</h2>
+      <p>Quy chế quản trị dữ liệu chỉ vận hành được khi có nền tảng kỹ thuật bên dưới. Data Ocean tích hợp sẵn năm thành phần để quản trị dữ liệu như quản trị tài chính và tài sản.</p>
+    </div>
+    <div class="duo">
+      <dl class="gov">
+        <div><dt>Metadata tập trung</dt><dd>Một ngôn ngữ dữ liệu chung: “doanh thu thuần” hay “khách hàng hoạt động” được định nghĩa một lần cho toàn doanh nghiệp.</dd></div>
+        <div><dt>Chất lượng dữ liệu tự động</dt><dd>Quy tắc kiểm tra định nghĩa một lần, chạy mỗi khi dữ liệu đi qua: thiếu, sai định dạng, trùng lặp, lệch giữa các nguồn.</dd></div>
+        <div><dt>Lineage từ nguồn đến báo cáo</dt><dd>Truy vết một con số về đúng hệ thống, pipeline và phép biến đổi tạo ra nó, phục vụ kiểm toán và giải trình.</dd></div>
+        <div><dt>Phân quyền RBAC và ABAC theo OPA</dt><dd>Đúng người, đúng dữ liệu, đúng mục đích. Chính sách nằm ở một nơi, có phiên bản và được rà soát như mã nguồn.</dd></div>
+        <div><dt>Quy trình phê duyệt thay đổi</dt><dd>Thay đổi schema, pipeline, phân quyền hay chia sẻ dữ liệu ra ngoài đều có người yêu cầu, người duyệt và lịch sử truy vết.</dd></div>
+      </dl>
+      <div class="ai">
+        <h3>AI trên dữ liệu đã quản trị</h3>
+        <p>Tầng AI dùng chung nguồn dữ liệu với báo cáo và chịu chung chính sách truy cập. Không phải sao chép dữ liệu sang một hệ thống AI riêng.</p>
+        <div class="chat" role="img" aria-label="Minh hoạ ChatToData: người dùng hỏi sản lượng quý 3 theo đơn vị, hệ thống trả bảng số liệu kèm nguồn dữ liệu và phạm vi quyền xem">
+          <p class="q">Sản lượng quý 3 của từng đơn vị so với kế hoạch?</p>
+          <div class="a">
+            <p>Sản lượng thực tế quý 3 so với kế hoạch, theo đơn vị:</p>
+            <div class="bars">
+              <div><span>Đơn vị A</span><i style="--w:100%"></i><b>104%</b></div>
+              <div><span>Đơn vị B</span><i style="--w:93%"></i><b>97%</b></div>
+              <div><span>Đơn vị C</span><i style="--w:85%"></i><b>88%</b></div>
+            </div>
+            <div class="src">
+              <span><strong>Nguồn:</strong> bảng Golden “sản lượng theo quý”</span>
+              <span><strong>Truy vấn:</strong> SQL sinh tự động, chạy qua Trino</span>
+              <span><strong>Phạm vi:</strong> theo quyền xem của người hỏi</span>
+            </div>
+          </div>
+        </div>
+        <p class="caption">Minh hoạ ChatToData. Số liệu giả định.</p>
+        <ul class="checks">
+          <li><b>ChatToData</b>: hỏi số liệu bằng tiếng Việt, nhận bảng hoặc biểu đồ.</li>
+          <li><b>ChatToDoc</b>: hỏi đáp trên hợp đồng, quy trình, quy định nội bộ đã số hoá.</li>
+          <li>Mô hình ngôn ngữ mở (Llama, Qwen, Mistral) chạy ngay trong hạ tầng của doanh nghiệp.</li>
+          <li>Mỗi câu trả lời truy vết được về bảng hoặc tài liệu gốc; mọi câu hỏi đều có audit log.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TUÂN THỦ ================= -->
+<section class="band" id="tuan-thu">
+  <div class="wrap">
+    <div class="head">
+      <h2>Tuân thủ pháp lý Việt Nam mà không hy sinh năng lực phân tích</h2>
+      <p>Dữ liệu nhạy cảm phải nằm trong nước, trong khi năng lực tính toán và các mô hình AI mạnh nhất lại ở cloud quốc tế. Kiến trúc hybrid của Data Ocean hoá giải mâu thuẫn đó bằng ba nguyên tắc cố định trong thiết kế.</p>
+    </div>
+
+    <div class="zones">
+      <div class="zone zone-in">
+        <h3>Ở lại trong nước</h3>
+        <p class="sub">On-premise hoặc cloud nội địa</p>
+        <ul>
+          <li>Dữ liệu cá nhân</li>
+          <li>Dữ liệu vận hành trọng yếu</li>
+          <li>Dữ liệu quan trọng, dữ liệu cốt lõi theo Quyết định 20/2025/QĐ-TTg</li>
+        </ul>
+      </div>
+      <div class="gate"><span>Mọi luồng chuyển vùng được ghi lineage và audit log</span></div>
+      <div class="zone zone-out">
+        <h3>Được đưa lên cloud quốc tế</h3>
+        <p class="sub">Microsoft Fabric, Google Cloud, AWS</p>
+        <ul>
+          <li>Dữ liệu đã tổng hợp</li>
+          <li>Dữ liệu đã xử lý hoặc ẩn danh</li>
+          <li>Data product phục vụ phân tích lớn và huấn luyện AI</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="comply">
+      <div>
+        <h3>Khung văn bản mà nền tảng bám theo</h3>
+        <p class="intro">Giai đoạn 2023–2025, Việt Nam hoàn thiện gần như toàn bộ khung pháp lý về dữ liệu. Nhiều yêu cầu vốn là “nên có” nay là nghĩa vụ bắt buộc.</p>
+        <div class="laws">
+          <details open>
+            <summary>Sáu luật</summary>
+            <ul>
+              <li><b>Luật Dữ liệu số 60/2024/QH15</b>Quản trị dữ liệu theo vòng đời; phân loại và đăng ký dữ liệu; kết nối, chia sẻ theo chuẩn thống nhất.</li>
+              <li><b>Luật Bảo vệ dữ liệu cá nhân số 91/2025/QH15</b>Nhật ký truy cập dữ liệu cá nhân; đánh giá tác động; hỗ trợ quyền của chủ thể dữ liệu.</li>
+              <li><b>Luật An ninh mạng số 116/2025/QH15</b>Phân loại theo cấp độ; kiểm soát truy cập, mã hoá; giám sát và ứng phó sự cố.</li>
+              <li><b>Luật Chuyển đổi số số 148/2025/QH15</b>Hạ tầng dữ liệu dùng chung; chuẩn hoá dữ liệu và khả năng liên thông giữa các hệ thống.</li>
+              <li><b>Luật Giao dịch điện tử số 20/2023/QH15</b>Tính toàn vẹn và khả năng chứng minh của dữ liệu điện tử; lưu vết thay đổi.</li>
+              <li><b>Luật Lưu trữ số 33/2024/QH15</b>Chính sách vòng đời và thời hạn lưu trữ dữ liệu số.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Năm nghị định và quyết định</summary>
+            <ul>
+              <li><b>Nghị định 165/2025/NĐ-CP</b>Quy định chi tiết và biện pháp thi hành Luật Dữ liệu.</li>
+              <li><b>Nghị định 356/2025/NĐ-CP</b>Quy định chi tiết và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân.</li>
+              <li><b>Quyết định 20/2025/QĐ-TTg</b>Danh mục dữ liệu quan trọng, dữ liệu cốt lõi: căn cứ quyết định dữ liệu nào phải ở lại trong nước.</li>
+              <li><b>Quyết định 2439/QĐ-TTg</b>Khung kiến trúc dữ liệu quốc gia, Khung quản trị và quản lý dữ liệu quốc gia, Từ điển dữ liệu dùng chung.</li>
+              <li><b>Quyết định 142/QĐ-TTg</b>Chiến lược dữ liệu quốc gia đến năm 2030.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <div class="pack">
+        <h3>Gói tuân thủ dữ liệu (Policy Pack)</h3>
+        <p class="intro">Nghĩa vụ pháp lý được đóng gói thành cấu hình chạy được ngay trên nền tảng, gồm năm lớp:</p>
+        <ol>
+          <li>Nhãn phân loại dữ liệu</li>
+          <li>Chính sách truy cập (OPA)</li>
+          <li>Quy trình xử lý và phê duyệt (CMP)</li>
+          <li>Mẫu hồ sơ và báo cáo</li>
+          <li>Giám sát và bằng chứng tuân thủ</li>
+        </ol>
+        <dl>
+          <div><dt>Gói tuân thủ dữ liệu Việt Nam (Core VN)</dt><dd>Đi kèm mọi gói triển khai. Bao phủ Luật Bảo vệ dữ liệu cá nhân, Luật Dữ liệu, Luật An ninh mạng, Luật Lưu trữ, Luật Giao dịch điện tử; ánh xạ ISO 27001/27701.</dd></div>
+          <div><dt>Gói tuân thủ ngành</dt><dd>Ngân hàng, Năng lượng và Dầu khí, OT/SCADA, Sản xuất, Y tế.</dd></div>
+          <div><dt>Cập nhật khi luật thay đổi</dt><dd>Khi văn bản pháp lý mới ban hành, gói được cập nhật trong phạm vi bảo trì hỗ trợ.</dd></div>
+        </dl>
+        <p class="fine">Data Ocean cung cấp phần mềm và cấu hình tuân thủ, không cung cấp dịch vụ tư vấn pháp lý.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LỘ TRÌNH ================= -->
+<section class="band band-paper" id="lo-trinh">
+  <div class="wrap">
+    <div class="head">
+      <h2>Lộ trình 120 ngày, năm giai đoạn có kiểm soát</h2>
+      <p>Khoảng 17 tuần từ khảo sát đến nền tảng hoàn chỉnh. Lãnh đạo nhìn thấy hệ thống chạy thật với dữ liệu thật từ tuần thứ mười, trước khi cam kết mở rộng toàn doanh nghiệp.</p>
+    </div>
+    <ol class="road">
+      <li class="phase" style="--w:2;--c:#2470E6"><div class="bar"><span class="wk">2 tuần</span><h3>Đánh giá hiện trạng</h3></div><p><b>Đầu ra</b>Báo cáo hiện trạng dữ liệu và roadmap tổng thể.</p></li>
+      <li class="phase" style="--w:3;--c:#1955BA"><div class="bar"><span class="wk">3 tuần</span><h3>Thiết kế kiến trúc</h3></div><p><b>Đầu ra</b>Blueprint kiến trúc dữ liệu 3–5 năm, được ban lãnh đạo phê duyệt.</p></li>
+      <li class="phase" style="--w:5;--c:#113D8E"><div class="bar"><span class="wk">5 tuần</span><h3>POC</h3></div><p><b>Đầu ra</b>Hệ thống chạy thật trên dữ liệu thật từ 2–3 hệ thống nguồn: bảng Iceberg chuẩn, Golden Record cho một domain, dashboard mẫu.</p></li>
+      <li class="phase" style="--w:3;--c:#0B2762"><div class="bar"><span class="wk">3 tuần</span><h3>Pilot</h3></div><p><b>Đầu ra</b>Bản chạy thử kết nối 5–10 hệ thống, đã tinh chỉnh cho môi trường thật.</p></li>
+      <li class="phase" style="--w:4;--c:#061233"><div class="bar"><span class="wk">4 tuần</span><h3>Mở rộng toàn doanh nghiệp</h3></div><p><b>Đầu ra</b>Nền tảng dữ liệu hoàn chỉnh, sẵn sàng cho BI và AI ở quy mô lớn.</p></li>
+    </ol>
+    <div class="road-foot">
+      <div><h4>Mỗi giai đoạn là một quyết định đầu tư riêng</h4><p>Doanh nghiệp có thể dừng hoặc đổi hướng sau giai đoạn 1, 2 hoặc 3. Báo cáo hiện trạng, blueprint và hệ thống POC đều là tài sản dùng được độc lập.</p></div>
+      <div><h4>Nghiệm thu theo đầu ra</h4><p>Dịch vụ triển khai được thanh toán theo mốc nghiệm thu của từng giai đoạn, không dồn rủi ro vào một lần quyết định như mô hình dự án trọn gói.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GÓI ================= -->
+<section class="band band-paper" id="goi-trien-khai" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <h2>Ba gói triển khai, một thước đo duy nhất</h2>
+      <p>Quy mô gói xác định theo số domain dữ liệu cần kết nối và quản trị. Doanh nghiệp không bị tính thêm khi dữ liệu tăng trưởng; con số được phê duyệt là con số cuối cùng.</p>
+    </div>
+    <div class="plans">
+      <div class="plan"><div class="size" aria-hidden="true">S</div><h3>Khởi động</h3><p class="scope">Đến 5 domain dữ liệu</p><p class="txt">Cho doanh nghiệp muốn kiểm chứng trước khi cam kết lớn. Gồm giai đoạn 1–4 của lộ trình; nền tảng vận hành thật ở quy mô một mảng nghiệp vụ.</p></div>
+      <div class="plan"><div class="size" aria-hidden="true">M</div><h3>Chuẩn</h3><p class="scope">6–15 domain dữ liệu</p><p class="txt">Triển khai toàn diện. Đủ năm giai đoạn trong 120 ngày, bàn giao nền tảng hoàn chỉnh sẵn sàng cho AI.</p></div>
+      <div class="plan"><div class="size" aria-hidden="true">L</div><h3>Tập đoàn</h3><p class="scope">Trên 15 domain, nhiều đơn vị thành viên</p><p class="txt">Lộ trình chuẩn cộng giai đoạn nhân rộng cho các đơn vị thành viên; phạm vi và tiến độ thiết kế riêng.</p></div>
+    </div>
+    <div class="discovery">
+      <div><h3>Chưa sẵn sàng cho cả lộ trình? Bắt đầu bằng gói Discovery</h3></div>
+      <div>
+        <p>Năm tuần cho giai đoạn 1 và 2: đánh giá hiện trạng dữ liệu và xây dựng blueprint kiến trúc 3–5 năm. Đầu ra thuộc sở hữu của doanh nghiệp, dùng được để lập dự toán, đấu thầu hoặc tự triển khai.</p>
+        <p>Toàn bộ phí Discovery được khấu trừ vào gói triển khai nếu ký tiếp trong 6 tháng.</p>
+      </div>
+    </div>
+    <div class="own">
+      <div><h4>Mua vĩnh viễn</h4><p>License thuộc sở hữu doanh nghiệp, bảo trì hỗ trợ theo tỷ lệ cố định hằng năm. Phù hợp khối nhà nước và doanh nghiệp lập dự toán đầu tư.</p></div>
+      <div><h4>Thuê theo năm</h4><p>Một khoản cố định mỗi năm, đã gồm bảo trì hỗ trợ, cam kết tối thiểu hai năm. Phù hợp doanh nghiệp chi từ ngân sách vận hành.</p></div>
+      <div><h4>Báo giá</h4><p>Bảng giá license và báo giá chi tiết theo từng gói được cung cấp theo yêu cầu. <a class="link" href="#lien-he">Liên hệ Data Ocean</a></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GIỚI THIỆU ================= -->
+<section class="band band-deep" id="gioi-thieu">
+  <div class="wrap">
+    <div class="head">
+      <h2>Một công ty, một sản phẩm: nền tảng dữ liệu doanh nghiệp</h2>
+    </div>
+    <div class="about">
+      <div>
+        <h3>Data Ocean, an IMIP company</h3>
+        <p>Data Ocean được thành lập năm 2026, tách ra từ IMIP Technology Group để tập trung hoàn toàn vào nền tảng dữ liệu doanh nghiệp. Công ty kế thừa năng lực kỹ thuật và kinh nghiệm triển khai hạ tầng dữ liệu cho doanh nghiệp lớn trong các ngành dầu khí, năng lượng, logistics và sản xuất tại Việt Nam.</p>
+      </div>
+      <div>
+        <h3>IMIP Technology Group</h3>
+        <p>Công ty công nghệ có trụ sở tại Hà Nội. Từ năm 2006, IMIP phát triển phần mềm cho các nhà cung cấp phần mềm trên toàn thế giới, từ giải pháp tự động hoá quy trình kinh doanh đến nền tảng dữ liệu phục vụ an ninh thông tin, ngân hàng và doanh nghiệp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIÊN HỆ ================= -->
+<section class="band band-trench" id="lien-he">
+  <div class="wrap contact">
+    <div>
+      <h2>Bắt đầu bằng một buổi làm việc 2 giờ</h2>
+      <p class="lead">Data Ocean cùng đội ngũ của doanh nghiệp rà soát nhanh hiện trạng dữ liệu. Không mất phí, không ràng buộc.</p>
+      <ol>
+        <li>Rà soát các hệ thống nguồn đang vận hành.</li>
+        <li>Xác định ba điểm nghẽn dữ liệu đang gây tốn kém nhất.</li>
+        <li>Phác thảo use case ưu tiên và phạm vi phù hợp cho gói Discovery hoặc gói triển khai.</li>
+      </ol>
+    </div>
+    <div class="card-contact">
+      <h3>Gửi yêu cầu qua email</h3>
+      <a class="mail" id="mail-text" href="mailto:info@dataocean.vn?subject=%C4%90%E1%BA%B7t%20bu%E1%BB%95i%20%C4%91%C3%A1nh%20gi%C3%A1%20hi%E1%BB%87n%20tr%E1%BA%A1ng%20d%E1%BB%AF%20li%E1%BB%87u">info@dataocean.vn</a>
+      <div class="row">
+        <a class="btn btn-light" href="mailto:info@dataocean.vn?subject=%C4%90%E1%BA%B7t%20bu%E1%BB%95i%20%C4%91%C3%A1nh%20gi%C3%A1%20hi%E1%BB%87n%20tr%E1%BA%A1ng%20d%E1%BB%AF%20li%E1%BB%87u">Soạn email</a>
+        <button class="btn btn-ghost" type="button" id="copy-mail">Sao chép địa chỉ</button>
+      </div>
+      <p class="hint">Nêu giúp tên đơn vị và các hệ thống chính đang dùng. Data Ocean sẽ phản hồi để hẹn lịch. <span id="copied" role="status"></span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#dau-trang"><img src="assets/logo-mark-160.png" alt="" width="38" height="38"><b>DATA OCEAN</b></a>
+        <p>Công ty Cổ phần Data Ocean, an IMIP company</p>
+        <p>Mã số thuế: 0111541519</p>
+        <p>Tầng 5, Toà nhà Lucky, số 81 Trần Thái Tông, phường Cầu Giấy, TP. Hà Nội</p>
+        <p>Email: <a href="mailto:info@dataocean.vn">info@dataocean.vn</a></p>
+      </div>
+      <nav aria-label="Mục cuối trang">
+        <a href="#vi-sao">Vì sao</a>
+        <a href="#nen-tang">Nền tảng</a>
+        <a href="#khac-biet">Khác biệt</a>
+        <a href="#quan-tri">Quản trị và AI</a>
+        <a href="#tuan-thu">Tuân thủ</a>
+        <a href="#lo-trinh">Lộ trình</a>
+        <a href="#goi-trien-khai">Gói triển khai</a>
+        <a href="#lien-he">Liên hệ</a>
+      </nav>
+    </div>
+    <p class="copy">© <span id="year">2026</span> Data Ocean. Tên các sản phẩm mã nguồn mở và nền tảng cloud thuộc về chủ sở hữu tương ứng. Nội dung trang không phải ý kiến pháp lý.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+
+  var LAYERS = {
+    9:{t:'Lớp 9. Bảo mật và giám sát', r:'Bao trùm mọi lớp: bảo vệ nền tảng và theo dõi sức khoẻ vận hành.', c:['Keycloak: SSO, OAuth2/OIDC, LDAP/AD','Mã hoá khi lưu trữ và truyền tải','Audit log','Log, metric, trace','Tích hợp SIEM']},
+    8:{t:'Lớp 8. Phân tích và ứng dụng', r:'Biến dữ liệu thành tri thức cho ra quyết định: báo cáo, hỏi đáp bằng ngôn ngữ tự nhiên, API.', c:['Dashboard và báo cáo trên Apache Superset','ChatToData','ChatToDoc','Data API và Marketplace','JupyterHub + MLflow','Kết nối Power BI, Tableau']},
+    7:{t:'Lớp 7. AI và GenAI', r:'AI khai thác trực tiếp dữ liệu đã quản trị trên Lakehouse, cả có cấu trúc lẫn phi cấu trúc.', c:['RAG pipeline','Vector database','LLM mở chạy tại chỗ: Llama, Qwen, Mistral','AI Agent theo MCP','Tìm kiếm ngữ nghĩa']},
+    6:{t:'Lớp 6. Quản trị dữ liệu chủ (MDM)', r:'Tạo và duy trì một bản ghi chuẩn duy nhất cho từng thực thể trọng yếu.', c:['DataOcean MDM','Golden Record','So khớp, hợp nhất, loại trùng','Quy tắc ưu tiên nguồn','Quản lý phiên bản','Asset360, Customer360']},
+    5:{t:'Lớp 5. Quản trị dữ liệu', r:'Bảo đảm dữ liệu tin cậy, tuân thủ quy định và kiểm toán được.', c:['OpenMetadata: catalog, glossary, lineage','Data quality tự động','OPA: RBAC và ABAC','DataOcean CMP: quy trình phê duyệt','Policy Pack']},
+    4:{t:'Lớp 4. Lakehouse', r:'Lớp lưu trữ và xử lý lõi: linh hoạt như Data Lake, nhất quán và có kỷ luật như Data Warehouse.', c:['Lưu trữ đối tượng tương thích chuẩn S3','Apache Iceberg + catalog Lakekeeper','Medallion: Raw, Staging, Golden','Apache Spark','Trino','dbt']},
+    3:{t:'Lớp 3. Điều phối', r:'Điều phối toàn bộ luồng xử lý theo workflow chuẩn, có kiểm soát và khôi phục được khi lỗi.', c:['Apache Airflow','Lập lịch pipeline','Quản lý phụ thuộc','Retry và xử lý lỗi','Theo dõi SLA']},
+    2:{t:'Lớp 2. Thu thập và tích hợp', r:'Thu thập tự động từ hệ thống nguồn, giảm phụ thuộc point-to-point giữa các hệ thống.', c:['Airbyte: batch, ELT','Debezium + Kafka: CDC','Apache Flink: streaming','WSO2 API Manager','WSO2 Micro Integrator (ESB)','Liên thông LGSP, NGSP']},
+    1:{t:'Lớp 1. Nguồn dữ liệu', r:'Toàn bộ hệ thống phát sinh dữ liệu trong doanh nghiệp, đa dạng về cấu trúc, định dạng và tốc độ.', c:['ERP, CRM, HRM','e-Office, EAM','SCADA/DCS, IoT/OT','CSDL giao dịch','API nội bộ và đối tác','File, tài liệu số hoá']}
+  };
+
+  var detail = document.getElementById('layer-detail');
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.stratum'));
+  function show(id){
+    var L = LAYERS[id]; if(!L) return;
+    buttons.forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.layer === String(id))); });
+    var h = document.createElement('h3'); h.textContent = L.t;
+    var p = document.createElement('p'); p.className = 'role'; p.textContent = L.r;
+    var ul = document.createElement('ul');
+    L.c.forEach(function(x){ var li = document.createElement('li'); li.textContent = x; ul.appendChild(li); });
+    detail.replaceChildren(h, p, ul);
+  }
+  buttons.forEach(function(b){ b.addEventListener('click', function(){ show(b.dataset.layer); }); });
+
+  var toggle = document.querySelector('.nav-toggle'), menu = document.getElementById('menu');
+  toggle.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  menu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){ menu.classList.remove('open'); toggle.setAttribute('aria-expanded','false'); }
+  });
+
+  var copyBtn = document.getElementById('copy-mail'), copied = document.getElementById('copied');
+  copyBtn.addEventListener('click', function(){
+    var addr = 'info@dataocean.vn';
+    function ok(){ copied.textContent = 'Đã sao chép địa chỉ.'; }
+    function fail(){ copied.textContent = 'Không sao chép được, vui lòng chép tay địa chỉ ở trên.'; }
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(addr).then(ok, fail); }
+      else { fail(); }
+    }catch(e){ fail(); }
+  });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
