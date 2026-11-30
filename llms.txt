@@ -1,0 +1,27 @@
+# Data Ocean
+
+> Data Ocean (Công ty Cổ phần Data Ocean, an IMIP company, Hà Nội, Việt Nam) phát triển Data Ocean Hybrid Data Platform: nền tảng dữ liệu doanh nghiệp theo kiến trúc Lakehouse mở, có sẵn quản trị dữ liệu, quản trị dữ liệu chủ (MDM), bảo mật và tầng AI, thiết kế cho doanh nghiệp và cơ quan nhà nước Việt Nam cần giữ dữ liệu nhạy cảm trong nước.
+
+In English: Data Ocean JSC (an IMIP company, Hanoi, Vietnam) builds the Data Ocean Hybrid Data Platform, an open Lakehouse data platform with built-in data governance, master data management, security and a GenAI layer, for Vietnamese enterprises and government agencies.
+
+## Thông tin chính
+
+- Sản phẩm: Data Ocean Hybrid Data Platform
+- Đối tượng: tập đoàn, tổng công ty, doanh nghiệp lớn, cơ quan nhà nước
+- Triển khai: on-premise, private cloud, hybrid cloud (Microsoft Fabric, Google Cloud, AWS)
+- Kiến trúc 9 lớp: nguồn dữ liệu; thu thập và tích hợp; điều phối; Lakehouse; quản trị dữ liệu; quản trị dữ liệu chủ (MDM); AI và GenAI; phân tích và ứng dụng; bảo mật và giám sát
+- Công nghệ nền mã nguồn mở: Apache Iceberg, Spark, Trino, dbt, Kafka, Flink, Airbyte, Debezium, Airflow, OpenMetadata, Open Policy Agent, Keycloak, Apache Superset
+- Phần mềm thương mại của Data Ocean: DataOcean MDM, DataOcean CMP, Text-to-Data, AI Chatbot và Copilot (ChatToData, ChatToDoc), Policy Pack (gói tuân thủ dữ liệu)
+- Năm điểm khác biệt: kiến trúc mở; hybrid và tuân thủ pháp lý Việt Nam từ thiết kế; dữ liệu thời gian thực; Golden Record qua MDM; chi phí cố định theo số domain dữ liệu
+- Lộ trình triển khai: 120 ngày, năm giai đoạn (đánh giá hiện trạng, thiết kế kiến trúc, POC, pilot, mở rộng)
+- Gói triển khai: S (đến 5 domain dữ liệu), M (6–15 domain), L (trên 15 domain, nhiều đơn vị thành viên); gói Discovery 5 tuần
+- Khung pháp lý bám theo: Luật Dữ liệu 60/2024/QH15, Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15, Luật An ninh mạng 116/2025/QH15, Quyết định 20/2025/QĐ-TTg, Quyết định 2439/QĐ-TTg
+
+## Trang
+
+- [Trang chủ](https://dataocean.vn/): giới thiệu nền tảng, kiến trúc, tuân thủ, lộ trình, gói triển khai, câu hỏi thường gặp
+
+## Liên hệ
+
+- Email: info@dataocean.vn
+- Địa chỉ: Tầng 5, Toà nhà Lucky, số 81 Trần Thái Tông, phường Cầu Giấy, TP. Hà Nội

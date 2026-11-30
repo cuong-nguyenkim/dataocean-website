@@ -9,7 +9,8 @@ Trang web tĩnh một trang, chạy trên GitHub Pages. Không cần build: sử
 | `index.html` | Toàn bộ nội dung, giao diện (CSS) và phần tương tác (JavaScript) |
 | `assets/` | Logo, favicon, ảnh chia sẻ mạng xã hội, font chữ |
 | `CNAME` | Tên miền gắn với GitHub Pages (`dataocean.vn`), không xoá |
-| `robots.txt`, `sitemap.xml` | Khai báo cho công cụ tìm kiếm |
+| `robots.txt`, `sitemap.xml` | Khai báo cho công cụ tìm kiếm và bot AI |
+| `llms.txt` | Bản tóm tắt trang cho các trợ lý AI; cập nhật khi đổi thông tin chính |
 
 ## Sửa nội dung trên web GitHub
 
@@ -23,15 +24,16 @@ Trang web tĩnh một trang, chạy trên GitHub Pages. Không cần build: sử
 | Cần sửa | Tìm trong `index.html` |
 |---|---|
 | Tiêu đề và đoạn mở đầu | `HERO` |
-| Chi tiết 9 lớp (bảng hiện khi bấm từng lớp) | `var LAYERS` ở cuối file; mỗi lớp có `t` (tên), `r` (vai trò), `c` (thành phần) |
+| Chi tiết 9 lớp (bảng hiện khi bấm từng lớp) | các khối `<div class="panel" data-panel="1">` đến `data-panel="9"` trong phần `HERO` |
 | Năm nút thắt | `VÌ SAO` |
 | Năm điểm khác biệt | `KHÁC BIỆT` |
 | Quản trị dữ liệu, minh hoạ ChatToData | `QUẢN TRỊ + AI` |
 | Văn bản pháp lý, Policy Pack | `TUÂN THỦ` |
 | Lộ trình 120 ngày | `LỘ TRÌNH` |
 | Gói S, M, L và Discovery | `GÓI` |
-| Giới thiệu công ty | `GIỚI THIỆU` |
-| Email liên hệ | tìm `info@dataocean.vn` (5 chỗ, thay cả 5) |
+| Câu hỏi thường gặp | `HỎI ĐÁP`; sửa xong thì sửa cùng nội dung trong khối `FAQPage` của `application/ld+json` ở đầu file |
+| Giới thiệu công ty, đoạn tiếng Anh | `GIỚI THIỆU` |
+| Email liên hệ | tìm `info@dataocean.vn` trong `index.html` và `llms.txt`, thay tất cả |
 | Tên công ty, mã số thuế, địa chỉ | `<footer>` và khối `application/ld+json` ở đầu file |
 
 ## Xem thử trước khi đưa lên

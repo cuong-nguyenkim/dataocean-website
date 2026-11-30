@@ -1,4 +1,18 @@
+# dataocean.vn: cho phép mọi công cụ tìm kiếm và trợ lý AI đọc toàn bộ trang
 User-agent: *
+Allow: /
+
+# Nêu rõ từng bot tìm kiếm và AI chính
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Google-Extended
+User-agent: OAI-SearchBot
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
 Allow: /
 
 Sitemap: https://dataocean.vn/sitemap.xml
