@@ -16,6 +16,10 @@ In English: Data Ocean JSC (an IMIP company, Hanoi, Vietnam) builds the Data Oce
 - Lộ trình triển khai: 120 ngày, năm giai đoạn (đánh giá hiện trạng, thiết kế kiến trúc, POC, pilot, mở rộng)
 - Khung pháp lý bám theo: Luật Dữ liệu 60/2024/QH15, Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15, Luật An ninh mạng 116/2025/QH15, Quyết định 20/2025/QĐ-TTg, Quyết định 2439/QĐ-TTg
 
+## Đối tác
+
+- Cognify (https://cognify.com.vn/): nền tảng học tập thích ứng và quản trị chuẩn đầu ra (OBE); đối tác triển khai và hợp tác nghiên cứu, phát triển của Data Ocean
+
 ## Trang
 
 - [Trang chủ](https://dataocean.vn/): giới thiệu nền tảng, kiến trúc, tuân thủ, lộ trình, câu hỏi thường gặp
