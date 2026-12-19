@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Ocean Platform — 디지털 전환과 AI를 위한 레이크하우스 데이터 플랫폼</title>
+<meta name="description" content="Data Ocean Platform은 개방형 레이크하우스 아키텍처 기반의 엔터프라이즈 데이터 플랫폼입니다. 데이터 통합, 데이터 거버넌스, MDM, 베트남 데이터 법규 준수를 갖추고 BI와 AI에 바로 활용할 수 있습니다. 온프레미스 또는 하이브리드로 120일 내 구축.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<script>document.documentElement.className='js'</script>
+<link rel="canonical" href="https://dataocean.vn/ko/">
+<link rel="alternate" hreflang="vi" href="https://dataocean.vn/">
+<link rel="alternate" hreflang="en" href="https://dataocean.vn/en/">
+<link rel="alternate" hreflang="ja" href="https://dataocean.vn/ja/">
+<link rel="alternate" hreflang="ko" href="https://dataocean.vn/ko/">
+<link rel="alternate" hreflang="zh-Hans" href="https://dataocean.vn/zh/">
+<link rel="alternate" hreflang="x-default" href="https://dataocean.vn/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Data Ocean">
+<meta property="og:title" content="Data Ocean Platform — 디지털 전환과 AI를 위한 통합 데이터 플랫폼">
+<meta property="og:description" content="데이터 통합, 국제 표준 거버넌스, 베트남 법규 준수, AI를 위한 준비.">
+<meta property="og:url" content="https://dataocean.vn/ko/">
+<meta property="og:image" content="https://dataocean.vn/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A1D4D">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bevietnampro-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=22f610acb1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://dataocean.vn/#org",
+   "name": "Data Ocean",
+   "legalName": "Công ty Cổ phần Data Ocean",
+   "alternateName": [
+    "Data Ocean JSC",
+    "DATA OCEAN JOINT STOCK COMPANY",
+    "DataOcean"
+   ],
+   "url": "https://dataocean.vn/",
+   "logo": "https://dataocean.vn/assets/apple-touch-icon.png",
+   "email": "info@dataocean.vn",
+   "foundingDate": "2026",
+   "taxID": "0111541519",
+   "description": "Data Ocean은 베트남의 기업과 정부 기관을 위해 개방형 레이크하우스 아키텍처 기반의 엔터프라이즈 데이터 플랫폼인 Data Ocean Platform을 개발합니다.",
+   "parentOrganization": {
+    "@type": "Organization",
+    "name": "IMIP Technology Group"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Tầng 5, Toà nhà Lucky, số 81 Trần Thái Tông, phường Cầu Giấy",
+    "addressLocality": "Hà Nội",
+    "addressCountry": "VN"
+   },
+   "areaServed": "VN",
+   "knowsAbout": [
+    "Data platform",
+    "Data lakehouse",
+    "Data governance",
+    "Master data management",
+    "Apache Iceberg",
+    "Vietnam data-law compliance",
+    "GenAI on enterprise data"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://dataocean.vn/#site",
+   "url": "https://dataocean.vn/",
+   "name": "Data Ocean",
+   "inLanguage": [
+    "vi",
+    "en",
+    "ja",
+    "ko",
+    "zh-Hans"
+   ],
+   "publisher": {
+    "@id": "https://dataocean.vn/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://dataocean.vn/#product",
+   "name": "Data Ocean Platform",
+   "applicationCategory": "BusinessApplication",
+   "applicationSubCategory": "Data platform, Data lakehouse, Data governance, Master data management",
+   "operatingSystem": "Kubernetes (on-premise, private cloud, hybrid cloud)",
+   "url": "https://dataocean.vn/ko/",
+   "inLanguage": "ko",
+   "description": "개방형 레이크하우스 아키텍처 기반의 엔터프라이즈 데이터 플랫폼. 9개 기능 계층(수집 및 통합, 오케스트레이션, Apache Iceberg 기반 레이크하우스, 데이터 거버넌스, Golden Record를 만드는 MDM, AI 및 생성형 AI, 분석, 보안 및 모니터링)으로 구성되며 설계 단계부터 베트남 데이터 법규를 준수합니다.",
+   "featureList": [
+    "개방형 레이크하우스 기반 데이터 통합(Apache Iceberg, Spark, Trino)",
+    "Kafka, Flink, CDC를 통한 실시간 수집",
+    "데이터 거버넌스: 메타데이터, 데이터 품질, 리니지, OPA 기반 RBAC/ABAC",
+    "Golden Record를 만드는 마스터 데이터 관리",
+    "현장에서 구동되는 오픈 언어 모델 기반 ChatToData와 ChatToDoc",
+    "베트남 법규를 위한 Policy Pack(데이터 컴플라이언스 팩)",
+    "온프레미스, 프라이빗 클라우드, 하이브리드 클라우드 구축"
+   ],
+   "provider": {
+    "@id": "https://dataocean.vn/#org"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://dataocean.vn/ko/#faq",
+   "inLanguage": "ko",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Data Ocean Platform이란 무엇입니까?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Data Ocean Platform은 개방형 레이크하우스 아키텍처 기반의 엔터프라이즈 데이터 플랫폼으로, Data Ocean Joint Stock Company(an IMIP company, 하노이)가 개발합니다. ERP, CRM, HRM, SCADA/IoT 등 여러 시스템의 데이터를 하나의 소스로 통합하며, 데이터 거버넌스, 마스터 데이터 관리(MDM), 보안, AI 계층을 기본 제공합니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Data Ocean은 어떤 조직에 적합합니까?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "중앙 집중식 데이터 거버넌스가 필요한 그룹사, 대기업, 정부 기관에 적합하며, 특히 데이터를 베트남 국내에 저장해야 하는 조직에 맞습니다. Data Ocean은 석유·가스, 에너지, 물류, 제조 분야의 데이터 인프라 구축 경험을 이어받았습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Databricks, Snowflake, Microsoft Fabric 같은 해외 클라우드 데이터 플랫폼과 무엇이 다릅니까?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "모두 뛰어난 제품입니다. Data Ocean은 베트남에서 사업하는 조직을 위해 설계되었습니다. 민감 데이터가 국내에 남도록 온프레미스 또는 하이브리드로 구축하고, 설계 단계부터 베트남 데이터 법규를 따르며, 개방형 표준으로 특정 공급업체에 종속되지 않고, 사용량 기반이 아닌 데이터 도메인 수 기준의 고정 요금을 적용합니다. 분석과 AI 워크로드를 위해 Microsoft Fabric, Google Cloud, AWS와도 연결됩니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Data Ocean 구축에는 얼마나 걸립니까?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "표준 로드맵은 120일(약 17주)이며 다섯 단계로 구성됩니다. 현황 진단, 아키텍처 설계, POC, 파일럿, 전사 확대입니다. 10주 차부터 실제 데이터로 실제 시스템이 구동됩니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Data Ocean의 비용은 어떻게 산정됩니까?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "비용은 연결하고 관리할 데이터 도메인 수로 정해지며 노드 수, 용량, 쿼리량과 무관합니다. Data Ocean 거버넌스 애플리케이션 라이선스, 검수 마일스톤별로 지급하는 구축 서비스, 연간 유지보수 지원으로 구성됩니다. 데이터 인프라 계층은 오픈소스로 라이선스 비용이 없습니다. 영구 구매 또는 연간 구독 중 선택할 수 있습니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "민감 데이터는 어디에 저장됩니까?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "개인 데이터, 핵심 운영 데이터, 총리 결정 20/2025/QD-TTg에 따른 중요·핵심 데이터는 항상 온프레미스 또는 베트남 국내 클라우드에 있습니다. 집계·처리·익명화된 데이터만 해외 클라우드로 나가며, 구역 간 모든 이동은 리니지와 감사 로그에 기록됩니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "사용 중인 ERP, CRM, BI 도구를 교체해야 합니까?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "아닙니다. Data Ocean은 운영 중인 ERP, CRM, HRM, e-Office, SCADA 등에 직접 연결되며 교체를 요구하지 않습니다. 대시보드는 Apache Superset에서 제공되고, Power BI, Tableau 등 BI 도구는 JDBC/ODBC로 연결됩니다."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Data Ocean에서 AI는 어떻게 작동합니까?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "AI 및 생성형 AI 계층은 레이크하우스의 관리된 데이터를 직접 활용합니다. ChatToData는 자연어(베트남어)로 수치를 질문해 표나 차트를 받고, ChatToDoc은 전자화된 문서에 대한 질문에 답합니다. 오픈 언어 모델(Llama, Qwen, Mistral)은 기업 인프라 안에서 구동되고, 답변은 질문자가 볼 수 있는 데이터 범위로 제한되며, 모든 쿼리가 감사 로그에 남습니다."
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<!-- Trang sinh tự động từ src/template.html và src/i18n/ko.json bằng tools/build.py. Sửa ở hai file đó, không sửa trực tiếp file này. -->
+<a class="skip" href="#noi-dung">본문으로 이동</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#dau-trang" aria-label="Data Ocean, 맨 위로">
+      <img src="../assets/logo-mark-160.png" alt="" width="38" height="38">
+      <b>DATA OCEAN</b>
+    </a>
+    <nav class="nav-links" id="menu" aria-label="주 메뉴">
+      <a href="#vi-sao">과제</a>
+      <a href="#nen-tang">플랫폼</a>
+      <a href="#khac-biet">차별점</a>
+      <a href="#tuan-thu">법규 준수</a>
+      <a href="#lo-trinh">구축 로드맵</a>
+      <a href="#gioi-thieu">회사 소개</a>
+      <a class="only-m" href="#lien-he">문의</a>
+    </nav>
+    <details class="lang"><summary aria-label="언어">KO</summary><ul><li><a href="../" lang="vi" hreflang="vi">Tiếng Việt</a></li><li><a href="../en/" lang="en" hreflang="en">English</a></li><li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../ko/" lang="ko" hreflang="ko" aria-current="page">한국어</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">메뉴</button>
+    <a class="btn btn-primary btn-small" href="#lien-he">진단 예약</a>
+  </div>
+</header>
+
+<main id="noi-dung">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="dau-trang">
+  <div class="wrap hero-grid">
+    <div>
+      <h1><span>기업에 데이터는 부족하지 않습니다.</span><span>부족한 것은 신뢰할&nbsp;수&nbsp;있는 데이터입니다.</span></h1>
+      <p class="lead">Data Ocean Platform은 모든 시스템의 데이터를 거버넌스와 보안이 내장된 하나의 개방형 레이크하우스 아키텍처로 모읍니다. 민감 데이터는 베트남 국내에 남고, BI(비즈니스 인텔리전스)와 AI는 통제된 동일한 수치 소스를 함께 사용합니다.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#lien-he">2시간 진단 예약</a>
+        <a class="link" href="#lo-trinh">120일 로드맵 보기</a>
+      </div>
+      <p class="hero-note">데이터 현황 진단 세션은 무료이며 계약 의무가 없습니다.</p>
+      <dl class="hero-facts">
+        <div><dt>개방형</dt><dd>데이터는 개방형 포맷으로, 기업 자체 인프라에 저장됩니다.</dd></div>
+        <div><dt>하이브리드</dt><dd>온프레미스, 프라이빗 클라우드 또는 해외 클라우드와의 결합.</dd></div>
+        <div><dt>법규 준수</dt><dd>설계 단계부터 베트남 데이터 법규 체계를 따릅니다.</dd></div>
+      </dl>
+    </div>
+
+    <div class="section-cut" id="nen-tang">
+      <div class="cut-title">
+        <h2>플랫폼 단면: 9개 기능 계층</h2>
+        <p>계층을 선택하면 상세 내용이 표시됩니다</p>
+      </div>
+      <div class="cut">
+        <div class="strata" role="group" aria-label="플랫폼 계층(활용 계층에서 데이터 소스까지)">
+          <button class="stratum" type="button" data-layer="8" style="--c:#2470E6;--d:7" aria-pressed="false"><span class="n">8</span><span class="nm">분석 및 애플리케이션</span><span class="en">Analytics &amp; Applications</span></button>
+          <button class="stratum" type="button" data-layer="7" style="--c:#1E62D0;--d:6" aria-pressed="false"><span class="n">7</span><span class="nm">AI 및 생성형 AI</span><span class="en">AI &amp; GenAI</span></button>
+          <button class="stratum" type="button" data-layer="6" style="--c:#1955BA;--d:5" aria-pressed="false"><span class="n">6</span><span class="nm">마스터 데이터 관리</span><span class="en">Master Data Management</span></button>
+          <button class="stratum" type="button" data-layer="5" style="--c:#1549A4;--d:4" aria-pressed="false"><span class="n">5</span><span class="nm">데이터 거버넌스</span><span class="en">Data Governance</span></button>
+          <button class="stratum" type="button" data-layer="4" style="--c:#113D8E;--d:3" aria-pressed="true"><span class="n">4</span><span class="nm">Lakehouse</span><span class="en">핵심 저장 및 처리</span></button>
+          <button class="stratum" type="button" data-layer="3" style="--c:#0E3278;--d:2" aria-pressed="false"><span class="n">3</span><span class="nm">오케스트레이션</span><span class="en">Orchestration</span></button>
+          <button class="stratum" type="button" data-layer="2" style="--c:#0B2762;--d:1" aria-pressed="false"><span class="n">2</span><span class="nm">수집 및 통합</span><span class="en">Ingestion &amp; Integration</span></button>
+          <button class="stratum" type="button" data-layer="1" style="--c:#081D4C;--d:0" aria-pressed="false"><span class="n">1</span><span class="nm">데이터 소스</span><span class="en">Data Sources</span></button>
+        </div>
+        <button class="stratum rail" type="button" data-layer="9" style="--d:3" aria-pressed="false"><span class="n">9</span><span class="nm">보안 및 모니터링</span></button>
+      </div>
+      <div class="cut-detail" id="layer-detail" aria-live="polite">
+        <div class="panel" data-panel="1">
+          <h3>계층 1. 데이터 소스</h3>
+          <p class="role">기업 내에서 데이터를 생성하는 모든 시스템. 구조, 형식, 속도가 다양합니다.</p>
+          <ul><li>ERP, CRM, HRM</li><li>e-Office, EAM</li><li>SCADA/DCS, IoT/OT</li><li>거래 데이터베이스</li><li>내부 및 파트너 API</li><li>파일, 전자화 문서</li></ul>
+        </div>
+        <div class="panel" data-panel="2">
+          <h3>계층 2. 수집 및 통합</h3>
+          <p class="role">소스 시스템에서 자동으로 수집하여 시스템 간 포인트 투 포인트 의존을 줄입니다.</p>
+          <ul><li>Airbyte: 배치, ELT</li><li>Debezium + Kafka: CDC</li><li>Apache Flink: 스트리밍</li><li>WSO2 API Manager</li><li>WSO2 Micro Integrator (ESB)</li><li>LGSP, NGSP 연계</li></ul>
+        </div>
+        <div class="panel" data-panel="3">
+          <h3>계층 3. 오케스트레이션</h3>
+          <p class="role">모든 처리 흐름을 표준 워크플로로 조율하며, 통제되고 장애 시 복구할 수 있습니다.</p>
+          <ul><li>Apache Airflow</li><li>파이프라인 스케줄링</li><li>의존성 관리</li><li>재시도 및 오류 처리</li><li>SLA 추적</li></ul>
+        </div>
+        <div class="panel on" data-panel="4">
+          <h3>계층 4. Lakehouse</h3>
+          <p class="role">핵심 저장·처리 계층. 데이터 레이크처럼 유연하고 데이터 웨어하우스처럼 일관되고 규율이 있습니다.</p>
+          <ul><li>S3 호환 오브젝트 스토리지</li><li>Apache Iceberg + Lakekeeper 카탈로그</li><li>Medallion: Raw, Staging, Golden</li><li>Apache Spark</li><li>Trino</li><li>dbt</li></ul>
+        </div>
+        <div class="panel" data-panel="5">
+          <h3>계층 5. 데이터 거버넌스</h3>
+          <p class="role">데이터의 신뢰성, 규정 준수, 감사 가능성을 보장합니다.</p>
+          <ul><li>OpenMetadata: 카탈로그, 용어집, 리니지</li><li>자동 데이터 품질 검사</li><li>OPA: RBAC 및 ABAC</li><li>DataOcean CMP: 승인 워크플로</li><li>Policy Pack</li></ul>
+        </div>
+        <div class="panel" data-panel="6">
+          <h3>계층 6. 마스터 데이터 관리(MDM)</h3>
+          <p class="role">핵심 엔터티마다 단 하나의 표준 레코드를 만들고 유지합니다.</p>
+          <ul><li>DataOcean MDM</li><li>Golden Record</li><li>매칭, 병합, 중복 제거</li><li>소스 우선순위 규칙</li><li>버전 관리</li><li>Asset360, Customer360</li></ul>
+        </div>
+        <div class="panel" data-panel="7">
+          <h3>계층 7. AI 및 생성형 AI</h3>
+          <p class="role">AI가 레이크하우스의 관리된 데이터를 정형·비정형 구분 없이 직접 활용합니다.</p>
+          <ul><li>RAG pipeline</li><li>Vector database</li><li>현장에서 구동되는 오픈 LLM: Llama, Qwen, Mistral</li><li>MCP 기반 AI 에이전트</li><li>시맨틱 검색</li></ul>
+        </div>
+        <div class="panel" data-panel="8">
+          <h3>계층 8. 분석 및 애플리케이션</h3>
+          <p class="role">데이터를 의사결정을 위한 지식으로 바꿉니다. 보고서, 자연어 질의응답, API.</p>
+          <ul><li>Apache Superset 기반 대시보드와 보고서</li><li>ChatToData</li><li>ChatToDoc</li><li>데이터 API 및 마켓플레이스</li><li>JupyterHub + MLflow</li><li>Power BI, Tableau 연결</li></ul>
+        </div>
+        <div class="panel" data-panel="9">
+          <h3>계층 9. 보안 및 모니터링</h3>
+          <p class="role">모든 계층을 아우르며 플랫폼을 보호하고 운영 상태를 모니터링합니다.</p>
+          <ul><li>Keycloak: SSO, OAuth2/OIDC, LDAP/AD</li><li>저장 및 전송 시 암호화</li><li>Audit log</li><li>로그, 메트릭, 트레이스</li><li>SIEM 연동</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VÌ SAO ================= -->
+<section class="band band-paper" id="vi-sao">
+  <div class="wrap">
+    <div class="head">
+      <h2>어느 기업이나 겪는 다섯 가지 데이터 병목</h2>
+      <p>업무 소프트웨어에 수백억 동을 투자하고도, 경영진의 단순해 보이는 질문 하나에 답하는 데 며칠이 걸립니다. 원인은 특정 소프트웨어가 아니라 데이터가 조직되는 방식에 있습니다.</p>
+    </div>
+    <table class="ledger" style="--conseq:'결과: '">
+      <thead><tr><th scope="col">병목</th><th scope="col">실제 모습</th><th scope="col">결과</th></tr></thead>
+      <tbody>
+        <tr><td>분산된 데이터</td><td>ERP, CRM, HRM, e-Office, EAM, IoT/SCADA 등 각 시스템이 저마다의 기준으로 데이터를 만들고 분리된 사일로에 보관합니다.</td><td>공식 수치 소스가 없어 모든 보고서를 수작업으로 대조해야 합니다.</td></tr>
+        <tr><td>단절된 통합</td><td>시스템을 한 쌍씩 포인트 투 포인트로 연결하며, 시스템 하나를 추가하면 파이프라인을 처음부터 다시 작성합니다.</td><td>IT 비용은 계속 늘지만 그만큼의 가치는 생기지 않고, 이미 있는 데이터를 손으로 다시 입력하는 곳도 많습니다.</td></tr>
+        <tr><td>규제 준수 압박</td><td>데이터법, 개인정보보호법, 사이버보안법, 디지털전환법 및 관련 시행령.</td><td>중요 데이터를 분류하지 못하고, 출처를 추적하지 못하며, 소명 요구에 대응하지 못합니다.</td></tr>
+        <tr><td>실시간 데이터 부재</td><td>ETL은 야간에 실행되고, 대시보드는 몇 시간에서 며칠씩 늦습니다.</td><td>경영진은 어제의 모습을 보고 결정합니다.</td></tr>
+        <tr><td>AI 도입의 장벽</td><td>데이터가 누락되거나 틀리거나 중복되고, 설명하는 메타데이터도 출처를 증명하는 리니지도 없습니다.</td><td>AI 모델을 실제 운영에 쓸 만큼 신뢰할 수 없어 프로젝트가 시범 단계에서 멈춥니다.</td></tr>
+      </tbody>
+    </table>
+    <p class="pull">데이터가 틀리면 BI 도구는 틀린 데이터에 색을 입힐 뿐이고, 잘못된 결정을 더 빨리 내리게 합니다.</p>
+  </div>
+</section>
+
+<!-- ================= KHÁC BIỆT ================= -->
+<section class="band band-deep" id="khac-biet">
+  <div class="wrap">
+    <div class="head">
+      <h2>Data Ocean의 다섯 가지 차별점</h2>
+      <p>베트남에서 사업하는 기업의 현실적인 질문은 “세계 최고의 플랫폼이 무엇인가”가 아니라, 충분히 강력하고, 현지 법규를 준수하며, 특정 공급업체에 종속되지 않고, 감당할 수 있는 비용의 플랫폼이 무엇인가입니다.</p>
+    </div>
+    <ul class="five">
+      <li><h3>개방형 아키텍처</h3><p>Apache Iceberg, Kafka, Spark, Trino, OpenMetadata, OPA 위에 구축했습니다. 데이터는 고객 인프라에 개방형 포맷으로 저장되므로 도구를 바꿔도 데이터를 다시 변환할 필요가 없습니다.</p></li>
+      <li><h3>태생부터 하이브리드</h3><p>개인 데이터와 중요·핵심 데이터는 베트남 국내에 남습니다. 집계되거나 익명화된 데이터만 해외 클라우드로 나가며, 구역 간 모든 이동은 리니지와 감사 로그에 기록됩니다.</p></li>
+      <li><h3>실시간</h3><p>Kafka, Flink, Spark Streaming, CDC 기반 파이프라인. 데이터는 발생하는 즉시 사용할 수 있으며 야간 배치를 기다리지 않습니다.</p></li>
+      <li><h3>MDM을 통한 Golden Record</h3><p>고객, 공급업체, 인력, 자산, 제품마다 단 하나의 표준 레코드. BI와 AI가 일관된 결과를 내기 위한 조건입니다.</p></li>
+      <li><h3>범위 기준 고정 비용</h3><p>가격은 데이터 도메인 수로 정해지며 노드, 용량, 쿼리량과 무관합니다. 데이터가 늘어도 비용은 늘지 않습니다.</p></li>
+    </ul>
+    <div class="split-note">
+      <div><h4>데이터 인프라: 오픈소스</h4><p>저장, 처리, 쿼리, 오케스트레이션에 오픈소스 기술을 사용하며 라이선스 비용이 없습니다. 기업이 데이터를 소유하고 종속되지 않습니다.</p></div>
+      <div><h4>거버넌스 애플리케이션: Data Ocean의 상용 제품</h4><p>DataOcean MDM, 데이터 운영 관리 플랫폼 CMP, Text-to-Data는 라이선스 소프트웨어로, 장기적으로 개발되며 SLA에 따라 지원됩니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUẢN TRỊ + AI ================= -->
+<section class="band band-paper" id="quan-tri">
+  <div class="wrap">
+    <div class="head">
+      <h2>정확하고, 충분하고, 깨끗하고, 언제나 준비된 데이터</h2>
+      <p>데이터 거버넌스 규정은 기술 플랫폼이 뒷받침될 때에만 작동합니다. Data Ocean은 다섯 가지 구성 요소를 기본 탑재하여 재무와 자산을 관리하듯 데이터를 관리할 수 있게 합니다.</p>
+    </div>
+    <div class="duo">
+      <dl class="gov">
+        <div><dt>중앙 집중식 메타데이터</dt><dd>하나의 공통 데이터 언어. “순매출”이나 “활성 고객”은 전사에서 한 번만 정의됩니다.</dd></div>
+        <div><dt>자동 데이터 품질 검사</dt><dd>검사 규칙은 한 번 정의하면 데이터가 지나갈 때마다 실행됩니다. 누락, 형식 오류, 중복, 소스 간 불일치.</dd></div>
+        <div><dt>소스에서 보고서까지의 리니지</dt><dd>하나의 수치를 그것을 만든 시스템, 파이프라인, 변환 과정까지 추적하여 감사와 소명에 대응합니다.</dd></div>
+        <div><dt>OPA 기반 RBAC·ABAC 접근 제어</dt><dd>적합한 사람, 적합한 데이터, 적합한 목적. 정책은 한 곳에 모여 버전이 관리되고 소스 코드처럼 검토됩니다.</dd></div>
+        <div><dt>변경 승인 워크플로</dt><dd>스키마, 파이프라인, 권한, 외부 데이터 공유의 변경에는 요청자, 승인자, 추적 가능한 이력이 남습니다.</dd></div>
+      </dl>
+      <div class="ai">
+        <h3>관리된 데이터 위의 AI</h3>
+        <p>AI 계층은 보고서와 같은 데이터 소스를 사용하고 같은 접근 정책을 따릅니다. 별도의 AI 시스템으로 데이터를 복사할 필요가 없습니다.</p>
+        <div class="chat" role="img" aria-label="ChatToData 예시: 사용자가 3분기 사업부별 생산량을 질문하면, 시스템이 데이터 출처와 조회 권한 범위를 함께 표시한 수치 표를 반환">
+          <p class="q">3분기 사업부별 생산량은 계획 대비 어떻습니까?</p>
+          <div class="a">
+            <p>3분기 실제 생산량(계획 대비, 사업부별):</p>
+            <div class="bars">
+              <div><span>사업부 A</span><i style="--w:100%"></i><b>104%</b></div>
+              <div><span>사업부 B</span><i style="--w:93%"></i><b>97%</b></div>
+              <div><span>사업부 C</span><i style="--w:85%"></i><b>88%</b></div>
+            </div>
+            <div class="src">
+              <span><strong>출처:</strong> Golden 테이블 “분기별 생산량”</span>
+              <span><strong>쿼리:</strong> 자동 생성된 SQL을 Trino로 실행</span>
+              <span><strong>범위:</strong> 질문자의 조회 권한 범위 내</span>
+            </div>
+          </div>
+        </div>
+        <p class="caption">ChatToData 예시 화면. 수치는 가정입니다.</p>
+        <ul class="checks">
+          <li><b>ChatToData</b>: 자연어(베트남어)로 수치를 질문하고 표나 차트로 답을 받습니다.</li>
+          <li><b>ChatToDoc</b>: 전자화된 계약서, 업무 절차, 사내 규정에 대한 질의응답.</li>
+          <li>오픈 언어 모델(Llama, Qwen, Mistral)이 기업 인프라 안에서 구동됩니다.</li>
+          <li>모든 답변은 원본 테이블이나 문서까지 추적되며, 모든 질문이 감사 로그에 남습니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TUÂN THỦ ================= -->
+<section class="band" id="tuan-thu">
+  <div class="wrap">
+    <div class="head">
+      <h2>분석 역량을 희생하지 않는 베트남 법규 준수</h2>
+      <p>민감 데이터는 베트남 국내에 있어야 하지만, 가장 강력한 연산 자원과 AI 모델은 해외 클라우드에 있습니다. Data Ocean의 하이브리드 아키텍처는 설계에 고정된 세 가지 원칙으로 이 모순을 해소합니다.</p>
+    </div>
+
+    <div class="zones">
+      <div class="zone zone-in">
+        <h3>베트남 국내에 남는 데이터</h3>
+        <p class="sub">온프레미스 또는 국내 클라우드</p>
+        <ul>
+          <li>개인 데이터</li>
+          <li>핵심 운영 데이터</li>
+          <li>총리 결정 20/2025/QD-TTg에 따른 중요 데이터·핵심 데이터</li>
+        </ul>
+      </div>
+      <div class="gate"><span>구역 간 모든 이동은 리니지와 감사 로그에 기록</span></div>
+      <div class="zone zone-out">
+        <h3>해외 클라우드로 보낼 수 있는 데이터</h3>
+        <p class="sub">Microsoft Fabric, Google Cloud, AWS</p>
+        <ul>
+          <li>집계된 데이터</li>
+          <li>처리되었거나 익명화된 데이터</li>
+          <li>대규모 분석과 AI 학습을 위한 데이터 프로덕트</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="comply">
+      <div>
+        <h3>플랫폼이 따르는 법적 체계</h3>
+        <p class="intro">2023~2025년 사이 베트남은 데이터 관련 법적 체계를 거의 완비했습니다. 과거에는 “있으면 좋은” 수준이던 요건 다수가 이제 의무입니다.</p>
+        <div class="laws">
+          <details open>
+            <summary>6개 법률</summary>
+            <ul>
+              <li><b>데이터법(제60/2024/QH15호)</b>수명주기에 따른 데이터 거버넌스, 데이터 분류와 등록, 통일된 기준에 따른 연결과 공유.</li>
+              <li><b>개인정보보호법(제91/2025/QH15호)</b>개인 데이터 접근 로그, 영향 평가, 정보주체 권리 지원.</li>
+              <li><b>사이버보안법(제116/2025/QH15호)</b>등급별 분류, 접근 통제와 암호화, 사고 모니터링과 대응.</li>
+              <li><b>디지털전환법(제148/2025/QH15호)</b>공용 데이터 인프라, 데이터 표준화와 시스템 간 상호운용성.</li>
+              <li><b>전자거래법(제20/2023/QH15호)</b>전자 데이터의 무결성과 증명 가능성, 변경 이력 보존.</li>
+              <li><b>기록보존법(제33/2024/QH15호)</b>디지털 데이터의 수명주기 정책과 보존 기간.</li>
+            </ul>
+          </details>
+          <details>
+            <summary>5개 시행령 및 결정</summary>
+            <ul>
+              <li><b>시행령 165/2025/ND-CP</b>데이터법의 세부 규정과 시행 조치.</li>
+              <li><b>시행령 356/2025/ND-CP</b>개인정보보호법의 세부 규정과 시행 조치.</li>
+              <li><b>총리 결정 20/2025/QD-TTg</b>중요 데이터·핵심 데이터 목록. 어떤 데이터가 국내에 남아야 하는지 판단하는 근거입니다.</li>
+              <li><b>총리 결정 2439/QD-TTg</b>국가 데이터 아키텍처 프레임워크, 국가 데이터 거버넌스·관리 프레임워크, 공용 데이터 사전.</li>
+              <li><b>총리 결정 142/QD-TTg</b>2030년까지의 국가 데이터 전략.</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <div class="pack">
+        <h3>Policy Pack(데이터 컴플라이언스 팩)</h3>
+        <p class="intro">법적 의무를 플랫폼에서 바로 실행되는 구성으로 패키징했으며, 다섯 계층으로 이루어집니다.</p>
+        <ol>
+          <li>데이터 분류 라벨</li>
+          <li>접근 정책(OPA)</li>
+          <li>처리 및 승인 워크플로(CMP)</li>
+          <li>기록 및 보고서 템플릿</li>
+          <li>모니터링과 준수 증빙</li>
+        </ol>
+        <dl>
+          <div><dt>베트남 데이터 컴플라이언스 팩(Core VN)</dt><dd>모든 구축 프로젝트에 포함됩니다. 개인정보보호법, 데이터법, 사이버보안법, 기록보존법, 전자거래법을 포괄하며 ISO 27001/27701에 매핑됩니다.</dd></div>
+          <div><dt>산업별 컴플라이언스 팩</dt><dd>은행, 에너지·석유가스, OT/SCADA, 제조, 의료.</dd></div>
+          <div><dt>법 개정 시 업데이트</dt><dd>새 법령이 공포되면 유지보수 지원 범위 안에서 팩이 업데이트됩니다.</dd></div>
+        </dl>
+        <p class="fine">Data Ocean은 컴플라이언스 소프트웨어와 구성을 제공하며, 법률 자문 서비스는 제공하지 않습니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LỘ TRÌNH ================= -->
+<section class="band band-paper" id="lo-trinh">
+  <div class="wrap">
+    <div class="head">
+      <h2>120일, 통제된 다섯 단계의 로드맵</h2>
+      <p>조사부터 완성된 플랫폼까지 약 17주. 경영진은 전사 확대를 결정하기 전인 10주 차부터 실제 데이터로 구동되는 실제 시스템을 확인합니다.</p>
+    </div>
+    <ol class="road">
+      <li class="phase" style="--w:2;--c:#2470E6"><div class="bar"><span class="wk">2주</span><h3>현황 진단</h3></div><p><b>산출물</b>데이터 현황 보고서와 전체 로드맵.</p></li>
+      <li class="phase" style="--w:3;--c:#1955BA"><div class="bar"><span class="wk">3주</span><h3>아키텍처 설계</h3></div><p><b>산출물</b>경영진이 승인한 3~5년 데이터 아키텍처 청사진.</p></li>
+      <li class="phase" style="--w:5;--c:#113D8E"><div class="bar"><span class="wk">5주</span><h3>POC</h3></div><p><b>산출물</b>2~3개 소스 시스템의 실제 데이터로 구동되는 실제 시스템. 표준 Iceberg 테이블, 한 도메인의 Golden Record, 샘플 대시보드.</p></li>
+      <li class="phase" style="--w:3;--c:#0B2762"><div class="bar"><span class="wk">3주</span><h3>Pilot</h3></div><p><b>산출물</b>5~10개 시스템을 연결하고 실제 환경에 맞게 조정한 시범 운영 버전.</p></li>
+      <li class="phase" style="--w:4;--c:#061233"><div class="bar"><span class="wk">4주</span><h3>전사 확대</h3></div><p><b>산출물</b>BI와 AI를 대규모로 활용할 준비가 된 완성된 데이터 플랫폼.</p></li>
+    </ol>
+    <div class="road-foot">
+      <div><h4>단계마다 별도의 투자 결정</h4><p>1, 2, 3단계 이후 중단하거나 방향을 바꿀 수 있습니다. 현황 보고서, 청사진, POC 시스템은 모두 독립적으로 활용할 수 있는 자산입니다.</p></div>
+      <div><h4>산출물 기준 검수</h4><p>구축 서비스는 각 단계의 검수 시점에 지급되며, 일괄 도급 프로젝트처럼 위험을 한 번의 결정에 몰아넣지 않습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HỎI ĐÁP ================= -->
+<section class="band" id="hoi-dap">
+  <div class="wrap">
+    <div class="head">
+      <h2>Data Ocean 자주 묻는 질문</h2>
+    </div>
+    <div class="laws faq">
+        <details open>
+          <summary>Data Ocean Platform이란 무엇입니까?</summary>
+          <p>Data Ocean Platform은 개방형 레이크하우스 아키텍처 기반의 엔터프라이즈 데이터 플랫폼으로, Data Ocean Joint Stock Company(an IMIP company, 하노이)가 개발합니다. ERP, CRM, HRM, SCADA/IoT 등 여러 시스템의 데이터를 하나의 소스로 통합하며, 데이터 거버넌스, 마스터 데이터 관리(MDM), 보안, AI 계층을 기본 제공합니다.</p>
+        </details>
+        <details>
+          <summary>Data Ocean은 어떤 조직에 적합합니까?</summary>
+          <p>중앙 집중식 데이터 거버넌스가 필요한 그룹사, 대기업, 정부 기관에 적합하며, 특히 데이터를 베트남 국내에 저장해야 하는 조직에 맞습니다. Data Ocean은 석유·가스, 에너지, 물류, 제조 분야의 데이터 인프라 구축 경험을 이어받았습니다.</p>
+        </details>
+        <details>
+          <summary>Databricks, Snowflake, Microsoft Fabric 같은 해외 클라우드 데이터 플랫폼과 무엇이 다릅니까?</summary>
+          <p>모두 뛰어난 제품입니다. Data Ocean은 베트남에서 사업하는 조직을 위해 설계되었습니다. 민감 데이터가 국내에 남도록 온프레미스 또는 하이브리드로 구축하고, 설계 단계부터 베트남 데이터 법규를 따르며, 개방형 표준으로 특정 공급업체에 종속되지 않고, 사용량 기반이 아닌 데이터 도메인 수 기준의 고정 요금을 적용합니다. 분석과 AI 워크로드를 위해 Microsoft Fabric, Google Cloud, AWS와도 연결됩니다.</p>
+        </details>
+        <details>
+          <summary>Data Ocean 구축에는 얼마나 걸립니까?</summary>
+          <p>표준 로드맵은 120일(약 17주)이며 다섯 단계로 구성됩니다. 현황 진단, 아키텍처 설계, POC, 파일럿, 전사 확대입니다. 10주 차부터 실제 데이터로 실제 시스템이 구동됩니다.</p>
+        </details>
+        <details>
+          <summary>Data Ocean의 비용은 어떻게 산정됩니까?</summary>
+          <p>비용은 연결하고 관리할 데이터 도메인 수로 정해지며 노드 수, 용량, 쿼리량과 무관합니다. Data Ocean 거버넌스 애플리케이션 라이선스, 검수 마일스톤별로 지급하는 구축 서비스, 연간 유지보수 지원으로 구성됩니다. 데이터 인프라 계층은 오픈소스로 라이선스 비용이 없습니다. 영구 구매 또는 연간 구독 중 선택할 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>민감 데이터는 어디에 저장됩니까?</summary>
+          <p>개인 데이터, 핵심 운영 데이터, 총리 결정 20/2025/QD-TTg에 따른 중요·핵심 데이터는 항상 온프레미스 또는 베트남 국내 클라우드에 있습니다. 집계·처리·익명화된 데이터만 해외 클라우드로 나가며, 구역 간 모든 이동은 리니지와 감사 로그에 기록됩니다.</p>
+        </details>
+        <details>
+          <summary>사용 중인 ERP, CRM, BI 도구를 교체해야 합니까?</summary>
+          <p>아닙니다. Data Ocean은 운영 중인 ERP, CRM, HRM, e-Office, SCADA 등에 직접 연결되며 교체를 요구하지 않습니다. 대시보드는 Apache Superset에서 제공되고, Power BI, Tableau 등 BI 도구는 JDBC/ODBC로 연결됩니다.</p>
+        </details>
+        <details>
+          <summary>Data Ocean에서 AI는 어떻게 작동합니까?</summary>
+          <p>AI 및 생성형 AI 계층은 레이크하우스의 관리된 데이터를 직접 활용합니다. ChatToData는 자연어(베트남어)로 수치를 질문해 표나 차트를 받고, ChatToDoc은 전자화된 문서에 대한 질문에 답합니다. 오픈 언어 모델(Llama, Qwen, Mistral)은 기업 인프라 안에서 구동되고, 답변은 질문자가 볼 수 있는 데이터 범위로 제한되며, 모든 쿼리가 감사 로그에 남습니다.</p>
+        </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GIỚI THIỆU ================= -->
+<section class="band band-deep" id="gioi-thieu">
+  <div class="wrap">
+    <div class="head">
+      <h2>하나의 회사, 하나의 제품: 엔터프라이즈 데이터 플랫폼</h2>
+    </div>
+    <div class="about">
+      <div>
+        <h3>Data Ocean, an IMIP company</h3>
+        <p>Data Ocean은 엔터프라이즈 데이터 플랫폼에 전념하기 위해 2026년 IMIP Technology Group에서 분사하여 설립되었습니다. 베트남의 석유·가스, 에너지, 물류, 제조 분야 대기업에 데이터 인프라를 구축해 온 기술력과 경험을 이어받았습니다.</p>
+      </div>
+      <div>
+        <h3>IMIP Technology Group</h3>
+        <p>하노이에 본사를 둔 기술 기업. 2006년부터 IMIP는 전 세계 소프트웨어 공급업체를 위해 업무 프로세스 자동화 솔루션부터 정보보안, 은행, 기업용 데이터 플랫폼까지 소프트웨어를 개발해 왔습니다.</p>
+      </div>
+    </div>
+    <div class="partners">
+      <h3>파트너</h3>
+      <p><b>Cognify</b>는 학교와 기업 아카데미를 위한 적응형 학습 및 성과기반교육(OBE) 관리 플랫폼입니다. Data Ocean과 Cognify는 구축 파트너이며 연구개발에 협력하고 있습니다. 자세한 내용은 <a href="https://cognify.com.vn/" target="_blank" rel="noopener">cognify.com.vn</a>에서 확인하세요.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIÊN HỆ ================= -->
+<section class="band band-trench" id="lien-he">
+  <div class="wrap contact">
+    <div>
+      <h2>2시간 워크세션으로 시작하세요</h2>
+      <p class="lead">Data Ocean이 귀사 팀과 함께 데이터 현황을 빠르게 점검합니다. 무료이며 계약 의무가 없습니다.</p>
+      <ol>
+        <li>운영 중인 소스 시스템을 점검합니다.</li>
+        <li>비용을 가장 많이 발생시키는 데이터 병목 세 가지를 찾습니다.</li>
+        <li>우선 유스케이스와 적합한 구축 범위를 정리합니다.</li>
+      </ol>
+    </div>
+    <div class="card-contact">
+      <h3>이메일로 요청하기</h3>
+      <a class="mail" id="mail-text" href="mailto:info@dataocean.vn?subject=%EB%8D%B0%EC%9D%B4%ED%84%B0%20%ED%98%84%ED%99%A9%20%EC%A7%84%EB%8B%A8%20%EC%84%B8%EC%85%98%20%EC%9A%94%EC%B2%AD">info@dataocean.vn</a>
+      <div class="row">
+        <a class="btn btn-light" href="mailto:info@dataocean.vn?subject=%EB%8D%B0%EC%9D%B4%ED%84%B0%20%ED%98%84%ED%99%A9%20%EC%A7%84%EB%8B%A8%20%EC%84%B8%EC%85%98%20%EC%9A%94%EC%B2%AD">이메일 작성</a>
+        <button class="btn btn-ghost" type="button" id="copy-mail" data-ok="주소를 복사했습니다." data-fail="복사하지 못했습니다. 위 주소를 직접 복사해 주세요.">주소 복사</button>
+      </div>
+      <p class="hint">회사명과 현재 사용 중인 주요 시스템을 알려 주세요. Data Ocean이 일정 조율을 위해 회신드리겠습니다. <span id="copied" role="status"></span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#dau-trang"><img src="../assets/logo-mark-160.png" alt="" width="38" height="38"><b>DATA OCEAN</b></a>
+        <p>Data Ocean Joint Stock Company (Công ty Cổ phần Data Ocean)</p>
+        <p>사업자 세금번호: 0111541519</p>
+        <p>5th Floor, Lucky Building, 81 Tran Thai Tong, Cau Giay Ward, Hanoi, Vietnam</p>
+        <p>이메일: <a href="mailto:info@dataocean.vn">info@dataocean.vn</a></p>
+      </div>
+      <nav aria-label="하단 메뉴">
+        <a href="#vi-sao">과제</a>
+        <a href="#nen-tang">플랫폼</a>
+        <a href="#khac-biet">차별점</a>
+        <a href="#quan-tri">거버넌스와 AI</a>
+        <a href="#tuan-thu">법규 준수</a>
+        <a href="#lo-trinh">구축 로드맵</a>
+        <a href="#hoi-dap">자주 묻는 질문</a>
+        <a href="#lien-he">문의</a>
+      </nav>
+    </div>
+    <p class="copy">© <span id="year">2026</span> Data Ocean. 오픈소스 제품과 클라우드 플랫폼의 명칭은 각 소유자에게 있습니다. 이 페이지의 내용은 법률 자문이 아닙니다.</p>
+    <nav class="langs" aria-label="언어"><a href="../" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko" aria-current="page">한국어</a><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></nav>
+  </div>
+</footer>
+
+<script src="../assets/site.js?v=c53e8fd67a"></script>
+</body>
+</html>

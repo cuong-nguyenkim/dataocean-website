@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Ocean Platform — 面向数字化转型与 AI 的湖仓一体数据平台</title>
+<meta name="description" content="Data Ocean Platform 是基于开放湖仓架构的企业级数据平台：数据整合、数据治理、主数据管理，符合越南数据法规，为 BI 与 AI 做好准备。支持本地或混合部署，120 天上线。">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<script>document.documentElement.className='js'</script>
+<link rel="canonical" href="https://dataocean.vn/zh/">
+<link rel="alternate" hreflang="vi" href="https://dataocean.vn/">
+<link rel="alternate" hreflang="en" href="https://dataocean.vn/en/">
+<link rel="alternate" hreflang="ja" href="https://dataocean.vn/ja/">
+<link rel="alternate" hreflang="ko" href="https://dataocean.vn/ko/">
+<link rel="alternate" hreflang="zh-Hans" href="https://dataocean.vn/zh/">
+<link rel="alternate" hreflang="x-default" href="https://dataocean.vn/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:site_name" content="Data Ocean">
+<meta property="og:title" content="Data Ocean Platform — 面向数字化转型与 AI 的统一数据平台">
+<meta property="og:description" content="整合数据，按国际标准治理，符合越南法规，为 AI 做好准备。">
+<meta property="og:url" content="https://dataocean.vn/zh/">
+<meta property="og:image" content="https://dataocean.vn/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A1D4D">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bevietnampro-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=22f610acb1">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://dataocean.vn/#org",
+   "name": "Data Ocean",
+   "legalName": "Công ty Cổ phần Data Ocean",
+   "alternateName": [
+    "Data Ocean JSC",
+    "DATA OCEAN JOINT STOCK COMPANY",
+    "DataOcean"
+   ],
+   "url": "https://dataocean.vn/",
+   "logo": "https://dataocean.vn/assets/apple-touch-icon.png",
+   "email": "info@dataocean.vn",
+   "foundingDate": "2026",
+   "taxID": "0111541519",
+   "description": "Data Ocean 开发 Data Ocean Platform，一个基于开放湖仓架构、面向越南企业和政府机构的企业级数据平台。",
+   "parentOrganization": {
+    "@type": "Organization",
+    "name": "IMIP Technology Group"
+   },
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Tầng 5, Toà nhà Lucky, số 81 Trần Thái Tông, phường Cầu Giấy",
+    "addressLocality": "Hà Nội",
+    "addressCountry": "VN"
+   },
+   "areaServed": "VN",
+   "knowsAbout": [
+    "Data platform",
+    "Data lakehouse",
+    "Data governance",
+    "Master data management",
+    "Apache Iceberg",
+    "Vietnam data-law compliance",
+    "GenAI on enterprise data"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://dataocean.vn/#site",
+   "url": "https://dataocean.vn/",
+   "name": "Data Ocean",
+   "inLanguage": [
+    "vi",
+    "en",
+    "ja",
+    "ko",
+    "zh-Hans"
+   ],
+   "publisher": {
+    "@id": "https://dataocean.vn/#org"
+   }
+  },
+  {
+   "@type": "SoftwareApplication",
+   "@id": "https://dataocean.vn/#product",
+   "name": "Data Ocean Platform",
+   "applicationCategory": "BusinessApplication",
+   "applicationSubCategory": "Data platform, Data lakehouse, Data governance, Master data management",
+   "operatingSystem": "Kubernetes (on-premise, private cloud, hybrid cloud)",
+   "url": "https://dataocean.vn/zh/",
+   "inLanguage": "zh-Hans",
+   "description": "基于开放湖仓架构的企业级数据平台，包含 9 个功能层：采集与集成、编排调度、基于 Apache Iceberg 的湖仓、数据治理、形成 Golden Record 的主数据管理、AI 与生成式 AI、分析、安全与监控。从设计之初即符合越南数据法规。",
+   "featureList": [
+    "在开放湖仓上整合数据（Apache Iceberg、Spark、Trino）",
+    "通过 Kafka、Flink、CDC 实时采集",
+    "数据治理：元数据、数据质量、血缘、基于 OPA 的 RBAC/ABAC",
+    "形成 Golden Record 的主数据管理",
+    "基于本地运行的开源语言模型的 ChatToData 与 ChatToDoc",
+    "面向越南法规的 Policy Pack（数据合规包）",
+    "本地、私有云或混合云部署"
+   ],
+   "provider": {
+    "@id": "https://dataocean.vn/#org"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "@id": "https://dataocean.vn/zh/#faq",
+   "inLanguage": "zh-Hans",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Data Ocean Platform 是什么？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Data Ocean Platform 是基于开放湖仓架构的企业级数据平台，由 Data Ocean Joint Stock Company（an IMIP company，河内）开发。平台把 ERP、CRM、HRM、SCADA/IoT 等系统的数据整合到统一来源，内置数据治理、主数据管理（MDM）、安全和 AI 层。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Data Ocean 适合哪些组织？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "需要集中治理数据的集团、大型企业和政府机构，尤其是数据必须存放在越南境内的单位。Data Ocean 传承了在油气、能源、物流和制造行业建设数据基础设施的经验。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Data Ocean 与 Databricks、Snowflake、Microsoft Fabric 等国际云数据平台有什么不同？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "这些都是很强的产品。Data Ocean 面向在越南经营的组织设计：本地或混合部署，让敏感数据留在境内；从设计之初即遵循越南数据法规；基于开放标准，不被单一厂商锁定；按数据域数量固定收费，而非按用量计费。平台仍可连接 Microsoft Fabric、Google Cloud 和 AWS，用于分析和 AI 负载。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Data Ocean 的实施需要多长时间？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "标准路线为 120 天（约 17 周），分五个阶段：现状评估、架构设计、POC、试点、全企业推广。从第十周起，系统即可用真实数据运行。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Data Ocean 如何计费？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "费用按需要连接和治理的数据域数量确定，不按节点数、容量或查询量计算。费用包括 Data Ocean 治理应用的许可、按验收节点付款的实施服务，以及年度维护支持；数据基础设施层采用开源技术，没有许可费用。企业可选择永久购买或按年订阅。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "敏感数据存放在哪里？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "个人数据、关键运营数据，以及第 20/2025/QD-TTg 号总理决定规定的重要数据、核心数据，始终存放在本地或越南境内的云上。只有汇总、处理或匿名化后的数据才会上到国际云，所有跨区流动都会记录血缘和审计日志。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "需要更换现有的 ERP、CRM 或 BI 工具吗？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "不需要。Data Ocean 直接连接正在运行的 ERP、CRM、HRM、e-Office、SCADA 等系统，无需替换。平台自带基于 Apache Superset 的仪表盘；Power BI、Tableau 等 BI 工具可通过 JDBC/ODBC 连接。"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "AI 在 Data Ocean 上如何工作？",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "AI 与生成式 AI 层直接使用湖仓中已治理的数据。ChatToData 支持用自然语言（越南语）提问数据并得到表格或图表；ChatToDoc 对已数字化的文档进行问答。开源语言模型（Llama、Qwen、Mistral）运行在企业自己的基础设施内，回答仅限于提问人有权查看的数据范围，所有查询都有审计日志。"
+     }
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<!-- Trang sinh tự động từ src/template.html và src/i18n/zh.json bằng tools/build.py. Sửa ở hai file đó, không sửa trực tiếp file này. -->
+<a class="skip" href="#noi-dung">跳到正文</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#dau-trang" aria-label="Data Ocean，回到顶部">
+      <img src="../assets/logo-mark-160.png" alt="" width="38" height="38">
+      <b>DATA OCEAN</b>
+    </a>
+    <nav class="nav-links" id="menu" aria-label="主导航">
+      <a href="#vi-sao">痛点</a>
+      <a href="#nen-tang">平台</a>
+      <a href="#khac-biet">差异化</a>
+      <a href="#tuan-thu">合规</a>
+      <a href="#lo-trinh">实施路线</a>
+      <a href="#gioi-thieu">关于我们</a>
+      <a class="only-m" href="#lien-he">联系我们</a>
+    </nav>
+    <details class="lang"><summary aria-label="语言">ZH</summary><ul><li><a href="../" lang="vi" hreflang="vi">Tiếng Việt</a></li><li><a href="../en/" lang="en" hreflang="en">English</a></li><li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../ko/" lang="ko" hreflang="ko">한국어</a></li><li><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a></li></ul></details>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu">菜单</button>
+    <a class="btn btn-primary btn-small" href="#lien-he">预约评估</a>
+  </div>
+</header>
+
+<main id="noi-dung">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="dau-trang">
+  <div class="wrap hero-grid">
+    <div>
+      <h1><span>企业并不缺数据，</span><span>缺的是可信的数据。</span></h1>
+      <p class="lead">Data Ocean Platform 把各个系统的数据汇聚到一个开放的湖仓架构中，内置治理与安全能力。敏感数据留在越南境内；BI（商业智能）与 AI 共用同一个受控的数据来源。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#lien-he">预约 2 小时评估</a>
+        <a class="link" href="#lo-trinh">查看 120 天路线</a>
+      </div>
+      <p class="hero-note">数据现状评估免费，不附带任何义务。</p>
+      <dl class="hero-facts">
+        <div><dt>开放</dt><dd>数据采用开放格式，存放在企业自有的基础设施上。</dd></div>
+        <div><dt>混合部署</dt><dd>本地部署、私有云，或与国际云结合。</dd></div>
+        <div><dt>合规</dt><dd>从设计之初即遵循越南数据法律框架。</dd></div>
+      </dl>
+    </div>
+
+    <div class="section-cut" id="nen-tang">
+      <div class="cut-title">
+        <h2>平台剖面：9 个功能层</h2>
+        <p>选择任一层查看详情</p>
+      </div>
+      <div class="cut">
+        <div class="strata" role="group" aria-label="平台各层（从应用层到数据源）">
+          <button class="stratum" type="button" data-layer="8" style="--c:#2470E6;--d:7" aria-pressed="false"><span class="n">8</span><span class="nm">分析与应用</span><span class="en">Analytics &amp; Applications</span></button>
+          <button class="stratum" type="button" data-layer="7" style="--c:#1E62D0;--d:6" aria-pressed="false"><span class="n">7</span><span class="nm">AI 与生成式 AI</span><span class="en">AI &amp; GenAI</span></button>
+          <button class="stratum" type="button" data-layer="6" style="--c:#1955BA;--d:5" aria-pressed="false"><span class="n">6</span><span class="nm">主数据管理</span><span class="en">Master Data Management</span></button>
+          <button class="stratum" type="button" data-layer="5" style="--c:#1549A4;--d:4" aria-pressed="false"><span class="n">5</span><span class="nm">数据治理</span><span class="en">Data Governance</span></button>
+          <button class="stratum" type="button" data-layer="4" style="--c:#113D8E;--d:3" aria-pressed="true"><span class="n">4</span><span class="nm">Lakehouse</span><span class="en">核心存储与处理</span></button>
+          <button class="stratum" type="button" data-layer="3" style="--c:#0E3278;--d:2" aria-pressed="false"><span class="n">3</span><span class="nm">编排调度</span><span class="en">Orchestration</span></button>
+          <button class="stratum" type="button" data-layer="2" style="--c:#0B2762;--d:1" aria-pressed="false"><span class="n">2</span><span class="nm">采集与集成</span><span class="en">Ingestion &amp; Integration</span></button>
+          <button class="stratum" type="button" data-layer="1" style="--c:#081D4C;--d:0" aria-pressed="false"><span class="n">1</span><span class="nm">数据源</span><span class="en">Data Sources</span></button>
+        </div>
+        <button class="stratum rail" type="button" data-layer="9" style="--d:3" aria-pressed="false"><span class="n">9</span><span class="nm">安全与监控</span></button>
+      </div>
+      <div class="cut-detail" id="layer-detail" aria-live="polite">
+        <div class="panel" data-panel="1">
+          <h3>第 1 层　数据源</h3>
+          <p class="role">企业内产生数据的全部系统，结构、格式和速度各不相同。</p>
+          <ul><li>ERP, CRM, HRM</li><li>e-Office, EAM</li><li>SCADA/DCS, IoT/OT</li><li>交易数据库</li><li>内部及合作伙伴 API</li><li>文件、数字化文档</li></ul>
+        </div>
+        <div class="panel" data-panel="2">
+          <h3>第 2 层　采集与集成</h3>
+          <p class="role">从源系统自动采集，减少系统之间点对点的依赖。</p>
+          <ul><li>Airbyte：批处理、ELT</li><li>Debezium + Kafka：CDC</li><li>Apache Flink：流处理</li><li>WSO2 API Manager</li><li>WSO2 Micro Integrator (ESB)</li><li>对接 LGSP、NGSP</li></ul>
+        </div>
+        <div class="panel" data-panel="3">
+          <h3>第 3 层　编排调度</h3>
+          <p class="role">以标准工作流统一调度全部处理流程，过程受控，出错可恢复。</p>
+          <ul><li>Apache Airflow</li><li>管道调度</li><li>依赖管理</li><li>重试与错误处理</li><li>SLA 跟踪</li></ul>
+        </div>
+        <div class="panel on" data-panel="4">
+          <h3>第 4 层　Lakehouse</h3>
+          <p class="role">核心存储与处理层：像数据湖一样灵活，像数据仓库一样一致、有章法。</p>
+          <ul><li>兼容 S3 标准的对象存储</li><li>Apache Iceberg + Lakekeeper 目录</li><li>Medallion：Raw、Staging、Golden</li><li>Apache Spark</li><li>Trino</li><li>dbt</li></ul>
+        </div>
+        <div class="panel" data-panel="5">
+          <h3>第 5 层　数据治理</h3>
+          <p class="role">确保数据可信、合规、可审计。</p>
+          <ul><li>OpenMetadata：目录、术语表、血缘</li><li>自动化数据质量检查</li><li>OPA：RBAC 与 ABAC</li><li>DataOcean CMP：审批流程</li><li>Policy Pack</li></ul>
+        </div>
+        <div class="panel" data-panel="6">
+          <h3>第 6 层　主数据管理（MDM）</h3>
+          <p class="role">为每个关键实体建立并维护唯一的标准记录。</p>
+          <ul><li>DataOcean MDM</li><li>Golden Record</li><li>匹配、合并、去重</li><li>数据源优先级规则</li><li>版本管理</li><li>Asset360, Customer360</li></ul>
+        </div>
+        <div class="panel" data-panel="7">
+          <h3>第 7 层　AI 与生成式 AI</h3>
+          <p class="role">AI 直接使用湖仓中已治理的数据，包括结构化和非结构化数据。</p>
+          <ul><li>RAG pipeline</li><li>Vector database</li><li>本地运行的开源大模型：Llama、Qwen、Mistral</li><li>基于 MCP 的 AI 智能体</li><li>语义搜索</li></ul>
+        </div>
+        <div class="panel" data-panel="8">
+          <h3>第 8 层　分析与应用</h3>
+          <p class="role">把数据转化为决策所需的知识：报表、自然语言问答、API。</p>
+          <ul><li>基于 Apache Superset 的仪表盘与报表</li><li>ChatToData</li><li>ChatToDoc</li><li>数据 API 与数据市场</li><li>JupyterHub + MLflow</li><li>连接 Power BI、Tableau</li></ul>
+        </div>
+        <div class="panel" data-panel="9">
+          <h3>第 9 层　安全与监控</h3>
+          <p class="role">贯穿所有层：保护平台并监控运行状况。</p>
+          <ul><li>Keycloak：SSO、OAuth2/OIDC、LDAP/AD</li><li>存储与传输加密</li><li>Audit log</li><li>日志、指标、链路追踪</li><li>对接 SIEM</li></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VÌ SAO ================= -->
+<section class="band band-paper" id="vi-sao">
+  <div class="wrap">
+    <div class="head">
+      <h2>每家企业都会遇到的五个数据瓶颈</h2>
+      <p>在业务软件上投入数百亿越南盾，却仍要花好几天才能回答管理层一个看似简单的问题。原因不在某一款软件，而在数据的组织方式。</p>
+    </div>
+    <table class="ledger" style="--conseq:'后果：'">
+      <thead><tr><th scope="col">瓶颈</th><th scope="col">实际表现</th><th scope="col">后果</th></tr></thead>
+      <tbody>
+        <tr><td>数据分散</td><td>ERP、CRM、HRM、e-Office、EAM、IoT/SCADA，每个系统按各自的标准产生数据，彼此孤立。</td><td>没有权威的数据来源，每份报表都要人工核对。</td></tr>
+        <tr><td>集成零散</td><td>系统之间逐对点对点连接；每新增一个系统，就要从头重写管道。</td><td>IT 成本不断上升，却没有带来相应的价值；不少地方仍在手工重复录入已有的数据。</td></tr>
+        <tr><td>合规压力</td><td>《数据法》《个人数据保护法》《网络安全法》《数字化转型法》及配套的实施议定。</td><td>无法对重要数据分类，无法追溯来源，无法满足说明与问责要求。</td></tr>
+        <tr><td>缺少实时数据</td><td>ETL 在夜间运行，仪表盘滞后数小时到数天。</td><td>管理层依据昨天的情况做决策。</td></tr>
+        <tr><td>AI 落地的障碍</td><td>数据缺失、错误、重复；没有描述数据的元数据，也没有证明来源的血缘。</td><td>AI 模型不够可靠，无法投入实际运行，项目停留在试验阶段。</td></tr>
+      </tbody>
+    </table>
+    <p class="pull">如果数据是错的，BI 工具只是给错误的数据上色，让错误的决策来得更快。</p>
+  </div>
+</section>
+
+<!-- ================= KHÁC BIỆT ================= -->
+<section class="band band-deep" id="khac-biet">
+  <div class="wrap">
+    <div class="head">
+      <h2>Data Ocean 的五个差异点</h2>
+      <p>对在越南经营的企业来说，现实的问题不是“哪个平台是世界上最好的”，而是哪个平台足够强、符合当地法规、不被单一厂商锁定，并且负担得起。</p>
+    </div>
+    <ul class="five">
+      <li><h3>开放架构</h3><p>基于 Apache Iceberg、Kafka、Spark、Trino、OpenMetadata、OPA 构建。数据以开放格式存放在客户自己的基础设施上，更换工具无需重新转换数据。</p></li>
+      <li><h3>原生混合架构</h3><p>个人数据以及重要数据、核心数据留在越南境内。只有汇总或匿名化后的数据才会上到国际云，所有跨区流动都会记录血缘和审计日志。</p></li>
+      <li><h3>实时</h3><p>基于 Kafka、Flink、Spark Streaming 和 CDC 的管道。数据一产生即可使用，不必等待夜间批处理。</p></li>
+      <li><h3>通过 MDM 形成 Golden Record</h3><p>客户、供应商、人员、资产、产品各有唯一的标准记录。这是 BI 和 AI 得出一致结果的前提。</p></li>
+      <li><h3>按范围固定成本</h3><p>价格按数据域数量计算，不按节点、容量或查询量计费。数据增长不会增加费用。</p></li>
+    </ul>
+    <div class="split-note">
+      <div><h4>数据基础设施：开源</h4><p>存储、处理、查询、调度均采用开源技术，没有许可费用。企业拥有自己的数据，不被锁定。</p></div>
+      <div><h4>治理应用：Data Ocean 的商业产品</h4><p>DataOcean MDM、数据作业管理平台 CMP 和 Text-to-Data 是有版权的软件，长期投入研发，并按 SLA 提供支持。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUẢN TRỊ + AI ================= -->
+<section class="band band-paper" id="quan-tri">
+  <div class="wrap">
+    <div class="head">
+      <h2>数据正确、完整、干净、随时可用</h2>
+      <p>数据治理制度只有在底层有技术平台支撑时才能真正运行。Data Ocean 内置五个组件，让企业像管理财务和资产一样管理数据。</p>
+    </div>
+    <div class="duo">
+      <dl class="gov">
+        <div><dt>集中式元数据</dt><dd>统一的数据语言：“净收入”“活跃客户”在全企业只定义一次。</dd></div>
+        <div><dt>自动化数据质量检查</dt><dd>检查规则只需定义一次，数据每次流过时自动执行：缺失、格式错误、重复、各来源不一致。</dd></div>
+        <div><dt>从来源到报表的血缘</dt><dd>把一个数字追溯到产生它的系统、管道和转换过程，满足审计和问责的需要。</dd></div>
+        <div><dt>基于 OPA 的 RBAC 与 ABAC 权限控制</dt><dd>对的人、对的数据、对的用途。策略集中在一处，有版本，并像源代码一样接受评审。</dd></div>
+        <div><dt>变更审批流程</dt><dd>模式、管道、权限或对外数据共享的变更，都有申请人、审批人和可追溯的历史记录。</dd></div>
+      </dl>
+      <div class="ai">
+        <h3>建立在已治理数据之上的 AI</h3>
+        <p>AI 层与报表使用同一数据来源，并遵循同一套访问策略，无需把数据复制到单独的 AI 系统。</p>
+        <div class="chat" role="img" aria-label="ChatToData 示意：用户询问第三季度各单位产量，系统返回数据表格，并注明数据来源和查看权限范围">
+          <p class="q">第三季度各单位的产量与计划相比如何？</p>
+          <div class="a">
+            <p>第三季度实际产量与计划对比（按单位）：</p>
+            <div class="bars">
+              <div><span>单位 A</span><i style="--w:100%"></i><b>104%</b></div>
+              <div><span>单位 B</span><i style="--w:93%"></i><b>97%</b></div>
+              <div><span>单位 C</span><i style="--w:85%"></i><b>88%</b></div>
+            </div>
+            <div class="src">
+              <span><strong>来源：</strong> Golden 表“季度产量”</span>
+              <span><strong>查询：</strong> 自动生成的 SQL，通过 Trino 执行</span>
+              <span><strong>范围：</strong> 以提问人的查看权限为限</span>
+            </div>
+          </div>
+        </div>
+        <p class="caption">ChatToData 示意图，数据为假设值。</p>
+        <ul class="checks">
+          <li><b>ChatToData</b>：用自然语言（越南语）提问数据，得到表格或图表。</li>
+          <li><b>ChatToDoc</b>：对已数字化的合同、流程、内部制度进行问答。</li>
+          <li>开源语言模型（Llama、Qwen、Mistral）直接运行在企业自己的基础设施内。</li>
+          <li>每个回答都能追溯到原始表或文档，所有提问都有审计日志。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TUÂN THỦ ================= -->
+<section class="band" id="tuan-thu">
+  <div class="wrap">
+    <div class="head">
+      <h2>符合越南法规，同时不牺牲分析能力</h2>
+      <p>敏感数据必须留在越南境内，而最强的算力和 AI 模型却在国际云上。Data Ocean 的混合架构用设计中固定的三条原则化解这一矛盾。</p>
+    </div>
+
+    <div class="zones">
+      <div class="zone zone-in">
+        <h3>留在越南境内</h3>
+        <p class="sub">本地部署或境内云</p>
+        <ul>
+          <li>个人数据</li>
+          <li>关键运营数据</li>
+          <li>第 20/2025/QD-TTg 号总理决定规定的重要数据、核心数据</li>
+        </ul>
+      </div>
+      <div class="gate"><span>所有跨区流动均记录血缘和审计日志</span></div>
+      <div class="zone zone-out">
+        <h3>可以上到国际云</h3>
+        <p class="sub">Microsoft Fabric, Google Cloud, AWS</p>
+        <ul>
+          <li>已汇总的数据</li>
+          <li>已处理或已匿名化的数据</li>
+          <li>用于大规模分析和 AI 训练的数据产品</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="comply">
+      <div>
+        <h3>平台遵循的法律框架</h3>
+        <p class="intro">2023 至 2025 年间，越南基本完成了数据领域的法律框架。许多原本“最好有”的要求，如今已成为强制义务。</p>
+        <div class="laws">
+          <details open>
+            <summary>六部法律</summary>
+            <ul>
+              <li><b>《数据法》（第 60/2024/QH15 号）</b>按生命周期治理数据；数据分类与登记；按统一标准连接与共享。</li>
+              <li><b>《个人数据保护法》（第 91/2025/QH15 号）</b>个人数据访问日志；影响评估；支持数据主体行使权利。</li>
+              <li><b>《网络安全法》（第 116/2025/QH15 号）</b>按等级分类；访问控制与加密；事件监测与响应。</li>
+              <li><b>《数字化转型法》（第 148/2025/QH15 号）</b>共用数据基础设施；数据标准化与系统间互联互通。</li>
+              <li><b>《电子交易法》（第 20/2023/QH15 号）</b>电子数据的完整性与可证明性；变更留痕。</li>
+              <li><b>《档案法》（第 33/2024/QH15 号）</b>数字数据的生命周期策略与保存期限。</li>
+            </ul>
+          </details>
+          <details>
+            <summary>五项议定与决定</summary>
+            <ul>
+              <li><b>第 165/2025/ND-CP 号议定</b>《数据法》的实施细则与执行措施。</li>
+              <li><b>第 356/2025/ND-CP 号议定</b>《个人数据保护法》的实施细则与执行措施。</li>
+              <li><b>第 20/2025/QD-TTg 号总理决定</b>重要数据、核心数据目录：判断哪些数据必须留在境内的依据。</li>
+              <li><b>第 2439/QD-TTg 号总理决定</b>国家数据架构框架、国家数据治理与管理框架、通用数据字典。</li>
+              <li><b>第 142/QD-TTg 号总理决定</b>至 2030 年国家数据战略。</li>
+            </ul>
+          </details>
+        </div>
+      </div>
+
+      <div class="pack">
+        <h3>Policy Pack（数据合规包）</h3>
+        <p class="intro">把法律义务打包成可在平台上直接运行的配置，共五层：</p>
+        <ol>
+          <li>数据分类标签</li>
+          <li>访问策略（OPA）</li>
+          <li>处理与审批流程（CMP）</li>
+          <li>档案与报告模板</li>
+          <li>监控与合规证据</li>
+        </ol>
+        <dl>
+          <div><dt>越南数据合规包（Core VN）</dt><dd>随每个实施项目提供。覆盖《个人数据保护法》《数据法》《网络安全法》《档案法》《电子交易法》，并映射 ISO 27001/27701。</dd></div>
+          <div><dt>行业合规包</dt><dd>银行、能源与油气、OT/SCADA、制造、医疗。</dd></div>
+          <div><dt>随法规变化更新</dt><dd>新的法律文件颁布后，合规包在维护支持范围内更新。</dd></div>
+        </dl>
+        <p class="fine">Data Ocean 提供合规软件与配置，不提供法律咨询服务。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LỘ TRÌNH ================= -->
+<section class="band band-paper" id="lo-trinh">
+  <div class="wrap">
+    <div class="head">
+      <h2>120 天路线，五个受控阶段</h2>
+      <p>从调研到平台建成约 17 周。在承诺全企业推广之前，管理层从第十周起就能看到用真实数据运行的真实系统。</p>
+    </div>
+    <ol class="road">
+      <li class="phase" style="--w:2;--c:#2470E6"><div class="bar"><span class="wk">2 周</span><h3>现状评估</h3></div><p><b>交付成果</b>数据现状报告和总体路线图。</p></li>
+      <li class="phase" style="--w:3;--c:#1955BA"><div class="bar"><span class="wk">3 周</span><h3>架构设计</h3></div><p><b>交付成果</b>经管理层批准的 3–5 年数据架构蓝图。</p></li>
+      <li class="phase" style="--w:5;--c:#113D8E"><div class="bar"><span class="wk">5 周</span><h3>POC</h3></div><p><b>交付成果</b>用 2–3 个源系统的真实数据运行的真实系统：标准 Iceberg 表、一个数据域的 Golden Record、示例仪表盘。</p></li>
+      <li class="phase" style="--w:3;--c:#0B2762"><div class="bar"><span class="wk">3 周</span><h3>Pilot</h3></div><p><b>交付成果</b>连接 5–10 个系统、已针对真实环境调优的试运行版本。</p></li>
+      <li class="phase" style="--w:4;--c:#061233"><div class="bar"><span class="wk">4 周</span><h3>全企业推广</h3></div><p><b>交付成果</b>完整的数据平台，可大规模支撑 BI 和 AI。</p></li>
+    </ol>
+    <div class="road-foot">
+      <div><h4>每个阶段都是一次独立的投资决策</h4><p>企业可以在第 1、2 或 3 阶段之后停止或调整方向。现状报告、架构蓝图和 POC 系统都是可以独立使用的资产。</p></div>
+      <div><h4>按交付成果验收</h4><p>实施服务按各阶段的验收节点付款，不像总包项目那样把风险压在一次决策上。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HỎI ĐÁP ================= -->
+<section class="band" id="hoi-dap">
+  <div class="wrap">
+    <div class="head">
+      <h2>关于 Data Ocean 的常见问题</h2>
+    </div>
+    <div class="laws faq">
+        <details open>
+          <summary>Data Ocean Platform 是什么？</summary>
+          <p>Data Ocean Platform 是基于开放湖仓架构的企业级数据平台，由 Data Ocean Joint Stock Company（an IMIP company，河内）开发。平台把 ERP、CRM、HRM、SCADA/IoT 等系统的数据整合到统一来源，内置数据治理、主数据管理（MDM）、安全和 AI 层。</p>
+        </details>
+        <details>
+          <summary>Data Ocean 适合哪些组织？</summary>
+          <p>需要集中治理数据的集团、大型企业和政府机构，尤其是数据必须存放在越南境内的单位。Data Ocean 传承了在油气、能源、物流和制造行业建设数据基础设施的经验。</p>
+        </details>
+        <details>
+          <summary>Data Ocean 与 Databricks、Snowflake、Microsoft Fabric 等国际云数据平台有什么不同？</summary>
+          <p>这些都是很强的产品。Data Ocean 面向在越南经营的组织设计：本地或混合部署，让敏感数据留在境内；从设计之初即遵循越南数据法规；基于开放标准，不被单一厂商锁定；按数据域数量固定收费，而非按用量计费。平台仍可连接 Microsoft Fabric、Google Cloud 和 AWS，用于分析和 AI 负载。</p>
+        </details>
+        <details>
+          <summary>Data Ocean 的实施需要多长时间？</summary>
+          <p>标准路线为 120 天（约 17 周），分五个阶段：现状评估、架构设计、POC、试点、全企业推广。从第十周起，系统即可用真实数据运行。</p>
+        </details>
+        <details>
+          <summary>Data Ocean 如何计费？</summary>
+          <p>费用按需要连接和治理的数据域数量确定，不按节点数、容量或查询量计算。费用包括 Data Ocean 治理应用的许可、按验收节点付款的实施服务，以及年度维护支持；数据基础设施层采用开源技术，没有许可费用。企业可选择永久购买或按年订阅。</p>
+        </details>
+        <details>
+          <summary>敏感数据存放在哪里？</summary>
+          <p>个人数据、关键运营数据，以及第 20/2025/QD-TTg 号总理决定规定的重要数据、核心数据，始终存放在本地或越南境内的云上。只有汇总、处理或匿名化后的数据才会上到国际云，所有跨区流动都会记录血缘和审计日志。</p>
+        </details>
+        <details>
+          <summary>需要更换现有的 ERP、CRM 或 BI 工具吗？</summary>
+          <p>不需要。Data Ocean 直接连接正在运行的 ERP、CRM、HRM、e-Office、SCADA 等系统，无需替换。平台自带基于 Apache Superset 的仪表盘；Power BI、Tableau 等 BI 工具可通过 JDBC/ODBC 连接。</p>
+        </details>
+        <details>
+          <summary>AI 在 Data Ocean 上如何工作？</summary>
+          <p>AI 与生成式 AI 层直接使用湖仓中已治理的数据。ChatToData 支持用自然语言（越南语）提问数据并得到表格或图表；ChatToDoc 对已数字化的文档进行问答。开源语言模型（Llama、Qwen、Mistral）运行在企业自己的基础设施内，回答仅限于提问人有权查看的数据范围，所有查询都有审计日志。</p>
+        </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GIỚI THIỆU ================= -->
+<section class="band band-deep" id="gioi-thieu">
+  <div class="wrap">
+    <div class="head">
+      <h2>一家公司，一个产品：企业数据平台</h2>
+    </div>
+    <div class="about">
+      <div>
+        <h3>Data Ocean, an IMIP company</h3>
+        <p>Data Ocean 成立于 2026 年，从 IMIP Technology Group 分拆而来，专注于企业数据平台。公司传承了为越南油气、能源、物流和制造行业大型企业建设数据基础设施的技术能力与经验。</p>
+      </div>
+      <div>
+        <h3>IMIP Technology Group</h3>
+        <p>总部位于河内的科技公司。自 2006 年起，IMIP 为全球软件厂商开发软件，从业务流程自动化解决方案到服务于信息安全、银行和企业的数据平台。</p>
+      </div>
+    </div>
+    <div class="partners">
+      <h3>合作伙伴</h3>
+      <p><b>Cognify</b> 是面向学校和企业学院的自适应学习与成果导向教育（OBE）管理平台。Data Ocean 与 Cognify 是实施合作伙伴，并在研发方面开展合作。详情请访问 <a href="https://cognify.com.vn/" target="_blank" rel="noopener">cognify.com.vn</a>。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIÊN HỆ ================= -->
+<section class="band band-trench" id="lien-he">
+  <div class="wrap contact">
+    <div>
+      <h2>从一次 2 小时的工作会议开始</h2>
+      <p class="lead">Data Ocean 与贵公司团队一起快速梳理数据现状。免费，不附带任何义务。</p>
+      <ol>
+        <li>梳理正在运行的源系统。</li>
+        <li>找出成本最高的三个数据瓶颈。</li>
+        <li>勾勒优先用例和合适的实施范围。</li>
+      </ol>
+    </div>
+    <div class="card-contact">
+      <h3>通过电子邮件提交需求</h3>
+      <a class="mail" id="mail-text" href="mailto:info@dataocean.vn?subject=%E9%A2%84%E7%BA%A6%E6%95%B0%E6%8D%AE%E7%8E%B0%E7%8A%B6%E8%AF%84%E4%BC%B0">info@dataocean.vn</a>
+      <div class="row">
+        <a class="btn btn-light" href="mailto:info@dataocean.vn?subject=%E9%A2%84%E7%BA%A6%E6%95%B0%E6%8D%AE%E7%8E%B0%E7%8A%B6%E8%AF%84%E4%BC%B0">撰写邮件</a>
+        <button class="btn btn-ghost" type="button" id="copy-mail" data-ok="已复制地址。" data-fail="复制失败，请手动复制上方地址。">复制地址</button>
+      </div>
+      <p class="hint">请告知贵单位名称和正在使用的主要系统。Data Ocean 将回复并约定时间。 <span id="copied" role="status"></span></p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#dau-trang"><img src="../assets/logo-mark-160.png" alt="" width="38" height="38"><b>DATA OCEAN</b></a>
+        <p>Data Ocean Joint Stock Company（Công ty Cổ phần Data Ocean）</p>
+        <p>税号：0111541519</p>
+        <p>5th Floor, Lucky Building, 81 Tran Thai Tong, Cau Giay Ward, Hanoi, Vietnam</p>
+        <p>电子邮件： <a href="mailto:info@dataocean.vn">info@dataocean.vn</a></p>
+      </div>
+      <nav aria-label="页脚导航">
+        <a href="#vi-sao">痛点</a>
+        <a href="#nen-tang">平台</a>
+        <a href="#khac-biet">差异化</a>
+        <a href="#quan-tri">治理与 AI</a>
+        <a href="#tuan-thu">合规</a>
+        <a href="#lo-trinh">实施路线</a>
+        <a href="#hoi-dap">常见问题</a>
+        <a href="#lien-he">联系我们</a>
+      </nav>
+    </div>
+    <p class="copy">© <span id="year">2026</span> Data Ocean. 各开源产品和云平台的名称归其各自所有者所有。本页面内容不构成法律意见。</p>
+    <nav class="langs" aria-label="语言"><a href="../" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../en/" lang="en" hreflang="en">English</a><a href="../ja/" lang="ja" hreflang="ja">日本語</a><a href="../ko/" lang="ko" hreflang="ko">한국어</a><a href="../zh/" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a></nav>
+  </div>
+</footer>
+
+<script src="../assets/site.js?v=c53e8fd67a"></script>
+</body>
+</html>

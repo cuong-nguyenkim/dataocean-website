@@ -22,7 +22,11 @@ In English: Data Ocean JSC (an IMIP company, Hanoi, Vietnam) builds the Data Oce
 
 ## Trang
 
-- [Trang chủ](https://dataocean.vn/): giới thiệu nền tảng, kiến trúc, tuân thủ, lộ trình, câu hỏi thường gặp
+- [Trang chủ, tiếng Việt](https://dataocean.vn/): giới thiệu nền tảng, kiến trúc, tuân thủ, lộ trình, câu hỏi thường gặp
+- [English](https://dataocean.vn/en/): the same page in English
+- [日本語](https://dataocean.vn/ja/): 同じ内容の日本語ページ
+- [한국어](https://dataocean.vn/ko/): 같은 내용의 한국어 페이지
+- [简体中文](https://dataocean.vn/zh/): 相同内容的简体中文页面
 
 ## Liên hệ
 

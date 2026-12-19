@@ -1,6 +1,8 @@
 # dataocean.vn: cho phép mọi công cụ tìm kiếm và trợ lý AI đọc toàn bộ trang
 User-agent: *
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 # Nêu rõ từng bot tìm kiếm và AI chính
 User-agent: Googlebot
@@ -14,5 +16,7 @@ User-agent: Claude-SearchBot
 User-agent: Claude-User
 User-agent: PerplexityBot
 Allow: /
+Disallow: /src/
+Disallow: /tools/
 
 Sitemap: https://dataocean.vn/sitemap.xml
