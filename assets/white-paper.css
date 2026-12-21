@@ -102,6 +102,9 @@
 .arch-chips span{border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px 10px;font-weight:600}
 .arch figcaption{margin-top:14px;font-size:13px;line-height:1.55;color:var(--slate)}
 
+html:lang(ja) .wp-article h2,html:lang(ja) .wp-article h3{word-break:normal;overflow-wrap:normal}
+html:lang(ko) .arch,html:lang(ko) .table-wrap{word-break:normal}
+
 @media (max-width:1020px){
   .wp-body{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:28px}
   .wp-toc{position:static;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 16px}

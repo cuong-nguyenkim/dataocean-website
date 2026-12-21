@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Ocean Platform white paper: a unified data platform for digital transformation and AI</title>
+<meta name="description" content="Data Ocean's white paper on the enterprise data platform: why a data platform is needed, the nine-layer lakehouse architecture, data governance, Vietnam's legal framework and the 120-day roadmap.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://dataocean.vn/en/white-paper/">
+<link rel="alternate" hreflang="vi" href="https://dataocean.vn/white-paper/">
+<link rel="alternate" hreflang="en" href="https://dataocean.vn/en/white-paper/">
+<link rel="alternate" hreflang="ja" href="https://dataocean.vn/ja/white-paper/">
+<link rel="alternate" hreflang="ko" href="https://dataocean.vn/ko/white-paper/">
+<link rel="alternate" hreflang="zh-Hans" href="https://dataocean.vn/zh/white-paper/">
+<link rel="alternate" hreflang="x-default" href="https://dataocean.vn/en/white-paper/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Data Ocean">
+<meta property="og:title" content="Data Ocean Platform white paper: a unified data platform for digital transformation and AI">
+<meta property="og:description" content="Data Ocean's white paper on the enterprise data platform: why a data platform is needed, the nine-layer lakehouse architecture, data governance, Vietnam's legal framework and the 120-day roadmap.">
+<meta property="og:url" content="https://dataocean.vn/en/white-paper/">
+<meta property="og:image" content="https://dataocean.vn/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A1D4D">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/bevietnampro-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=06d91bef38">
+<link rel="stylesheet" href="../../assets/white-paper.css?v=9b0e474606">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "@id": "https://dataocean.vn/en/white-paper/#white-paper",
+ "headline": "Data Ocean Platform white paper: a unified data platform for digital transformation and AI",
+ "name": "Data Ocean Platform white paper: a unified data platform for digital transformation and AI",
+ "description": "Data Ocean's white paper on the enterprise data platform: why a data platform is needed, the nine-layer lakehouse architecture, data governance, Vietnam's legal framework and the 120-day roadmap.",
+ "inLanguage": "en",
+ "version": "10.1",
+ "datePublished": "2026-12-21",
+ "dateModified": "2026-12-21",
+ "url": "https://dataocean.vn/en/white-paper/",
+ "mainEntityOfPage": "https://dataocean.vn/en/white-paper/",
+ "image": "https://dataocean.vn/assets/og-image.png",
+ "about": {
+  "@id": "https://dataocean.vn/#product"
+ },
+ "author": {
+  "@type": "Organization",
+  "@id": "https://dataocean.vn/#org",
+  "name": "Data Ocean",
+  "url": "https://dataocean.vn/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://dataocean.vn/#org",
+  "name": "Data Ocean",
+  "url": "https://dataocean.vn/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://dataocean.vn/assets/apple-touch-icon.png"
+  }
+ },
+ "encoding": {
+  "@type": "MediaObject",
+  "encodingFormat": "application/pdf",
+  "contentUrl": "https://dataocean.vn/en/white-paper/DataOcean_WhitePaper_v10.1_en.pdf"
+ }
+}
+</script>
+</head>
+<body class="wp">
+<!-- Trang sinh tự động từ src/white-paper/ (template.html, en.html, strings.json, meta.json) bằng tools/build.py. Sửa ở các file đó, không sửa trực tiếp file này. -->
+<a class="skip" href="#noi-dung">Skip to main content</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../" aria-label="Data Ocean, Home">
+      <img src="../../assets/logo-mark-160.png" alt="" width="38" height="38">
+      <b>DATA OCEAN</b>
+    </a>
+    <a class="wp-home" href="../">Home</a>
+    <details class="lang"><summary aria-label="Language">EN</summary><ul><li><a href="../../white-paper/" lang="vi" hreflang="vi">Tiếng Việt</a></li><li><a href="../../en/white-paper/" lang="en" hreflang="en" aria-current="page">English</a></li><li><a href="../../ja/white-paper/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../../ko/white-paper/" lang="ko" hreflang="ko">한국어</a></li><li><a href="../../zh/white-paper/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details>
+    <a class="btn btn-primary btn-small" href="../#lien-he">Book an assessment</a>
+  </div>
+</header>
+
+<main id="noi-dung">
+<div class="wp-hero">
+  <div class="wrap">
+    <p class="wp-kicker">White paper</p>
+    <h1>Data Ocean Platform</h1>
+    <p class="wp-sub">A unified data platform for digital transformation and AI</p>
+    <p class="wp-tags">Consolidated data, governance to international standards, compliance with Vietnamese law, ready for AI.</p>
+    <p class="wp-meta">Data Ocean — an IMIP company<br>Version 10.1 · December 2026</p>
+    <p class="wp-actions">
+      <a class="btn btn-light" href="DataOcean_WhitePaper_v10.1_en.pdf" download>Download the PDF</a>
+      <a class="btn btn-ghost" href="../#lien-he">Book a 2-hour assessment</a>
+    </p>
+  </div>
+</div>
+
+<div class="wrap wp-body">
+  <nav class="wp-toc" aria-label="Menu">
+    <details open>
+      <summary>Menu</summary>
+      <ol>
+        <li><a href="#tom-tat-cho-lanh-dao">Executive summary</a></li>
+        <li><a href="#muc-1-vi-sao-doanh-nghiep-can-mot-data-platform">1. Why enterprises need a data platform</a></li>
+        <li><a href="#muc-2-nam-nang-luc-tao-khac-biet-cua-data-ocean">2. Five capabilities that set Data Ocean apart</a></li>
+        <li><a href="#muc-3-lakehouse-kien-truc-du-lieu-cho-ky-nguyen-ai">3. Lakehouse — the data architecture for the AI era</a></li>
+        <li><a href="#muc-4-kien-truc-data-ocean-platform">4. Data Ocean Platform architecture</a></li>
+        <li><a href="#muc-5-hybrid-ready-loi-the-chien-luoc">5. Hybrid-ready — a strategic advantage</a></li>
+        <li><a href="#muc-6-data-governance-dung-du-sach-va-luon-san-sang">6. Data governance — correct, complete, clean and always ready</a></li>
+        <li><a href="#muc-7-lo-trinh-120-ngay-nhanh-kiem-soat-duoc-rui-ro-thap">7. The 120-day roadmap — fast, controlled, low risk</a></li>
+        <li><a href="#muc-8-ket-luan-va-buoc-tiep-theo">8. Conclusion and next steps</a></li>
+        <li><a href="#phu-luc-a-data-platform-va-chuan-ky-thuat-phan-mem">Appendix A. Data platforms and software engineering practice</a></li>
+        <li><a href="#phu-luc-b-thuat-ngu">Appendix B. Glossary</a></li>
+      </ol>
+    </details>
+  </nav>
+  <article class="wp-article">
+<h2 id="tom-tat-cho-lanh-dao">Executive summary</h2>
+<p><strong>The problem.</strong> Most Vietnamese enterprises today do not lack data — they lack the ability to trust their own data. Data is scattered across ERP, CRM, HRM, SCADA and dozens of Excel files; each department defines "revenue" or "active customer" in its own way; reports take days of manual reconciliation; and when a regulator asks where a number came from, nobody can answer. On that foundation, every investment in BI and AI produces results that cannot be trusted.</p>
+<p><strong>The solution.</strong> Data Ocean Platform is the central data infrastructure layer that consolidates all of an enterprise's data sources into an open lakehouse architecture with built-in governance and security. Sensitive data stays on-premise as the law requires, while the compute and AI capabilities of the cloud remain fully available. On top of governed data, a built-in AI &amp; GenAI layer — RAG, vector database, LLM inference with open models, AI agents on the MCP standard and semantic search — lets enterprises put chatbots, copilots and automated tasks into operation without data leaving their control.</p>
+<aside class="callout">
+<p class="callout-title">Five things that set Data Ocean apart</p>
+<p><strong>1. Open architecture —</strong> built on Apache Iceberg, Kafka, Spark, Trino, OpenMetadata and OPA. No technology lock-in, no proprietary licenses.</p>
+<p><strong>2. Hybrid-native —</strong> follows Vietnam's 2023–2025 data legal framework and the National Data Architecture Framework from the design stage, not patched on later.</p>
+<p><strong>3. Real time —</strong> Kafka/Flink/Spark Streaming pipelines make data available as soon as it is generated instead of waiting for an overnight batch.</p>
+<p><strong>4. Golden Record through MDM —</strong> a single standard record for customers, suppliers, assets and employees — the foundation for consistent BI and AI results.</p>
+<p><strong>5. Fixed cost by scope —</strong> pricing is based on the number of data domains, not on nodes, storage volume or query volume; growing data does not increase the fee.</p>
+</aside>
+<p><strong>The roadmap.</strong> Data Ocean is deployed in a 120-day framework of five controlled phases — Assessment, Architecture design, POC, Pilot and Rollout. Leadership sees a real system running on real data from week ten, before committing to an organization-wide rollout.</p>
+<p>This paper is written for <strong>business leaders, chief technology officers and chief data officers</strong> who are considering an investment in a data platform. Chapters 1 and 2 answer "why" and "why Data Ocean". Chapters 3 to 6 cover architecture and technical capabilities, with chapter 4 describing the nine-layer architecture and the AI &amp; GenAI layer. Chapter 7 is the deployment roadmap, and chapter 8 is the conclusion and next steps. Appendix A is for technical teams.</p>
+<h2 id="muc-1-vi-sao-doanh-nghiep-can-mot-data-platform">1. Why enterprises need a data platform</h2>
+<p>In digital transformation, data is described as a core asset. Yet unlike financial or fixed assets, data in most enterprises has never been inventoried, has no accountable owner, no quality standard and no approval process. The result is a familiar paradox: an enterprise invests tens of billions of dong in business software and still needs days to answer a seemingly simple question from its leadership.</p>
+<h3 id="muc-1-1-nam-nut-that-du-lieu-dien-hinh">1.1. Five typical data bottlenecks</h3>
+<p>Whatever their industry or size, enterprises run into the same group of problems.</p>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>Bottleneck</strong></th>
+<th><strong>What it looks like</strong></th>
+<th><strong>Consequence</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scattered data</strong></td>
+<td>ERP, CRM, HRM, e-Office, EAM and IoT/SCADA each produce data to their own standard, in separate silos</td>
+<td>No authoritative data source; every report has to be reconciled by hand</td>
+</tr>
+<tr>
+<td><strong>Fragmented integration</strong></td>
+<td>Systems cannot talk to each other, or are integrated point-to-point at high cost; adding one system means rewriting pipelines from scratch</td>
+<td>IT cost rises over time without matching value; many teams still re-key data that already exists in another application</td>
+</tr>
+<tr>
+<td><strong>Compliance pressure</strong></td>
+<td>The Law on Data, the Law on Personal Data Protection, the Law on Cybersecurity and the Law on Digital Transformation, together with the implementing decrees issued in 2024–2025 (see section 5.2)</td>
+<td>Unable to classify important and core data, unable to trace origin, unable to meet reporting and accountability requirements</td>
+</tr>
+<tr>
+<td><strong>No real-time data</strong></td>
+<td>Manual pipelines, overnight ETL, dashboards that lag by hours or days</td>
+<td>Leaders decide on yesterday's picture; operations cannot intervene in time</td>
+</tr>
+<tr>
+<td><strong>Barriers to AI</strong></td>
+<td>Data is missing, wrong or duplicated; no metadata to describe it; no lineage to prove where it came from</td>
+<td>AI models are not reliable enough for real operations, and projects stall at the pilot stage</td>
+</tr>
+</tbody>
+</table></div>
+<p>What the five bottlenecks have in common: they are not the problem of any one application, but of the way the whole enterprise organizes its data. That is also why they cannot be solved by buying one more application.</p>
+<aside class="callout">
+<p class="callout-title">A common misconception about AI</p>
+<p>Many AI projects fall short not because the algorithm is weak, but because the input data is not clean enough, not complete enough and cannot prove its origin. Algorithms today are a commodity — everyone has access to the same set of open-source models. What makes the difference is the quality of the data foundation underneath.</p>
+</aside>
+<h3 id="muc-1-2-bon-nang-luc-mot-data-platform-mang-lai">1.2. Four capabilities a data platform provides</h3>
+<p>A data platform is the central infrastructure layer between business systems and the applications that use data. It provides four capabilities that no single system can.</p>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>Capability</strong></th>
+<th><strong>What it means</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Data consolidation</strong></td>
+<td>Collect and integrate data from every source, on-premise or in the cloud, into one shared store. The result is a single source of truth: no more discrepancies and duplicates, consistent definitions across departments, and consolidated reports without reconciliation.</td>
+</tr>
+<tr>
+<td><strong>Standardized governance</strong></td>
+<td>Five components of data governance working at enterprise scale: metadata describes what data is and what it is for; data quality keeps data correct and clean; data lineage traces it from source to report; access control decides who may see which data; approval workflows establish who is accountable for each change.</td>
+</tr>
+<tr>
+<td><strong>Security and compliance</strong></td>
+<td>Role-based (RBAC) and attribute-based (ABAC) access control, encryption at rest and in transit, logging of all access, and provable data origin at audit time.</td>
+</tr>
+<tr>
+<td><strong>Foundation for BI and AI</strong></td>
+<td>Data that is clean, consistent, traceable and always up to date — the four conditions for real-time dashboards, advanced analytics and machine-learning pipelines to run sustainably rather than stall at the pilot stage.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="muc-1-3-vi-sao-cac-lua-chon-thay-the-khong-du">1.3. Why the alternatives are not enough</h3>
+<p>Before investing in a data platform, enterprises usually weigh four more familiar options. The table below shows the limits of each.</p>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>Option</strong></th>
+<th><strong>What it does well</strong></th>
+<th><strong>What it cannot solve</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ERP / CRM / HRM</strong></td>
+<td>Digitize and standardize business processes within each function</td>
+<td>Cross-system integration, metadata management, lineage, data quality, large-scale data processing, AI/ML. Each business system mainly governs data within its own scope.</td>
+</tr>
+<tr>
+<td><strong>BI (Power BI, Tableau)</strong></td>
+<td>Visualize and analyze data that has already been prepared</td>
+<td>Consolidating, cleaning and standardizing data, metadata and access management, real-time processing. If the data is wrong, BI only paints over wrong data and makes wrong decisions arrive faster.</td>
+</tr>
+<tr>
+<td><strong>Traditional data warehouse</strong></td>
+<td>Management reporting on carefully modeled relational data</td>
+<td>Real-time processing and IoT/SCADA data, unstructured and semi-structured data, flexible scaling. License costs grow quickly with volume.</td>
+</tr>
+<tr>
+<td><strong>Data lake alone</strong></td>
+<td>Store large volumes of raw data at low cost</td>
+<td>ACID transactions, version control, quality and governance. Without a governance layer on top, a data lake quickly becomes a "data swamp".</td>
+</tr>
+</tbody>
+</table></div>
+<p>The overall picture: all of these options are necessary, but each solves only one piece of the problem. A data platform does not replace them — it is the foundation that lets them work together consistently.</p>
+<aside class="callout">
+<p class="callout-title">A data platform is the data nervous system of the enterprise.</p>
+<p>Without it, every new system is another loose piece; integration gets messier the later it is done; operating costs grow exponentially; and AI never scales beyond the lab.</p>
+</aside>
+<h2 id="muc-2-nam-nang-luc-tao-khac-biet-cua-data-ocean">2. Five capabilities that set Data Ocean apart</h2>
+<p>The data platform market has no shortage of choices. Databricks, Snowflake and Microsoft Fabric are all strong products. The practical question for a Vietnamese enterprise is not "which platform is the best in the world", but "which platform is powerful enough, complies with domestic law, does not lock us into a single vendor, and is within our budget". Data Ocean is designed for exactly that question.</p>
+<aside class="callout">
+<p class="callout-title">About Data Ocean</p>
+<p>Data Ocean was spun off from IMIP Technology Group and inherits its full engineering capability and its experience deploying data infrastructure for large enterprises in oil and gas, energy, logistics and manufacturing in Vietnam. Becoming an independent company lets Data Ocean focus entirely on a single product: the enterprise data platform.</p>
+</aside>
+<h3 id="muc-2-1-kien-truc-mo-khong-phu-thuoc-nha-cung-cap">2.1. Open architecture — no vendor dependence</h3>
+<p>Data Ocean is built entirely on open standards: Apache Iceberg for the table format, Kafka for event streams, Spark and Trino for processing and query, OpenMetadata for metadata management, OPA for access policy.</p>
+<ul>
+<li><p><strong>No technology lock-in.</strong> Data sits in an open format on the enterprise's own object storage. Changing vendors or processing tools does not require converting the data again.</p></li>
+<li><p><strong>Upgrade as needed.</strong> Add modules or nodes when required, instead of buying a full proprietary license bundle every year.</p></li>
+<li><p><strong>Compatible with existing systems.</strong> Connects directly to the ERP, CRM and HRM already in use, with no replacement required.</p></li>
+</ul>
+<p><em>With closed platforms, data and tools tend to be tied to one vendor's ecosystem; an open architecture keeps the choice on the enterprise's side.</em></p>
+<aside class="callout">
+<p class="callout-title">Open infrastructure — governance applications are commercial products</p>
+<p>The entire data infrastructure layer (storage, processing, query, orchestration) uses open-source technology — the enterprise owns its data in open formats and is not locked in. The governance applications that run on top — MDM for the Golden Record, the data operations platform (CMP) and ChatToData — are licensed commercial software from Data Ocean. This layering is what makes it possible to commit to no lock-in at the data layer while ensuring the product receives long-term investment.</p>
+</aside>
+<h3 id="muc-2-2-hybrid-native-tuan-thu-phap-ly-viet-nam-tu-thiet-ke">2.2. Hybrid-native — compliant with Vietnamese law by design</h3>
+<p>This is the most important differentiator for Vietnamese enterprises, and the one that pure-cloud platforms find hard to meet. Data Ocean does not treat compliance as an add-on layer; it is an architectural principle from the start.</p>
+<ul>
+<li><p>Personal data, sensitive operational data and data that must be stored in the country always stay on-premise or on a domestic cloud.</p></li>
+<li><p>Only data that has been aggregated, processed or anonymized goes to an international cloud to use its compute and AI capabilities.</p></li>
+<li><p>Every movement of data between the two zones is recorded in lineage and audit logs, so the enterprise can always prove which data went where, when, and who approved it.</p></li>
+</ul>
+<p>As a result, the enterprise does not have to choose between compliance and analytical capability — two goals that are often set against each other.</p>
+<h3 id="muc-2-3-pipeline-thoi-gian-thuc-du-lieu-san-sang-ngay-khi-ph">2.3. Real-time pipelines — data ready as soon as it is generated</h3>
+<p>Unlike a traditional data warehouse that processes only in batches, Data Ocean supports real-time pipelines on Kafka, Spark Streaming and Apache Flink.</p>
+<ul>
+<li><p>Monitor production lines and equipment at the moment an event occurs.</p></li>
+<li><p>Detect data anomalies immediately rather than after the monthly report has been issued.</p></li>
+<li><p>Analyze customer behavior in real time and intervene at the right moment.</p></li>
+<li><p>Feed fresh data to operational AI — the class of AI applications that needs the lowest latency.</p></li>
+</ul>
+<h3 id="muc-2-4-mdm-tao-golden-record-nen-mong-cho-moi-con-so">2.4. MDM and the Golden Record — the foundation for every number</h3>
+<p>Master data management is the capability most enterprises lack the most, and the root cause of BI and AI projects that contradict one another. Data Ocean creates the Golden Record — the standard, single and most accurate record for each key entity: customers, suppliers, employees, assets, products.</p>
+<p>The mechanism includes matching and merging records from multiple sources, removing duplicates, precedence rules for when sources conflict, and version management so that every change can be traced.</p>
+<aside class="callout">
+<p class="callout-title">Why the Golden Record decides whether AI succeeds</p>
+<p>When the same customer exists as four different records in four systems, an AI model learns from four phantom customers instead of one real one. Without this consolidation step, every effort to improve model accuracy is meaningless.</p>
+</aside>
+<h3 id="muc-2-5-chi-phi-co-dinh-theo-pham-vi">2.5. Fixed cost by scope</h3>
+<p>Data Ocean's cost is set by the scope of the problem — the number of data domains to connect and govern — not by the number of nodes, storage volume or query volume. Data growth does not increase the fee. In addition, total cost of ownership (TCO) is optimized from four sources:</p>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>Source of savings</strong></th>
+<th><strong>How</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>License cost</strong></td>
+<td>The platform is built on open-source technology, with no license fee by data volume or by number of users.</td>
+</tr>
+<tr>
+<td><strong>Infrastructure cost</strong></td>
+<td>The scale-out architecture makes it possible to start small and grow with real demand, instead of buying capacity for the next three years up front.</td>
+</tr>
+<tr>
+<td><strong>Operating cost</strong></td>
+<td>Automated pipelines and centralized monitoring reduce manual work and incident resolution time.</td>
+</tr>
+<tr>
+<td><strong>Integration cost</strong></td>
+<td>Open APIs on REST, GraphQL and OpenAPI mean each new system connection does not have to be built from scratch.</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Actual savings depend on each enterprise's data scale, number of source systems and deployment model. Data Ocean provides a detailed TCO analysis for each customer during the Assessment phase.</em></p>
+<h2 id="muc-3-lakehouse-kien-truc-du-lieu-cho-ky-nguyen-ai">3. Lakehouse — the data architecture for the AI era</h2>
+<p>Over more than three decades, enterprise data architecture has gone through four generations. Each generation emerged to overcome the limits of the previous one, and each reflects the technology needs of its time. Understanding this evolution helps enterprises avoid investing in an architecture that has run out of room to grow.</p>
+<h3 id="muc-3-1-bon-the-he-kien-truc-du-lieu">3.1. Four generations of data architecture</h3>
+<div class="table-wrap cols-4"><table>
+<thead>
+<tr>
+<th><strong>Generation</strong></th>
+<th><strong>Examples</strong></th>
+<th><strong>What it solved</strong></th>
+<th><strong>Limits</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OLTP</strong><br/><strong>(1980s–)</strong></td>
+<td>Oracle DB, SQL Server, IBM DB2</td>
+<td>Fast, accurate transaction processing with integrity of business data</td>
+<td>Not designed for large-scale analytics or historical data</td>
+</tr>
+<tr>
+<td><strong>Data warehouse</strong><br/><strong>(1990s–)</strong></td>
+<td>Teradata, Exadata, SAP BW</td>
+<td>Dashboards, executive reporting, multidimensional analysis on relational data</td>
+<td>Structured data only, high license cost, hard to scale, batch only</td>
+</tr>
+<tr>
+<td><strong>Data lake</strong><br/><strong>(2010s–)</strong></td>
+<td>Hadoop HDFS, Amazon S3, Azure Data Lake</td>
+<td>Near-unlimited, low-cost storage for any data format</td>
+<td>No ACID, no version control, weak governance — easily becomes a "data swamp"</td>
+</tr>
+<tr>
+<td><strong>Lakehouse</strong><br/><strong>(2020s–)</strong></td>
+<td>Iceberg / Delta / Hudi on object storage</td>
+<td>The flexibility of a data lake plus the reliability and governance of a data warehouse, optimized for AI</td>
+<td>Requires stronger engineering and governance skills to operate</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="muc-3-2-lakehouse-la-gi">3.2. What a lakehouse is</h3>
+<p>A lakehouse is not a specific product, nor simply a new version of a data lake or a data warehouse. It is a data architecture that uses object storage as the central storage layer, combined with an open table format that provides guarantees previously found only in traditional databases.</p>
+<p>In this architecture, object storage becomes the single source of truth for all enterprise data. Every workload — BI, AI, ETL/ELT, streaming analytics, machine learning — reads from the same copy of the data, instead of each team making its own copy that gradually drifts apart.</p>
+<p>Another key property is that compute and storage are fully separated. Instead of scaling both together as in traditional systems, the enterprise scales each independently according to actual need — the largest source of cost savings in the modern architecture.</p>
+<h3 id="muc-3-3-open-table-format-trai-tim-cua-lakehouse">3.3. Open table format — the heart of the lakehouse</h3>
+<p>What made the lakehouse a turning point is the open table format. Standards such as Apache Iceberg, Delta Lake and Apache Hudi turned object storage from a place to keep files into a disciplined data layer.</p>
+<p>Before these standards, object storage had no ACID transactions, no rollback, no schema evolution and no time travel. That is why first-generation data lakes struggled to reach the reliability enterprises need for financial or compliance reporting.</p>
+<aside class="callout">
+<p class="callout-title">Iceberg is "Git for data".</p>
+<p>An enterprise can return to the state of its data at any point in the past, see the full change history of a table, reproduce exactly the result of a report issued six months ago, and control lineage at enterprise scale. These capabilities used to exist only in software development.</p>
+</aside>
+<h3 id="muc-3-4-lakehouse-va-kien-truc-ai-native">3.4. Lakehouse and AI-native architecture</h3>
+<p>Modern AI no longer works only with relational tables. Today's models need logs, documents, images, video, embeddings, sensor streams and vector data. Traditional data warehouses were not designed for these data types.</p>
+<p>A lakehouse is a natural fit for AI because it stores structured, semi-structured and unstructured data on the same platform, helping the enterprise build a unified AI data foundation instead of several separate stores for each type of workload.</p>
+<p>Beyond diverse storage, a lakehouse supports lineage, reproducibility and metadata management at scale — factors that matter more and more as AI governance rules tighten.</p>
+<p>One notable signal: most modern AI platforms are being built on lakehouse architecture. Microsoft Fabric uses OneLake with Delta/Parquet. Databricks develops Delta Lake. Snowflake, Google BigQuery and AWS have all added Iceberg support. Lakehouse is no longer an experimental trend — it has become the default architecture of the AI era. Data Ocean's AI &amp; GenAI layer (chapter 4) is built directly on this lakehouse foundation.</p>
+<h3 id="muc-3-5-lakehouse-va-doanh-nghiep-thoi-gian-thuc">3.5. Lakehouse and the real-time enterprise</h3>
+<p>Modern enterprises no longer accept overnight ETL or dashboards that update hours late. Logistics, oil and gas, manufacturing, finance and e-commerce all need analysis at the moment an event happens.</p>
+<p>A modern lakehouse combines Kafka, Spark Streaming, Apache Flink and Iceberg to build a real-time analytics architecture. Data is collected, transformed, queried and fed into AI pipelines almost instantly — while keeping the transactional and governance guarantees of the table layer.</p>
+<h2 id="muc-4-kien-truc-data-ocean-platform">4. Data Ocean Platform architecture</h2>
+<p>Data Ocean is designed on four principles: modular (independent, replaceable layers), hybrid (on-premise and cloud combined), scalable (grows by adding nodes) and secure (full access control, encryption and audit). The platform consists of nine functional layers, each with a clear boundary of responsibility and independently upgradable.</p>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>Layer</strong></th>
+<th><strong>Role</strong></th>
+<th><strong>Main components</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Data Sources</strong></td>
+<td>Every system that generates data in the enterprise — varied in structure, format and speed</td>
+<td>ERP, CRM, HRM, e-Office, SCADA/DCS, IoT/OT, transactional databases, internal and partner APIs, data files, digitized documents (R2S, ECM)</td>
+</tr>
+<tr>
+<td><strong>2. Ingestion &amp; Integration</strong></td>
+<td>Automatically collect data from source systems into the central platform, standardize inputs and reduce dependencies between systems</td>
+<td>Batch ingestion, real-time ingestion, enterprise service bus (ESB), CDC, connectors</td>
+</tr>
+<tr>
+<td><strong>3. Orchestration</strong></td>
+<td>Coordinate all processing flows in standard workflows that are controlled and recoverable on failure</td>
+<td>Pipeline scheduling, dependency management, retry and error handling, job monitoring, SLA tracking</td>
+</tr>
+<tr>
+<td><strong>4. Lakehouse</strong></td>
+<td>The core storage and processing layer, combining the flexibility of a data lake with the consistency of a data warehouse</td>
+<td>S3-compatible object storage, Apache Iceberg (ACID, schema evolution, time travel) with the Lakekeeper catalog, Medallion architecture (Raw → Staging → Golden), Spark, Trino, dbt</td>
+</tr>
+<tr>
+<td><strong>5. Data Governance</strong></td>
+<td>Keep data trustworthy, compliant and auditable</td>
+<td>Metadata management, lineage, quality control, RBAC/ABAC, audit log</td>
+</tr>
+<tr>
+<td><strong>6. Master Data Management</strong></td>
+<td>Create and maintain a single standard record for each key entity</td>
+<td>Golden Record, matching and merging, deduplication, source precedence rules, version management</td>
+</tr>
+<tr>
+<td><strong>7. AI &amp; GenAI</strong></td>
+<td>The artificial intelligence layer that works directly on governed data in the lakehouse — structured and unstructured — to answer questions, search by meaning and automate tasks</td>
+<td>RAG pipeline, vector database (embeddings), LLM inference with open models (Llama, Qwen, Mistral), AI agents on the MCP standard, semantic search</td>
+</tr>
+<tr>
+<td><strong>8. Analytics &amp; Applications</strong></td>
+<td>Turn data into knowledge for decisions — through reports, natural-language Q&amp;A, APIs and a data science environment</td>
+<td>Management dashboards, statistical analysis and forecasting, AI Chatbot &amp; Copilot (ChatToData, ChatToDoc), data APIs and data applications, JupyterHub for data science and machine learning</td>
+</tr>
+<tr>
+<td><strong>9. Security &amp; Observability</strong></td>
+<td>Protect the platform and monitor operational health</td>
+<td>IAM and SSO, access authorization, encrypted communication, logs, metrics, traces, SIEM</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="arch" id="hinh-1">
+<div class="arch-top">
+<p class="arch-title"><b>Data Ocean Platform</b><span>Modern data platform architecture: lakehouse and AI</span></p>
+<ul class="arch-legend"><li><i class="k-ai">AI</i>AI component</li><li><i class="k-cmp">CMP</i>Binding layer</li><li><i class="k-com">DO</i>Data Ocean commercial product</li></ul>
+</div>
+<div class="arch-grid">
+<div class="arch-side">
+<p class="arch-h"><b>Security and identity</b></p>
+<ul>
+<li><b>Keycloak SSO</b><span>OAuth2, OpenID Connect</span></li>
+<li><b>LDAP Federation</b><span>Centralized identity</span></li>
+<li><b>RBAC / ABAC</b><span>Fine-grained access</span></li>
+<li><b>Open Policy Agent</b><span>Policy-as-Code (OPA)</span></li>
+<li><b>Audit Log</b><span>Logging, traceability</span></li>
+</ul>
+</div>
+<div class="arch-core">
+<div class="arch-row">
+<p class="arch-h"><b>Consumption</b><span>and applications</span></p>
+<ul>
+<li><b>BI &amp; Dashboard</b><span>Reports, analytics</span></li>
+<li class="is-ai"><b>AI Chatbot &amp; Copilot</b><span>ChatToData, ChatToDoc</span><i class="k-com">DO</i></li>
+<li><b>Data API / Apps</b><span>API gateway, apps</span></li>
+<li><b>JupyterHub</b><span>Data science, ML</span></li>
+</ul>
+</div>
+<div class="arch-row is-ai">
+<p class="arch-h"><b>AI &amp; GenAI</b><span>Artificial intelligence</span><i class="k-ai">AI</i></p>
+<ul>
+<li><b>RAG Pipeline</b><span>Retrieval-Augmented</span></li>
+<li><b>Vector Database</b><span>Embeddings</span></li>
+<li><b>LLM Inference</b><span>Llama, Qwen, Mistral</span></li>
+<li><b>AI Agent, MCP</b><span>Task automation</span></li>
+<li><b>Semantic Search</b><span>Search by meaning</span></li>
+</ul>
+</div>
+<div class="arch-row is-mdm">
+<p class="arch-h"><b>Master data</b><span>Master Data Management</span><i class="k-com">DO</i></p>
+<ul>
+<li><b>Golden Record</b><span>Single standard record</span></li>
+<li><b>Match and merge</b><span>Deduplication</span></li>
+<li><b>Source precedence</b><span>When sources conflict</span></li>
+<li><b>Version management</b><span>Change history</span></li>
+</ul>
+</div>
+<div class="arch-row is-store">
+<p class="arch-h"><b>Storage</b><span>Lakehouse</span></p>
+<ul>
+<li><b>Apache Iceberg + Lakekeeper</b><span>Table format, ACID, time travel, catalog</span></li>
+<li><b>Object Storage</b><span>S3-compatible, distributed, petabyte</span></li>
+<li><b>Medallion</b><span>Raw → Staging → Golden</span></li>
+</ul>
+</div>
+<div class="arch-row">
+<p class="arch-h"><b>Integration</b><span>and ingestion</span></p>
+<ul>
+<li><b>Airbyte</b><span>Batch, ELT</span></li>
+<li><b>Kafka + Debezium</b><span>CDC, event streams</span></li>
+<li><b>Apache Flink</b><span>Real-time processing</span></li>
+<li><b>API Gateway</b><span>APIs, security</span></li>
+<li><b>ESB</b><span>Enterprise service bus</span></li>
+</ul>
+</div>
+<div class="arch-row is-src">
+<p class="arch-h"><b>Sources</b><span>of data</span></p>
+<ul>
+<li><b>ERP</b></li><li><b>CRM</b></li><li><b>HRM</b></li><li><b>e-Office</b></li><li><b>SCADA / DCS</b></li><li><b>IoT / OT</b></li><li><b>Files</b></li><li><b>External API</b></li><li><b>R2S, ECM</b><span>Document digitization</span></li>
+</ul>
+</div>
+</div>
+<div class="arch-side">
+<p class="arch-h"><b>Governance and operations</b></p>
+<ul>
+<li><b>OpenMetadata</b><span>Catalog, lineage, business glossary</span></li>
+<li><b>Data Quality</b><span>Profiling, rules</span></li>
+<li><b>Apache Airflow</b><span>Orchestration</span></li>
+<li><b>GitOps, CI/CD</b><span>Automated deployment</span></li>
+<li><b>Monitoring</b><span>Observability</span></li>
+</ul>
+</div>
+</div>
+<div class="arch-band is-cmp">
+<p class="arch-h"><b>CMP</b><span>Case Management Platform: the layer that binds workflow and content for data governance operations</span><i class="k-com">DO</i></p>
+<ul>
+<li><b>Workflow Engine</b><span>Operational workflows, BPM</span></li>
+<li><b>Content Management</b><span>Documents, versions</span></li>
+<li><b>Task &amp; SLA</b><span>Assignment, SLA tracking</span></li>
+<li><b>Case Management</b><span>Cases, business records</span></li>
+</ul>
+</div>
+<div class="arch-band is-infra">
+<p class="arch-h"><b>Deployment and compute infrastructure</b><span>Compute engines query and process directly on the lakehouse</span></p>
+<ul>
+<li><b>Trino</b><span>Distributed federated SQL</span></li>
+<li><b>Apache Spark</b><span>ETL/ELT, large-scale processing, ML</span></li>
+<li><b>dbt</b><span>Transformation, Medallion</span></li>
+</ul>
+<p class="arch-chips"><span>Kubernetes-native</span><span>On-premise / Hybrid Cloud</span><span>High Availability</span><span>Scale-out</span><span>Open-source data infrastructure</span></p>
+</div>
+<figcaption>Figure 1. Component architecture of Data Ocean Platform. The AI &amp; GenAI layer sits between the storage layer and the consumption layer; Security and identity and Governance and operations span every layer; CMP is the layer that binds workflow and content for data governance operations. MDM, CMP and ChatToData are Data Ocean commercial products; the data infrastructure components are open source.</figcaption>
+</figure>
+<h3 id="tang-ai-genai-tri-tue-nhan-tao-tren-du-lieu-da-quan-tri">The AI &amp; GenAI layer — artificial intelligence on governed data</h3>
+<p>The AI &amp; GenAI layer sits between the lakehouse and the consumption layer (Figure 1). This position reflects a design principle: AI is not a separate system that data has to be copied into, but a layer that works directly on data already consolidated, cleaned and access-controlled on the platform. Every chatbot answer, every search result and every task performed by an AI agent draws on the same data source that BI reports use — and is subject to the same access policy.</p>
+<p>The layer has five components, all on open technology and deployable on-premise.</p>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>Component</strong></th>
+<th><strong>Role and value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RAG Pipeline</strong><br/>Retrieval-Augmented Generation</td>
+<td>Retrieves the right data and documents from the lakehouse before the language model generates an answer. Answers therefore stay grounded in the enterprise's real data and cite their sources, instead of relying on the model's general "memory".</td>
+</tr>
+<tr>
+<td><strong>Vector Database</strong><br/>Embeddings</td>
+<td>Stores vector representations (embeddings) of documents, records and images so they can be searched by meaning rather than by keyword. Unstructured data — contracts, procedures, reports, email — becomes a queryable asset.</td>
+</tr>
+<tr>
+<td><strong>LLM Inference</strong><br/>Llama · Qwen · Mistral</td>
+<td>Runs open-source large language models inside the enterprise's own infrastructure. Sensitive data does not have to be sent to external AI services, and the model can be replaced when a better version appears without changing the architecture.</td>
+</tr>
+<tr>
+<td><strong>AI Agent · MCP</strong><br/>Model Context Protocol</td>
+<td>Lets AI carry out multi-step tasks — lookup, synthesis, report preparation, raising a processing request — over the open MCP protocol, connecting securely to the platform's data and tools within the permissions granted.</td>
+</tr>
+<tr>
+<td><strong>Semantic Search</strong></td>
+<td>Searches by meaning across all governed data and documents: users ask in natural language, and the system understands the intent and returns relevant results even when the keywords do not match.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For business users, the AI &amp; GenAI layer appears as <strong>AI Chatbot &amp; Copilot</strong> in the consumption layer: <strong>ChatToData</strong> — direct Q&amp;A on structured data (revenue, inventory, output) in natural language, with no query to write; and <strong>ChatToDoc</strong> — Q&amp;A over digitized documents, contracts, procedures and internal regulations. Both rely on RAG and semantic search, so every answer comes with its source data or source document for the user to verify.</p>
+<aside class="callout">
+<p class="callout-title">AI can only be trusted when it runs on governed data</p>
+<p>Three mechanisms of the platform apply in full to the AI layer. <strong>RBAC/ABAC access control through OPA:</strong> the chatbot answers only within the data the person asking is allowed to see. <strong>Lineage and source citation:</strong> every answer can be traced back to its source table or document. <strong>Audit log:</strong> every question, every answer and every AI agent action is recorded — a condition for meeting the Law on Personal Data Protection and the AI governance requirements now taking shape.</p>
+<p>Combined with open models running on-premise, the enterprise deploys GenAI without data leaving its control — and without being locked into one model vendor.</p>
+</aside>
+<h3 id="bon-dac-tinh-kien-truc">Four architectural characteristics</h3>
+<ul>
+<li><p><strong>Modular.</strong> Each layer is a replaceable boundary. The enterprise can change the tool in one layer without rebuilding the whole platform.</p></li>
+<li><p><strong>Hybrid.</strong> On-premise and cloud operate as one system, with a common data policy applied to both zones.</p></li>
+<li><p><strong>Scalable.</strong> Scales horizontally by adding compute or storage nodes, independently of each other.</p></li>
+<li><p><strong>Secure.</strong> Fine-grained access control, encryption at rest and in transit, and full logging of every operation on data.</p></li>
+</ul>
+<h2 id="muc-5-hybrid-ready-loi-the-chien-luoc">5. Hybrid-ready — a strategic advantage</h2>
+<p>Vietnamese enterprises face what looks like an unsolvable contradiction: sensitive data must stay in the country by law, yet the most powerful compute and AI models are on international clouds. Data Ocean's hybrid architecture is designed to resolve exactly this contradiction.</p>
+<h3 id="muc-5-1-ket-hop-on-premise-va-cloud">5.1. Combining on-premise and cloud</h3>
+<p>In the hybrid model, the enterprise keeps sensitive data and critical workloads on its internal systems, while using the cloud for big-data analytics, AI/ML model training, advanced dashboards and low-cost long-term storage. Data Ocean supports all three major cloud providers.</p>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>Cloud platform</strong></th>
+<th><strong>Strengths when combined with Data Ocean</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Microsoft Fabric + OneLake</strong></td>
+<td>Natural integration with the Microsoft 365, Entra ID and Power BI ecosystem. OneLake provides a unified lake layer; Fabric supports pipelines, AI and BI in an all-in-one architecture.</td>
+</tr>
+<tr>
+<td><strong>Google Cloud Platform</strong></td>
+<td>BigQuery for high-speed analytics on large volumes; Vertex AI for AI/ML and large language models; autoscaling infrastructure that optimizes cost.</td>
+</tr>
+<tr>
+<td><strong>Amazon Web Services</strong></td>
+<td>S3 is the de facto standard for object storage; Glue, EMR and Athena support pipelines and the lakehouse; SageMaker for advanced AI/ML.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Because the connection goes through Data Ocean, the enterprise does not depend on a single cloud and can choose the best platform for each type of workload — or switch when commercial terms change.</p>
+<h3 id="muc-5-2-can-cu-phap-ly">5.2. Legal basis</h3>
+<p>Between 2023 and 2025, Vietnam completed almost its entire legal framework for data — from framework laws and sector laws to implementing decrees and decisions on national data architecture and governance. This is the largest change to the data legal environment to date, and it turns many requirements once seen as "nice to have" into mandatory obligations. Data Ocean's architecture and capabilities are designed to follow the documents below.</p>
+<h4 id="a-luat">a) Laws</h4>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>Document</strong></th>
+<th><strong>Scope</strong></th>
+<th><strong>Requirements for a data platform</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Law on Data</strong><br/><strong>No. 60/2024/QH15</strong><br/><strong>(30 Nov 2024)</strong></td>
+<td>Framework law on building, developing, processing, governing, using and protecting data; the basis for the national consolidated database and data sharing</td>
+<td>Data governance across the lifecycle; data classification and registration; the ability to connect, share and use data under unified standards</td>
+</tr>
+<tr>
+<td><strong>Law on Digital Transformation</strong><br/><strong>No. 148/2025/QH15</strong><br/><strong>(11 Dec 2025)</strong></td>
+<td>Legal framework for the digital transformation of state agencies, organizations and enterprises</td>
+<td>Shared data infrastructure; standardized data and digital processes; interoperability between systems</td>
+</tr>
+<tr>
+<td><strong>Law on Personal Data Protection</strong><br/><strong>No. 91/2025/QH15</strong><br/><strong>(26 Jun 2025)</strong></td>
+<td>Protection of personal data, rights of data subjects, obligations of data controllers and processors</td>
+<td>Access logging for personal data; breach detection and reporting; support for data-subject rights; data processing impact assessments</td>
+</tr>
+<tr>
+<td><strong>Law on Cybersecurity</strong><br/><strong>No. 116/2025/QH15</strong><br/><strong>(10 Dec 2025)</strong></td>
+<td>Protection of cybersecurity and of the safety of information systems and data in cyberspace</td>
+<td>Classification of data by level; access control; encryption; incident monitoring and response; storage in Vietnam for data that falls within its scope</td>
+</tr>
+<tr>
+<td><strong>Law on E-Transactions</strong><br/><strong>No. 20/2023/QH15</strong><br/><strong>(22 Jun 2023)</strong></td>
+<td>Data messages, electronic signatures, electronic contracts and the legal validity of electronic data</td>
+<td>Integrity and provability of electronic data; change history; traceability of origin</td>
+</tr>
+<tr>
+<td><strong>Law on Archives</strong><br/><strong>No. 33/2024/QH15</strong><br/><strong>(21 Jun 2024)</strong></td>
+<td>Archiving of records, including digital archival records and archival databases</td>
+<td>Lifecycle and retention policies; authenticity and long-term readability of data</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="b-nghi-dinh-va-quyet-dinh">b) Decrees and decisions</h4>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>Document</strong></th>
+<th><strong>Content</strong></th>
+<th><strong>What it means for a data platform</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Decree 165/2025/ND-CP</strong><br/><strong>(30 Jun 2025)</strong></td>
+<td>Detailed regulations and implementing measures for the Law on Data</td>
+<td>Specifies the governance, connection and data-sharing obligations the platform must meet at the technical level</td>
+</tr>
+<tr>
+<td><strong>Decree 356/2025/ND-CP</strong><br/><strong>(31 Dec 2025)</strong></td>
+<td>Detailed regulations and implementing measures for the Law on Personal Data Protection</td>
+<td>Defines the protective measures, records and procedures that a system processing personal data must have</td>
+</tr>
+<tr>
+<td><strong>Decision 20/2025/QD-TTg</strong><br/><strong>(1 Jul 2025)</strong></td>
+<td>Issues the list of important data and core data</td>
+<td>The basis for classifying data and deciding which data must stay on-premise or on infrastructure in Vietnam</td>
+</tr>
+<tr>
+<td><strong>Decision 2439/QD-TTg</strong><br/><strong>(4 Nov 2025)</strong></td>
+<td>Issues the National Data Architecture Framework, the National Data Governance and Management Framework and the Common Data Dictionary (version 1.0)</td>
+<td>The reference standard for architecture, governance model and data semantics that enterprise architecture should follow to ensure interoperability</td>
+</tr>
+<tr>
+<td><strong>Decision 142/QD-TTg</strong><br/><strong>(2 Feb 2024)</strong></td>
+<td>Approves the National Data Strategy to 2030</td>
+<td>Long-term direction for developing and using data, and a basis for enterprises to plan their 5–10 year data roadmap</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout">
+<p class="callout-title">Aligned with the national data architecture standard</p>
+<p>Decision 2439/QD-TTg establishes the National Data Architecture Framework, the National Data Governance Framework and the Common Data Dictionary. Data Ocean maps its metadata and semantic layers to this framework, so enterprise data can interoperate with national and sector data systems without being re-standardized from scratch — a hidden cost that is often overlooked when choosing a platform.</p>
+</aside>
+<p>Beyond the general framework, enterprises are also subject to sector requirements from the State Bank of Vietnam, the Ministry of Industry and Trade, the Ministry of Public Security and their respective regulators — mostly about proving data origin during inspections, complete audit trails and strict access control.</p>
+<h4 id="c-data-ocean-dap-ung-nhu-the-nao">c) How Data Ocean responds</h4>
+<p>Data Ocean addresses compliance through three operating principles fixed in the architecture:</p>
+<ol type="1">
+<li><p>Personal data, critical operational data and data on the list of important data / core data under Decision 20/2025/QD-TTg always stay on-premise or on a domestic cloud.</p></li>
+<li><p>Only data that has been processed, aggregated or anonymized goes to an international cloud.</p></li>
+<li><p>Governance, lineage and audit keep every movement of data transparent and under control.</p></li>
+</ol>
+<h3 id="muc-5-3-mo-rong-theo-mo-hinh-scale-out">5.3. Growth on the scale-out model</h3>
+<p>Data Ocean uses a scale-out architecture: when demand grows, nodes are added to expand performance and capacity, instead of replacing whole servers with more powerful ones as in the traditional scale-up model. This applies on-premise (more physical servers), in the cloud (autoscaling) and in hybrid. The enterprise can start small and expand at any time without interrupting the system.</p>
+<h3 id="muc-5-4-api-mo-de-xay-dung-he-sinh-thai-du-lieu">5.4. Open APIs for building a data ecosystem</h3>
+<p>Data Ocean provides modern API standards — REST, GraphQL, OpenAPI/Swagger for description, OAuth2/OpenID/Keycloak for federated authentication. This makes it easy to integrate with existing ERP, CRM and HRM, connect third-party applications, build data services for partners and share data securely between cloud and on-premise.</p>
+<p>Open APIs turn Data Ocean into the central data backbone — each new system connects to this backbone instead of cross-connecting with every other system, so integration complexity grows linearly rather than exponentially.</p>
+<h2 id="muc-6-data-governance-dung-du-sach-va-luon-san-sang">6. Data governance — correct, complete, clean and always ready</h2>
+<p>As data becomes a core asset, controlling its quality, meaning, origin and access becomes as important as financial management. Yet in most enterprises, data is still created and used with no one accountable, no standards and no approval process.</p>
+<p>Data governance is the set of processes, standards and tools that keep data correct, complete, clean and always ready for analytics, operations and AI. The key point: governance only works when there is a technical platform underneath. Without a data platform, data governance policies exist only on paper. Data Ocean has five core components built in.</p>
+<h3 id="muc-6-1-metadata-tap-trung-mot-ngon-ngu-du-lieu-chung">6.1. Centralized metadata — one shared data language</h3>
+<p>Metadata is data that describes data: definition, unit of measure, origin, business meaning and owner. When metadata is managed centrally, every team understands data the same way.</p>
+<p>This ends the situation where "each department calculates it differently" for seemingly obvious concepts such as "active customer", "net revenue" or "actual output" — the most common reason two reports on the same subject show two different numbers in the same meeting.</p>
+<h3 id="muc-6-2-data-quality-tu-dong-du-lieu-duoc-lam-sach-lien-tuc">6.2. Automated data quality — data is cleaned continuously</h3>
+<p>Data quality directly determines the quality of reports and AI models. Data Ocean automatically checks for common errors: empty data or missing columns, wrong formats, abnormal values, duplicate records, figures that do not match between sources and violations of business logic.</p>
+<p>Rules are defined once and applied automatically every time data flows through, instead of depending on Excel or manual checks that run only when someone remembers.</p>
+<h3 id="muc-6-3-data-lineage-end-to-end-minh-bach-toan-bo-hanh-trinh">6.3. End-to-end data lineage — the whole journey of data made transparent</h3>
+<p>Lineage is the ability to trace the path of data from the moment it is generated to where it appears in a BI report or an AI model. Data Ocean shows it visually: which system the data came from, which pipeline it passed through, how it was transformed, which tables it depends on and which dashboard finally uses it.</p>
+<p>This capability becomes essential in four situations: during an audit, when explaining to a regulator, when verifying a data error, and when assessing impact before changing a pipeline.</p>
+<h3 id="muc-6-4-rbac-abac-theo-opa-dung-nguoi-dung-du-lieu-dung-muc">6.4. RBAC/ABAC through OPA — the right person, the right data, the right purpose</h3>
+<p>Data Ocean uses two complementary access models. RBAC (role-based access control) grants access by role — accounting, HR, operations. ABAC (attribute-based access control) grants access by attribute — department, data sensitivity level, branch, approval level.</p>
+<p>All policies are defined with OPA (Open Policy Agent), an open standard widely adopted in the industry. Policies live in one place as source code, versioned and reviewed like code — instead of being scattered across the configuration of each system.</p>
+<h3 id="muc-6-5-quy-trinh-phe-duyet-du-lieu-duoc-van-hanh-nhu-tai-sa">6.5. Approval workflows — data run as a controlled asset</h3>
+<p>Data cannot be changed at will. Data Ocean sets up approval workflows for changes that have impact: schema changes, new tables, pipeline edits, access changes, sharing data externally and updates to quality rules.</p>
+<p>Each change records who requested it, who approved it, when, what changed and its full history — the same standard of control the enterprise applies to finance and assets.</p>
+<aside class="callout">
+<p class="callout-title">The result once governance is fully in operation</p>
+<p>The enterprise's data becomes correct (accuracy), complete (completeness), clean (quality), transparent in origin (lineage), secure (access control) and clearly owned (stewardship) — the six attributes that every international data governance framework uses as its benchmark.</p>
+</aside>
+<h2 id="muc-7-lo-trinh-120-ngay-nhanh-kiem-soat-duoc-rui-ro-thap">7. The 120-day roadmap — fast, controlled, low risk</h2>
+<p>Deploying a data platform is often seen as a complex, multi-year project. Data Ocean takes the opposite approach: five short phases, each with a verifiable output, putting a real system running on real data in front of leadership as early as possible. The total is about 17 weeks, or 120 days.</p>
+<div class="table-wrap cols-4"><table>
+<thead>
+<tr>
+<th><strong>Phase</strong></th>
+<th><strong>Duration</strong></th>
+<th><strong>Main work</strong></th>
+<th><strong>Output</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Assessment</strong></td>
+<td>2 weeks</td>
+<td>Review source systems, data quality and how scattered the data is; identify bottlenecks; agree on priority use cases; assess legal and security requirements</td>
+<td>Current-state data report and overall roadmap</td>
+</tr>
+<tr>
+<td><strong>2. Architecture design</strong></td>
+<td>3 weeks</td>
+<td>Build the Data Architecture Blueprint for 3–5 years: master data model, standards for metadata / quality / lineage, security and access policies, hybrid architecture</td>
+<td>Architecture blueprint approved by leadership</td>
+</tr>
+<tr>
+<td><strong>3. POC</strong></td>
+<td>5 weeks</td>
+<td>Real ingestion from 2–3 systems; standard Iceberg tables; metadata, quality and lineage configured; Golden Record for one domain; a sample BI dashboard; a real-time pipeline demo</td>
+<td>A real system running on real data, verified directly by leadership</td>
+</tr>
+<tr>
+<td><strong>4. Pilot</strong></td>
+<td>3 weeks</td>
+<td>Connect 5–10 systems; complete MDM for 1–2 domains; deploy RBAC/ABAC; set up pipeline monitoring; tune performance</td>
+<td>A mid-scale trial, tuned for the real environment</td>
+</tr>
+<tr>
+<td><strong>5. Organization-wide rollout</strong></td>
+<td>4 weeks</td>
+<td>Connect all systems; complete MDM for the main domains; extend governance across the organization; activate the AI &amp; GenAI layer and BI at scale; build the data marketplace and data-sharing APIs</td>
+<td>A complete data platform, ready for AI</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout">
+<p class="callout-title">Why phasing reduces risk</p>
+<p>Each phase ends with its own investment decision. The enterprise can stop or change direction after phase 1, 2 or 3 and the money already spent still produces usable value — the current-state report, the architecture blueprint and the POC system are each independent assets. This is the basic difference from the turnkey project model, where value appears only at the end and all the risk is concentrated in a single decision.</p>
+</aside>
+<h2 id="muc-8-ket-luan-va-buoc-tiep-theo">8. Conclusion and next steps</h2>
+<p>Data Ocean Platform is designed for a specific context: Vietnamese enterprises under increasingly strict legal pressure, with fast-growing demand for AI, real-time operations becoming the default, and technology budgets that must always prove their return.</p>
+<p>The platform delivers five concrete results: data is consolidated into a single source; data governance runs to international standards instead of existing on paper; cost is fixed by scope and further optimized by the open, scale-out architecture; security and legal compliance are ensured by design; and the AI &amp; GenAI layer runs directly on governed data, at real scale rather than stopping at experiments.</p>
+<p>Most important of all, this is an investment with a long life. Lakehouse architecture on open standards is the direction the whole industry is converging on, so a platform built today still has room to grow over the next 5–10 years instead of having to be rebuilt after three.</p>
+<aside class="callout">
+<p class="callout-title">Next step</p>
+<p><strong>A data assessment working session (2 hours).</strong> Data Ocean and the enterprise's team quickly review the source systems, identify the three data bottlenecks that cost the most and outline priority use cases. No charge, no commitment.</p>
+<p><strong>Output:</strong> a short assessment of the enterprise's current data situation and a proposed scope for a suitable deployment.</p>
+</aside>
+<p><strong>Contact</strong></p>
+<p><strong>Data Ocean — an IMIP company</strong></p>
+<p>Email: <a href="mailto:info@dataocean.vn">info@dataocean.vn</a> · Website: <a href="https://dataocean.vn/">dataocean.vn</a></p>
+<h2 id="phu-luc-a-data-platform-va-chuan-ky-thuat-phan-mem">Appendix A. Data platforms and software engineering practice</h2>
+<p><em>This appendix is for technical teams and system architects.</em></p>
+<p>One important but often overlooked reason to evaluate a data platform: it is the only foundation that lets data engineering fully apply the best practices of software engineering. Traditional data infrastructure — data warehouses, manual ETL, Excel processing, point-to-point integration — does not support these capabilities, which leaves data operations unable to scale, error-prone and hard to control.</p>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>Practice</strong></th>
+<th><strong>With a data platform</strong></th>
+<th><strong>Value</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CI/CD</strong></td>
+<td>Version data, pipelines and schemas the way code is versioned; deploy new pipelines automatically without interruption; catch errors early; roll back quickly when something goes wrong</td>
+<td>Data changes become safe and reversible, instead of every pipeline fix being a gamble</td>
+</tr>
+<tr>
+<td><strong>DataOps</strong></td>
+<td>Manage pipelines as code with review and approval; automated data quality tests; automated build and deploy; real-time monitoring and alerting; containers and orchestration (Docker, Kubernetes)</td>
+<td>Shorter time to bring a new data flow into operation</td>
+</tr>
+<tr>
+<td><strong>Reproducibility</strong></td>
+<td>Table versioning with Iceberg; pipeline versioning; full lineage; a semantic layer with standardized metadata</td>
+<td>Reproduce exactly the result of a report or a model training run at any point in the past</td>
+</tr>
+<tr>
+<td><strong>Infrastructure as Code</strong></td>
+<td>Declare all infrastructure in code (Terraform, Ansible); redeploy with one command; audit every infrastructure change; roll back infrastructure versions</td>
+<td>Removes manual configuration — the most common source of infrastructure incidents and of environments that drift apart</td>
+</tr>
+<tr>
+<td><strong>Observability</strong></td>
+<td>Detailed pipeline logs; real-time metrics; tracing of the data journey (OpenTelemetry); dashboards that alert on bad data</td>
+<td>Detect data incidents before a wrong report reaches leadership, not after</td>
+</tr>
+<tr>
+<td><strong>Change management</strong></td>
+<td>Approval of schema and data-contract changes; data testing before deployment; QA/UAT for pipelines; control over who changed what, when and with what impact</td>
+<td>Data governance becomes a working operational process instead of a set of documents</td>
+</tr>
+</tbody>
+</table></div>
+<p>A data platform is not just a place to store data. It is the infrastructure that makes data engineering a true engineering discipline, inheriting two decades of accumulated achievements in software engineering: CI/CD, Infrastructure as Code, observability, versioning and reproducibility. Only then can an enterprise run its data accurately, transparently, automatically and at scale.</p>
+<h2 id="phu-luc-b-thuat-ngu">Appendix B. Glossary</h2>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>Term</strong></th>
+<th><strong>Explanation</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ABAC</strong></td>
+<td>Attribute-based access control — access granted by attribute (department, sensitivity level, branch).</td>
+</tr>
+<tr>
+<td><strong>ACID</strong></td>
+<td>The four guarantees of a data transaction: atomicity, consistency, isolation and durability.</td>
+</tr>
+<tr>
+<td><strong>AI Agent</strong></td>
+<td>Software that uses a large language model to carry out multi-step tasks on its own (lookup, synthesis, raising requests) through tools it has been granted.</td>
+</tr>
+<tr>
+<td><strong>CDC</strong></td>
+<td>Change data capture — a mechanism that captures changes in a source system in real time.</td>
+</tr>
+<tr>
+<td><strong>Data lineage</strong></td>
+<td>The ability to trace the path of data from where it is generated to the final report or model.</td>
+</tr>
+<tr>
+<td><strong>DataOps</strong></td>
+<td>DevOps principles applied to the data lifecycle: automation, testing, monitoring and continuous deployment.</td>
+</tr>
+<tr>
+<td><strong>Embedding</strong></td>
+<td>A vector representation of text, an image or a record that allows comparison and search by meaning rather than by keyword.</td>
+</tr>
+<tr>
+<td><strong>Golden Record</strong></td>
+<td>The standard, single and most accurate record of an entity, consolidated from multiple sources.</td>
+</tr>
+<tr>
+<td><strong>IaC</strong></td>
+<td>Infrastructure as Code — managing infrastructure with source code instead of manual configuration.</td>
+</tr>
+<tr>
+<td><strong>Lakehouse</strong></td>
+<td>An architecture that combines the flexibility of a data lake with the reliability and governance of a data warehouse.</td>
+</tr>
+<tr>
+<td><strong>LLM</strong></td>
+<td>Large language model. Data Ocean uses open-source models (Llama, Qwen, Mistral) deployed on-premise.</td>
+</tr>
+<tr>
+<td><strong>MCP</strong></td>
+<td>Model Context Protocol — an open protocol that lets AI agents connect securely to the platform's data and tools within the permissions granted.</td>
+</tr>
+<tr>
+<td><strong>MDM</strong></td>
+<td>Master data management — governing master data, creating and maintaining the Golden Record.</td>
+</tr>
+<tr>
+<td><strong>Metadata</strong></td>
+<td>Data that describes data: definition, unit of measure, origin, business meaning, owner.</td>
+</tr>
+<tr>
+<td><strong>Object storage</strong></td>
+<td>A storage layer for data as objects, low-cost and almost unlimited in scale (Amazon S3, ADLS and S3-compatible systems).</td>
+</tr>
+<tr>
+<td><strong>Observability</strong></td>
+<td>The ability to see deep into a system through logs, metrics and traces to detect incidents early.</td>
+</tr>
+<tr>
+<td><strong>OPA</strong></td>
+<td>Open Policy Agent — an open standard for defining and enforcing access policy as code.</td>
+</tr>
+<tr>
+<td><strong>Open table format</strong></td>
+<td>Open table format standards (Iceberg, Delta Lake, Hudi) that bring ACID and versioning to object storage.</td>
+</tr>
+<tr>
+<td><strong>RAG</strong></td>
+<td>Retrieval-augmented generation — retrieving relevant data and documents from the platform before the model generates an answer, so the answer stays grounded in real data and cites its sources.</td>
+</tr>
+<tr>
+<td><strong>RBAC</strong></td>
+<td>Role-based access control — access granted by job role.</td>
+</tr>
+<tr>
+<td><strong>Reproducibility</strong></td>
+<td>The ability to reproduce exactly an analytical result or a model training run.</td>
+</tr>
+<tr>
+<td><strong>Scale-out</strong></td>
+<td>Scaling by adding nodes, as opposed to scale-up (replacing with a more powerful machine).</td>
+</tr>
+<tr>
+<td><strong>Semantic search</strong></td>
+<td>Searching by the meaning of the question, returning relevant results even when the keywords do not match.</td>
+</tr>
+<tr>
+<td><strong>Single source of truth</strong></td>
+<td>One authoritative data source that the whole enterprise refers to.</td>
+</tr>
+<tr>
+<td><strong>Time travel</strong></td>
+<td>The ability to query data as it was at any point in the past.</td>
+</tr>
+<tr>
+<td><strong>Vector database</strong></td>
+<td>A database that stores and queries embeddings — the technical foundation of semantic search and RAG.</td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="../"><img src="../../assets/logo-mark-160.png" alt="" width="38" height="38"><b>DATA OCEAN</b></a>
+        <p>Data Ocean Joint Stock Company</p>
+        <p>Tax code: 0111541519</p>
+        <p>5th Floor, Lucky Building, 81 Tran Thai Tong, Cau Giay Ward, Hanoi, Vietnam</p>
+        <p>Email: <a href="mailto:info@dataocean.vn">info@dataocean.vn</a></p>
+      </div>
+      <nav aria-label="Footer sections">
+        <a href="../">Home</a>
+        <a href="../#nen-tang">Platform</a>
+        <a href="../#tuan-thu">Compliance</a>
+        <a href="../#lo-trinh">Roadmap</a>
+        <a href="../#hoi-dap">FAQ</a>
+        <a href="../#lien-he">Contact</a>
+      </nav>
+    </div>
+    <p class="copy">© <span id="year">2026</span> Data Ocean. Names of open-source products and cloud platforms belong to their respective owners. This page is not legal advice.</p>
+    <nav class="langs" aria-label="Language"><a href="../../white-paper/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../en/white-paper/" lang="en" hreflang="en" aria-current="page">English</a><a href="../../ja/white-paper/" lang="ja" hreflang="ja">日本語</a><a href="../../ko/white-paper/" lang="ko" hreflang="ko">한국어</a><a href="../../zh/white-paper/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></nav>
+  </div>
+</footer>
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var toc = document.querySelector('.wp-toc details');
+  if(toc && window.matchMedia('(max-width:1020px)').matches) toc.open = false;
+  if(toc) toc.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.matchMedia('(max-width:1020px)').matches) toc.open = false;
+  });
+  var lang = document.querySelector('.lang');
+  if(lang){
+    document.addEventListener('click', function(e){ if(lang.open && !lang.contains(e.target)) lang.open = false; });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') lang.open = false; });
+  }
+})();
+</script>
+</body>
+</html>

@@ -3,9 +3,9 @@
 
 Nguồn:  src/template.html        khuôn trang (dùng chung cho mọi ngôn ngữ)
         src/i18n/<mã>.json       chuỗi nội dung của từng ngôn ngữ
-        src/white-paper/         white paper tiếng Việt: template.html (khuôn),
-                                 vi.html (nội dung), meta.json (phiên bản, ngày, tên file PDF)
-Kết quả: index.html (vi), en/, ja/, ko/, zh/, white-paper/index.html và sitemap.xml
+        src/white-paper/         white paper: template.html (khuôn), <mã>.html (nội dung từng ngôn ngữ),
+                                 strings.json (chuỗi giao diện), meta.json (phiên bản, ngày, tên file PDF)
+Kết quả: index.html (vi), en/, ja/, ko/, zh/, white-paper/ của từng ngôn ngữ và sitemap.xml
 
 Chạy:   python3 tools/build.py
 Nếu một trang kết quả đã bị sửa tay sau lần build trước, script dừng lại để
@@ -83,33 +83,66 @@ def rel(from_code, to_code):
     return (up + down) or "./"
 
 
-def white_paper(css_v, v):
-    """Trang white paper (tiếng Việt): khuôn + nội dung + mục lục sinh từ các tiêu đề h2."""
+def wp_dir(code):
+    return "white-paper/" if code == DEFAULT else code + "/white-paper/"
+
+
+def wp_pdf(meta, code):
+    return meta["pdf"] + ("" if code == DEFAULT else "_" + code) + ".pdf"
+
+
+def white_papers(css_v, v):
+    """Các trang white paper: khuôn chung + nội dung từng ngôn ngữ + mục lục sinh từ các tiêu đề h2."""
     src = ROOT / "src" / "white-paper"
     meta = json.loads((src / "meta.json").read_text(encoding="utf-8"))
-    content = (src / "vi.html").read_text(encoding="utf-8")
-    heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', content)
-    toc = "\n".join('        <li><a href="#%s">%s</a></li>' % (i, t) for i, t in heads)
-    page = SITE + "white-paper/"
-    ld = {"@context": "https://schema.org", "@type": "TechArticle", "@id": page + "#white-paper",
-          "headline": meta["title"], "name": meta["title"], "description": meta["description"],
-          "inLanguage": "vi", "version": meta["version"], "datePublished": meta["date_iso"],
-          "dateModified": meta["date_iso"], "url": page, "mainEntityOfPage": page,
-          "image": SITE + "assets/og-image.png", "about": {"@id": SITE + "#product"},
-          "author": {"@type": "Organization", "@id": SITE + "#org", "name": "Data Ocean", "url": SITE},
-          "publisher": {"@type": "Organization", "@id": SITE + "#org", "name": "Data Ocean", "url": SITE,
-                        "logo": {"@type": "ImageObject", "url": SITE + "assets/apple-touch-icon.png"}},
-          "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf",
-                       "contentUrl": page + meta["pdf"]}}
-    values = dict(meta)
-    values.update({"canonical": page, "css_v": css_v, "wp_css_v": v("assets/white-paper.css"),
-                   "toc": toc, "content": content.rstrip("\n"),
-                   "jsonld": json.dumps(ld, ensure_ascii=False, indent=1)})
+    strings = json.loads((src / "strings.json").read_text(encoding="utf-8"))
     template = (src / "template.html").read_text(encoding="utf-8")
-    missing = set(re.findall(r"\{\{(\w+)\}\}", template)) - set(values)
-    if missing:
-        sys.exit("Thiếu giá trị cho white paper: %s" % ", ".join(sorted(missing)))
-    return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m.group(1)], template)
+    hreflang = "\n".join(
+        ['<link rel="alternate" hreflang="%s" href="%s">' % (l[2], SITE + wp_dir(l[0])) for l in LANGS]
+        + ['<link rel="alternate" hreflang="x-default" href="%s">' % (SITE + wp_dir(X_DEFAULT))])
+    outs = {}
+    for code, tag, _, og_locale, _, short in LANGS:
+        site = json.loads((ROOT / "src" / "i18n" / (code + ".json")).read_text(encoding="utf-8"))
+        s = strings[code]
+        content = (src / (code + ".html")).read_text(encoding="utf-8")
+        heads = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', content)
+        toc = "\n".join('        <li><a href="#%s">%s</a></li>' % (i, t) for i, t in heads)
+        root = "../" if code == DEFAULT else "../../"
+        page = SITE + wp_dir(code)
+        link = lambda c: root + wp_dir(c)
+        items = "".join(
+            '<li><a href="%s" lang="%s" hreflang="%s"%s>%s</a></li>'
+            % (link(c), t, h, ' aria-current="page"' if c == code else "", name)
+            for c, t, h, _, name, _ in LANGS)
+        switch = ('    <details class="lang"><summary aria-label="%s">%s</summary><ul>%s</ul></details>'
+                  % (site["x_lang"], short, items))
+        footer = ('    <nav class="langs" aria-label="%s">%s</nav>' % (site["x_lang"], "".join(
+            '<a href="%s" lang="%s" hreflang="%s"%s>%s</a>'
+            % (link(c), t, h, ' aria-current="page"' if c == code else "", name)
+            for c, t, h, _, name, _ in LANGS)))
+        ld = {"@context": "https://schema.org", "@type": "TechArticle", "@id": page + "#white-paper",
+              "headline": s["s_title"], "name": s["s_title"], "description": s["s_desc"],
+              "inLanguage": tag, "version": meta["version"], "datePublished": meta["date_iso"],
+              "dateModified": meta["date_iso"], "url": page, "mainEntityOfPage": page,
+              "image": SITE + "assets/og-image.png", "about": {"@id": SITE + "#product"},
+              "author": {"@type": "Organization", "@id": SITE + "#org", "name": "Data Ocean", "url": SITE},
+              "publisher": {"@type": "Organization", "@id": SITE + "#org", "name": "Data Ocean", "url": SITE,
+                            "logo": {"@type": "ImageObject", "url": SITE + "assets/apple-touch-icon.png"}},
+              "encoding": {"@type": "MediaObject", "encodingFormat": "application/pdf",
+                           "contentUrl": page + wp_pdf(meta, code)}}
+        values = dict(site)
+        values.update(s)
+        values.update({"code": code, "lang_tag": tag, "og_locale": og_locale, "root": root, "canonical": page,
+                       "hreflang_links": hreflang, "lang_switch": switch, "lang_footer": footer,
+                       "version": meta["version"], "pdf_file": wp_pdf(meta, code),
+                       "css_v": css_v, "wp_css_v": v("assets/white-paper.css"),
+                       "toc": toc, "content": content.rstrip("\n"),
+                       "jsonld": json.dumps(ld, ensure_ascii=False, indent=1)})
+        missing = set(re.findall(r"\{\{(\w+)\}\}", template)) - set(values)
+        if missing:
+            sys.exit("Thiếu giá trị cho white paper (%s): %s" % (code, ", ".join(sorted(missing))))
+        outs[wp_dir(code) + "index.html"] = re.sub(r"\{\{(\w+)\}\}", lambda m: values[m.group(1)], template)
+    return outs
 
 
 def build():
@@ -150,7 +183,7 @@ def build():
         pages[code] = html
 
     outs = {str(out_path(code).relative_to(ROOT)): html for code, html in pages.items()}
-    outs["white-paper/index.html"] = white_paper(css_v, v)
+    outs.update(white_papers(css_v, v))
 
     # không ghi đè trang đã bị sửa tay
     edited = []
@@ -166,7 +199,7 @@ def build():
     new_manifest = {}
     for key, html in outs.items():
         p = ROOT / key
-        p.parent.mkdir(exist_ok=True)
+        p.parent.mkdir(parents=True, exist_ok=True)
         p.write_text(html, encoding="utf-8")
         new_manifest[key] = hashlib.sha256(html.encode("utf-8")).hexdigest()
     MANIFEST.write_text(json.dumps(new_manifest, indent=1) + "\n")
@@ -174,10 +207,12 @@ def build():
     today = date.today().isoformat()
     alt = "".join('\n    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (l[2], url(l[0])) for l in LANGS)
     alt += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % url(X_DEFAULT)
+    wp_alt = "".join('\n    <xhtml:link rel="alternate" hreflang="%s" href="%s"/>' % (l[2], SITE + wp_dir(l[0])) for l in LANGS)
+    wp_alt += '\n    <xhtml:link rel="alternate" hreflang="x-default" href="%s"/>' % (SITE + wp_dir(X_DEFAULT))
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
                + "".join("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>%s\n  </url>\n" % (url(l[0]), today, alt) for l in LANGS)
-               + "  <url>\n    <loc>%swhite-paper/</loc>\n    <lastmod>%s</lastmod>\n  </url>\n" % (SITE, today)
+               + "".join("  <url>\n    <loc>%s</loc>\n    <lastmod>%s</lastmod>%s\n  </url>\n" % (SITE + wp_dir(l[0]), today, wp_alt) for l in LANGS)
                + "</urlset>\n")
     (ROOT / "sitemap.xml").write_text(sitemap, encoding="utf-8")
     print("Đã sinh %d trang: %s" % (len(outs), ", ".join(outs)))

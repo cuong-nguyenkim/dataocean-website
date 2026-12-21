@@ -1,67 +1,69 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="{{lang_tag}}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{title}}</title>
-<meta name="description" content="{{description}}">
+<title>{{s_title}}</title>
+<meta name="description" content="{{s_desc}}">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="{{canonical}}">
+{{hreflang_links}}
 <meta property="og:type" content="article">
-<meta property="og:locale" content="vi_VN">
+<meta property="og:locale" content="{{og_locale}}">
 <meta property="og:site_name" content="Data Ocean">
-<meta property="og:title" content="{{title}}">
-<meta property="og:description" content="{{description}}">
+<meta property="og:title" content="{{s_title}}">
+<meta property="og:description" content="{{s_desc}}">
 <meta property="og:url" content="{{canonical}}">
 <meta property="og:image" content="https://dataocean.vn/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0A1D4D">
-<link rel="icon" type="image/png" href="../assets/favicon.png">
-<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="../assets/fonts/bevietnampro-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/site.css?v={{css_v}}">
-<link rel="stylesheet" href="../assets/white-paper.css?v={{wp_css_v}}">
+<link rel="icon" type="image/png" href="{{root}}assets/favicon.png">
+<link rel="apple-touch-icon" href="{{root}}assets/apple-touch-icon.png">
+<link rel="preload" href="{{root}}assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{root}}assets/fonts/bevietnampro-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{root}}assets/site.css?v={{css_v}}">
+<link rel="stylesheet" href="{{root}}assets/white-paper.css?v={{wp_css_v}}">
 <script type="application/ld+json">
 {{jsonld}}
 </script>
 </head>
 <body class="wp">
-<!-- Trang sinh tự động từ src/white-paper/ (template.html, vi.html, meta.json) bằng tools/build.py. Sửa ở các file đó, không sửa trực tiếp file này. -->
-<a class="skip" href="#noi-dung">Đến nội dung chính</a>
+<!-- Trang sinh tự động từ src/white-paper/ (template.html, {{code}}.html, strings.json, meta.json) bằng tools/build.py. Sửa ở các file đó, không sửa trực tiếp file này. -->
+<a class="skip" href="#noi-dung">{{t001}}</a>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="../" aria-label="Data Ocean, về trang chủ">
-      <img src="../assets/logo-mark-160.png" alt="" width="38" height="38">
+    <a class="brand" href="../" aria-label="Data Ocean, {{s_home}}">
+      <img src="{{root}}assets/logo-mark-160.png" alt="" width="38" height="38">
       <b>DATA OCEAN</b>
     </a>
-    <a class="wp-home" href="../">Trang chủ</a>
-    <a class="btn btn-primary btn-small" href="../#lien-he">Đặt buổi đánh giá</a>
+    <a class="wp-home" href="../">{{s_home}}</a>
+{{lang_switch}}
+    <a class="btn btn-primary btn-small" href="../#lien-he">{{t010}}</a>
   </div>
 </header>
 
 <main id="noi-dung">
 <div class="wp-hero">
   <div class="wrap">
-    <p class="wp-kicker">White paper</p>
+    <p class="wp-kicker">{{s_kicker}}</p>
     <h1>Data Ocean Platform</h1>
-    <p class="wp-sub">Nền tảng dữ liệu thống nhất cho chuyển đổi số và AI</p>
-    <p class="wp-tags">Hợp nhất dữ liệu, quản trị theo chuẩn quốc tế, tuân thủ pháp lý Việt Nam, sẵn sàng cho AI.</p>
-    <p class="wp-meta">Data Ocean — an IMIP company<br>Phiên bản {{version}} · {{date_label}}</p>
+    <p class="wp-sub">{{s_sub}}</p>
+    <p class="wp-tags">{{s_tags}}</p>
+    <p class="wp-meta">Data Ocean — an IMIP company<br>{{s_version}} {{version}} · {{s_date}}</p>
     <p class="wp-actions">
-      <a class="btn btn-light" href="{{pdf}}" download>Tải bản PDF</a>
-      <a class="btn btn-ghost" href="../#lien-he">Đặt buổi đánh giá 2 giờ</a>
+      <a class="btn btn-light" href="{{pdf_file}}" download>{{s_pdf}}</a>
+      <a class="btn btn-ghost" href="../#lien-he">{{t014}}</a>
     </p>
   </div>
 </div>
 
 <div class="wrap wp-body">
-  <nav class="wp-toc" aria-label="Mục lục">
+  <nav class="wp-toc" aria-label="{{t009}}">
     <details open>
-      <summary>Mục lục</summary>
+      <summary>{{t009}}</summary>
       <ol>
 {{toc}}
       </ol>
@@ -77,22 +79,23 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="brand" href="../"><img src="../assets/logo-mark-160.png" alt="" width="38" height="38"><b>DATA OCEAN</b></a>
-        <p>Công ty Cổ phần Data Ocean</p>
-        <p>Mã số thuế: 0111541519</p>
-        <p>Tầng 5, Toà nhà Lucky, số 81 Trần Thái Tông, phường Cầu Giấy, TP. Hà Nội</p>
-        <p>Email: <a href="mailto:info@dataocean.vn">info@dataocean.vn</a></p>
+        <a class="brand" href="../"><img src="{{root}}assets/logo-mark-160.png" alt="" width="38" height="38"><b>DATA OCEAN</b></a>
+        <p>{{t274}}</p>
+        <p>{{t275}}</p>
+        <p>{{t276}}</p>
+        <p>{{t277}} <a href="mailto:info@dataocean.vn">info@dataocean.vn</a></p>
       </div>
-      <nav aria-label="Mục cuối trang">
-        <a href="../">Trang chủ</a>
-        <a href="../#nen-tang">Nền tảng</a>
-        <a href="../#tuan-thu">Tuân thủ</a>
-        <a href="../#lo-trinh">Lộ trình</a>
-        <a href="../#hoi-dap">Hỏi đáp</a>
-        <a href="../#lien-he">Liên hệ</a>
+      <nav aria-label="{{t291}}">
+        <a href="../">{{s_home}}</a>
+        <a href="../#nen-tang">{{t279}}</a>
+        <a href="../#tuan-thu">{{t282}}</a>
+        <a href="../#lo-trinh">{{t283}}</a>
+        <a href="../#hoi-dap">{{t284}}</a>
+        <a href="../#lien-he">{{t285}}</a>
       </nav>
     </div>
-    <p class="copy">© <span id="year">2026</span> Data Ocean. Tên các sản phẩm mã nguồn mở và nền tảng cloud thuộc về chủ sở hữu tương ứng. Nội dung trang không phải ý kiến pháp lý.</p>
+    <p class="copy">© <span id="year">2026</span> {{t286}}</p>
+{{lang_footer}}
   </div>
 </footer>
 <script>
@@ -103,6 +106,11 @@
   if(toc) toc.addEventListener('click', function(e){
     if(e.target.tagName === 'A' && window.matchMedia('(max-width:1020px)').matches) toc.open = false;
   });
+  var lang = document.querySelector('.lang');
+  if(lang){
+    document.addEventListener('click', function(e){ if(lang.open && !lang.contains(e.target)) lang.open = false; });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') lang.open = false; });
+  }
 })();
 </script>
 </body>

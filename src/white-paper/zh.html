@@ -1,0 +1,824 @@
+<h2 id="tom-tat-cho-lanh-dao">管理层摘要</h2>
+<p><strong>问题。</strong> 大多数越南企业并不缺数据，缺的是对自身数据的信任。数据分散在 ERP、CRM、HRM、SCADA 和几十个 Excel 文件里；各部门对“收入”或“活跃客户”各有各的定义；报表要花好几天人工对账；监管机构问起某个数字从哪里来，没有人答得上来。在这样的数据之上，对 BI 和 AI 的任何投入都得不到可信的结果。</p>
+<p><strong>解决方案。</strong> Data Ocean Platform 是企业的核心数据基础设施层，把企业的全部数据源整合到一个开放的湖仓架构中，并内置治理与安全能力。敏感数据按法律要求留在本地部署环境，同时仍可充分利用云的计算能力和 AI。在已治理的数据之上，平台内置了 AI 与生成式 AI 层，包括 RAG、向量数据库、基于开放模型的 LLM 推理、遵循 MCP 标准的 AI 智能体和语义搜索，让企业在数据不离开自身管控范围的前提下，把聊天机器人、Copilot 和自动化任务投入运行。</p>
+<aside class="callout">
+<p class="callout-title">Data Ocean 的五个差异点</p>
+<p><strong>1. 开放架构 —</strong> 构建在 Apache Iceberg、Kafka、Spark、Trino、OpenMetadata、OPA 之上。没有技术锁定，没有专有许可。</p>
+<p><strong>2. 原生混合架构 —</strong> 从设计之初就遵循越南 2023–2025 年的数据法律框架和国家数据架构框架，而不是事后修补。</p>
+<p><strong>3. 实时 —</strong> Kafka/Flink/Spark Streaming 管道让数据一产生就可用，不必等待夜间批处理。</p>
+<p><strong>4. 通过 MDM 形成 Golden Record —</strong> 为客户、供应商、资产、人员保留唯一的标准记录，这是 BI 和 AI 得出一致结果的基础。</p>
+<p><strong>5. 按范围固定成本 —</strong> 价格按数据域的数量计算，不按节点、容量或查询量计算；数据增长不会增加费用。</p>
+</aside>
+<p><strong>路线图。</strong> Data Ocean 按 120 天的框架实施，分为五个受控阶段：现状评估、架构设计、POC、试点和全企业推广。管理层从第十周起就能看到用真实数据运行的真实系统，然后再决定是否在全企业推广。</p>
+<p>本文面向正在考虑投资数据平台的<strong>企业管理层、首席技术官和首席数据官</strong>。第 1 章和第 2 章回答“为什么需要”和“为什么是 Data Ocean”。第 3 章至第 6 章介绍架构和技术能力，其中第 4 章说明九层架构以及 AI 与生成式 AI 层。第 7 章是实施路线图，第 8 章是结论与下一步。附录 A 面向技术团队。</p>
+<h2 id="muc-1-vi-sao-doanh-nghiep-can-mot-data-platform">1. 企业为什么需要数据平台</h2>
+<p>在数字化转型中，数据被称为核心资产。但与金融资产或固定资产不同，大多数企业的数据从未被盘点过，没有责任人，没有质量标准，也没有审批流程。结果就是一个常见的悖论：企业在业务软件上投入数百亿越南盾，却仍然要花好几天才能回答管理层一个看似简单的问题。</p>
+<h3 id="muc-1-1-nam-nut-that-du-lieu-dien-hinh">1.1. 五个典型的数据瓶颈</h3>
+<p>无论行业和规模如何，企业遇到的是同一类问题。</p>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>瓶颈</strong></th>
+<th><strong>实际表现</strong></th>
+<th><strong>后果</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数据分散</strong></td>
+<td>ERP、CRM、HRM、e-Office、EAM、IoT/SCADA 各自按自己的标准产生数据，处于相互隔离的孤岛中</td>
+<td>没有权威的数据源，每份报表都要人工对账</td>
+</tr>
+<tr>
+<td><strong>集成零散</strong></td>
+<td>系统之间无法互通，或只能以高成本做点对点集成；每增加一个系统，就要从头重写管道</td>
+<td>IT 成本逐年上升却没有带来相应价值；不少地方仍在手工录入其他软件里已有的数据</td>
+</tr>
+<tr>
+<td><strong>合规压力</strong></td>
+<td>《数据法》《个人数据保护法》《网络安全法》《数字化转型法》以及 2024–2025 年颁布的一系列实施议定（详见 5.2 节）</td>
+<td>无法对重要数据和核心数据分类，无法追溯来源，无法满足报告和说明的要求</td>
+</tr>
+<tr>
+<td><strong>缺少实时数据</strong></td>
+<td>人工处理的管道、夜间运行的 ETL、延迟数小时到数天的仪表板</td>
+<td>管理层根据昨天的情况做决策，运营无法及时介入</td>
+</tr>
+<tr>
+<td><strong>AI 落地的障碍</strong></td>
+<td>数据缺失、错误、重复；没有描述数据的元数据，没有证明来源的血缘</td>
+<td>AI 模型不够可靠，无法投入实际运行，项目停留在试验阶段</td>
+</tr>
+</tbody>
+</table></div>
+<p>五个瓶颈的共同点是：它们不是某个具体软件的问题，而是企业组织数据的整体方式的问题。因此，再买一个软件也解决不了。</p>
+<aside class="callout">
+<p class="callout-title">关于 AI 的一个常见误解</p>
+<p>许多 AI 项目达不到预期，不是因为算法不好，而是因为输入数据不够干净、不够完整，也无法证明来源。如今算法已是通用商品，人人都能用到同一批开源模型。真正造成差别的，是底层数据基础的质量。</p>
+</aside>
+<h3 id="muc-1-2-bon-nang-luc-mot-data-platform-mang-lai">1.2. 数据平台带来的四项能力</h3>
+<p>数据平台是位于业务系统和数据应用之间的核心基础设施层。它带来任何单一系统都无法提供的四项能力。</p>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>能力</strong></th>
+<th><strong>内容</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>数据整合</strong></td>
+<td>从本地部署或云上的所有来源采集并集成数据，汇入统一的存储。结果就是 Single Source of Truth：消除偏差和重复，统一各部门的定义，无需对账即可汇总报表。</td>
+</tr>
+<tr>
+<td><strong>标准化治理</strong></td>
+<td>数据治理的五个组成部分在企业规模上运转：元数据说明数据是什么、用来做什么；数据质量保证数据正确、干净；数据血缘从来源追踪到报表；权限控制管理谁可以查看哪些数据；审批流程明确每次变更由谁负责。</td>
+</tr>
+<tr>
+<td><strong>安全与合规</strong></td>
+<td>基于角色（RBAC）和基于属性（ABAC）的权限控制，存储和传输加密，记录全部访问日志，审计时可证明数据来源。</td>
+</tr>
+<tr>
+<td><strong>BI 与 AI 的基础</strong></td>
+<td>干净、一致、可追溯并且始终最新的数据。这是实时仪表板、高级分析模型和机器学习管道能够持续运行、而不是停留在试验阶段的四个条件。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="muc-1-3-vi-sao-cac-lua-chon-thay-the-khong-du">1.3. 为什么替代方案不够</h3>
+<p>在投资数据平台之前，企业通常会考虑四种更熟悉的方案。下表说明每种方案的局限。</p>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>方案</strong></th>
+<th><strong>擅长什么</strong></th>
+<th><strong>解决不了什么</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ERP / CRM / HRM</strong></td>
+<td>在各自职能范围内把业务流程数字化、标准化</td>
+<td>跨系统集成、元数据管理、血缘、数据质量、大规模数据处理、AI/ML。每个业务系统主要只管理自身范围内的数据。</td>
+</tr>
+<tr>
+<td><strong>BI（Power BI、Tableau）</strong></td>
+<td>对已经准备好的数据做可视化和分析</td>
+<td>数据的整合、清洗、标准化，元数据和权限管理，实时处理。如果数据是错的，BI 只是给错误的数据上色，让错误的决策来得更快。</td>
+</tr>
+<tr>
+<td><strong>传统数据仓库</strong></td>
+<td>基于精心建模的关系型数据做管理报表</td>
+<td>实时处理和 IoT/SCADA 数据、非结构化和半结构化数据、灵活扩展。许可费用随容量快速增长。</td>
+</tr>
+<tr>
+<td><strong>单纯的数据湖</strong></td>
+<td>以低成本存储大量原始数据</td>
+<td>ACID 事务、版本控制、质量与治理。上面没有治理层，数据湖很快就会变成“数据沼泽”。</td>
+</tr>
+</tbody>
+</table></div>
+<p>总体来看，上述方案都有必要，但每一种只解决问题的一部分。数据平台不是要取代它们，而是让它们一致地协同工作的基础层。</p>
+<aside class="callout">
+<p class="callout-title">数据平台是企业的数据神经系统。</p>
+<p>没有它，每新增一个系统就多一块孤立的碎片；集成越往后越混乱；运营成本呈指数级增长；AI 永远走不出实验室。</p>
+</aside>
+<h2 id="muc-2-nam-nang-luc-tao-khac-biet-cua-data-ocean">2. Data Ocean 的五项差异化能力</h2>
+<p>数据平台市场并不缺选择。Databricks、Snowflake、Microsoft Fabric 都是强大的产品。越南企业面对的现实问题不是“哪个平台是世界上最好的”，而是“哪个平台足够强大，能遵守国内法律，不把我们锁定在单一供应商上，并且在我们的支付能力之内”。Data Ocean 正是为这个问题而设计的。</p>
+<aside class="callout">
+<p class="callout-title">关于 Data Ocean</p>
+<p>Data Ocean 从 IMIP Technology Group 分拆而来，继承了后者为越南石油天然气、能源、物流和制造行业大型企业部署数据基础设施的全部技术能力和实施经验。成为独立公司之后，Data Ocean 可以完全专注于一个产品：企业级数据平台。</p>
+</aside>
+<h3 id="muc-2-1-kien-truc-mo-khong-phu-thuoc-nha-cung-cap">2.1. 开放架构 — 不依赖供应商</h3>
+<p>Data Ocean 完全构建在开放标准之上：表格式采用 Apache Iceberg，事件流采用 Kafka，处理和查询采用 Spark 与 Trino，元数据管理采用 OpenMetadata，访问策略采用 OPA。</p>
+<ul>
+<li><p><strong>没有技术锁定。</strong> 数据以开放格式存放在企业自己的对象存储上。更换供应商或处理工具时，数据不需要重新转换。</p></li>
+<li><p><strong>按需升级。</strong> 需要时增加模块或节点，而不是每年整包购买专有许可。</p></li>
+<li><p><strong>兼容现有系统。</strong> 直接连接正在运行的 ERP、CRM、HRM，不要求替换。</p></li>
+</ul>
+<p><em>在封闭平台上，数据和工具往往绑定在某一家供应商的生态里；开放架构把选择权留在企业一方。</em></p>
+<aside class="callout">
+<p class="callout-title">基础设施开放，治理应用是商业产品</p>
+<p>整个数据基础设施层（存储、处理、查询、编排调度）都采用开源技术，企业以开放格式拥有自己的数据，不会被锁定。运行在其上的治理应用，即形成 Golden Record 的 MDM、数据作业管理平台（CMP）和 ChatToData，是 Data Ocean 拥有版权的商业软件。正是这种分层，使我们既能承诺数据层没有锁定，又能保证产品得到长期的研发投入。</p>
+</aside>
+<h3 id="muc-2-2-hybrid-native-tuan-thu-phap-ly-viet-nam-tu-thiet-ke">2.2. 原生混合架构 — 从设计上遵守越南法律</h3>
+<p>这是对越南企业最重要的差异点，也是纯云平台难以满足的一点。Data Ocean 不把合规当作附加层，而是从一开始就把它写进架构原则。</p>
+<ul>
+<li><p>个人数据、敏感的运营数据以及必须在境内存储的数据，始终放在本地部署环境或境内云上。</p></li>
+<li><p>只有经过汇总、处理或匿名化的数据，才会上到国际云，以利用其计算能力和 AI。</p></li>
+<li><p>两个区域之间的每一次数据流动都记录在血缘和审计日志中，因此企业随时可以证明哪些数据在什么时候去了哪里、由谁批准。</p></li>
+</ul>
+<p>这样，企业就不必在合规和分析能力之间二选一，而这两个目标常常被看作相互对立。</p>
+<h3 id="muc-2-3-pipeline-thoi-gian-thuc-du-lieu-san-sang-ngay-khi-ph">2.3. 实时管道 — 数据一产生即可用</h3>
+<p>与只做批处理的传统数据仓库不同，Data Ocean 支持基于 Kafka、Spark Streaming 和 Apache Flink 的实时管道。</p>
+<ul>
+<li><p>在事件发生的当下监控生产线和设备。</p></li>
+<li><p>即时发现数据异常，而不是等月度报表发布之后。</p></li>
+<li><p>实时分析客户行为，在合适的时机介入。</p></li>
+<li><p>为对延迟要求最高的运营型 AI（operational AI）提供即时数据。</p></li>
+</ul>
+<h3 id="muc-2-4-mdm-tao-golden-record-nen-mong-cho-moi-con-so">2.4. MDM 与 Golden Record — 每个数字的根基</h3>
+<p>主数据管理是多数企业最欠缺的能力，也是许多 BI 和 AI 项目得出相互矛盾结果的根本原因。Data Ocean 为每个重要实体（客户、供应商、人员、资产、产品）建立 Golden Record，即标准、唯一、最准确的记录。</p>
+<p>其机制包括：匹配并合并来自多个来源的记录、去重、来源冲突时的优先规则，以及让每次变更都可追溯的版本管理。</p>
+<aside class="callout">
+<p class="callout-title">为什么 Golden Record 决定 AI 的成败</p>
+<p>当同一个客户在四个系统里以四条不同的记录存在时，AI 模型学到的是四个虚拟客户，而不是一个真实客户。没有这一步合并，提高模型准确率的一切努力都没有意义。</p>
+</aside>
+<h3 id="muc-2-5-chi-phi-co-dinh-theo-pham-vi">2.5. 按范围固定成本</h3>
+<p>Data Ocean 的费用按问题的范围确定，也就是需要连接和治理的数据域数量，不按节点数、容量或查询量计算。数据增长不会增加费用。此外，总体拥有成本（TCO）还从四个方面得到优化：</p>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>节省来源</strong></th>
+<th><strong>机制</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>许可成本</strong></td>
+<td>平台基于开源技术，没有按数据容量或用户数收取的许可费。</td>
+</tr>
+<tr>
+<td><strong>基础设施成本</strong></td>
+<td>横向扩展架构让企业可以从小规模起步，按实际需求扩展，而不是提前购买未来三年的容量。</td>
+</tr>
+<tr>
+<td><strong>运营成本</strong></td>
+<td>自动化的管道和集中监控减少了人工处理量和故障修复时间。</td>
+</tr>
+<tr>
+<td><strong>集成成本</strong></td>
+<td>基于 REST、GraphQL、OpenAPI 标准的开放 API，使每次接入新系统都不必从头开发。</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>具体的节省幅度取决于各企业的数据规模、源系统数量和部署模式。Data Ocean 在现状评估阶段为每位客户提供详细的 TCO 分析。</em></p>
+<h2 id="muc-3-lakehouse-kien-truc-du-lieu-cho-ky-nguyen-ai">3. 湖仓 — 面向 AI 时代的数据架构</h2>
+<p>三十多年来，企业数据架构经历了四代。每一代都是为了解决上一代的局限而出现，也都反映了当时的技术需求。理解这条演进脉络，有助于企业避免投资一个已经没有发展空间的架构。</p>
+<h3 id="muc-3-1-bon-the-he-kien-truc-du-lieu">3.1. 数据架构的四代</h3>
+<div class="table-wrap cols-4"><table>
+<thead>
+<tr>
+<th><strong>世代</strong></th>
+<th><strong>代表</strong></th>
+<th><strong>解决了什么</strong></th>
+<th><strong>局限</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OLTP</strong><br/><strong>（1980 年代起）</strong></td>
+<td>Oracle DB、SQL Server、IBM DB2</td>
+<td>快速、准确地处理事务，保证业务数据的完整性</td>
+<td>不是为大规模分析或历史数据设计的</td>
+</tr>
+<tr>
+<td><strong>数据仓库</strong><br/><strong>（1990 年代起）</strong></td>
+<td>Teradata、Exadata、SAP BW</td>
+<td>仪表板、管理报表、基于关系型数据的多维分析</td>
+<td>只支持结构化数据，许可成本高，难以扩展，只能批处理</td>
+</tr>
+<tr>
+<td><strong>数据湖</strong><br/><strong>（2010 年代起）</strong></td>
+<td>Hadoop HDFS、Amazon S3、Azure Data Lake</td>
+<td>以低成本近乎无限地存储任何格式的数据</td>
+<td>没有 ACID，没有版本控制，缺少治理，容易变成“数据沼泽”</td>
+</tr>
+<tr>
+<td><strong>湖仓</strong><br/><strong>（2020 年代起）</strong></td>
+<td>对象存储上的 Iceberg / Delta / Hudi</td>
+<td>数据湖的灵活性加上数据仓库的可靠性与治理，并针对 AI 优化</td>
+<td>运行时对技术能力和治理能力的要求更高</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="muc-3-2-lakehouse-la-gi">3.2. 什么是湖仓</h3>
+<p>湖仓（lakehouse）不是某个具体产品，也不只是数据湖或数据仓库的新版本。它是一种数据架构：以对象存储作为核心存储层，再结合一种开放表格式，提供原本只有传统数据库才有的保证。</p>
+<p>在这种架构中，对象存储成为企业全部数据的 Single Source of Truth。BI、AI、ETL/ELT、流式分析、机器学习等所有工作负载都读取同一份数据，而不是各团队各自复制一份、再逐渐产生偏差。</p>
+<p>另一个重要特点是计算与存储完全分离。企业不必像传统系统那样同时扩展两者，而是按实际需要分别独立扩展。这是现代架构中最大的成本节省来源。</p>
+<h3 id="muc-3-3-open-table-format-trai-tim-cua-lakehouse">3.3. 开放表格式 — 湖仓的心脏</h3>
+<p>带来湖仓这一转折的关键因素，正是开放表格式。Apache Iceberg、Delta Lake、Apache Hudi 等标准，把对象存储从单纯存放文件的地方变成了有纪律的数据层。</p>
+<p>在这些标准出现之前，对象存储不支持 ACID 事务，不能回滚，没有 schema 演进，也没有时间旅行。这就是第一代数据湖难以达到财务报告或合规报告所需可靠性的原因。</p>
+<aside class="callout">
+<p class="callout-title">Iceberg 是“数据的 Git”。</p>
+<p>企业可以回到数据在过去任意时间点的状态，查看一张表的全部变更历史，准确重现六个月前发布的某份报表的结果，并在企业规模上管理血缘。这些能力以前只存在于软件开发流程中。</p>
+</aside>
+<h3 id="muc-3-4-lakehouse-va-kien-truc-ai-native">3.4. 湖仓与 AI 原生架构</h3>
+<p>现代 AI 不再只处理关系型表。如今的模型需要日志、文档、图像、视频、embedding、传感器数据流和向量数据。传统数据仓库不是为这些数据类型设计的。</p>
+<p>湖仓天然适合 AI，因为它在同一个平台上同时存储结构化、半结构化和非结构化数据，帮助企业建立统一的 AI 数据基础，而不是为每类工作负载各建一个分散的数据存储。</p>
+<p>除了存储类型多样之外，湖仓还支持大规模的血缘、可重现性和元数据管理。随着 AI 治理方面的规定不断收紧，这些因素越来越重要。</p>
+<p>一个值得注意的信号是：大多数现代 AI 平台都正在构建在湖仓架构之上。Microsoft Fabric 使用基于 Delta/Parquet 的 OneLake。Databricks 开发了 Delta Lake。Snowflake、Google BigQuery 和 AWS 都已增加对 Iceberg 的支持。湖仓不再是试验性的趋势，而已成为 AI 时代默认的架构标准。Data Ocean 的 AI 与生成式 AI 层（第 4 章）直接构建在这个湖仓基础之上。</p>
+<h3 id="muc-3-5-lakehouse-va-doanh-nghiep-thoi-gian-thuc">3.5. 湖仓与实时企业</h3>
+<p>现代企业不再接受夜间运行的 ETL 或延迟几小时才更新的仪表板。物流、石油天然气、制造、金融和电子商务都需要在事件发生的当下进行分析。</p>
+<p>现代湖仓结合 Kafka、Spark Streaming、Apache Flink 和 Iceberg，构建实时分析架构。数据几乎即时地被采集、转换、查询并送入 AI 管道，同时仍然保有表层在事务和治理方面的保证。</p>
+<h2 id="muc-4-kien-truc-data-ocean-platform">4. Data Ocean Platform 架构</h2>
+<p>Data Ocean 按四项原则设计：模块化（各层独立、可替换）、混合（本地部署与云结合）、可扩展（按节点扩展）和安全（完整的访问控制、加密和审计）。整个平台由九个功能层组成，每一层的职责边界清晰，可以独立升级。</p>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>层</strong></th>
+<th><strong>作用</strong></th>
+<th><strong>主要组成</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Data Sources</strong></td>
+<td>企业内产生数据的全部系统，结构、格式和速度各不相同</td>
+<td>ERP、CRM、HRM、e-Office、SCADA/DCS、IoT/OT、交易数据库、内部和合作伙伴 API、数据文件、数字化文档（R2S、ECM）</td>
+</tr>
+<tr>
+<td><strong>2. Ingestion &amp; Integration</strong></td>
+<td>把数据从源系统自动采集到核心平台，规范输入，降低系统之间的依赖</td>
+<td>批量采集、实时采集、服务集成总线（ESB）、CDC、连接器</td>
+</tr>
+<tr>
+<td><strong>3. Orchestration</strong></td>
+<td>按标准工作流编排全部处理流程，可控并且出错后可恢复</td>
+<td>管道调度、依赖管理、重试与错误处理、作业监控、SLA 跟踪</td>
+</tr>
+<tr>
+<td><strong>4. Lakehouse</strong></td>
+<td>核心存储与处理层，兼具数据湖的灵活性和数据仓库的一致性</td>
+<td>兼容 S3 的对象存储、Apache Iceberg（ACID、schema 演进、时间旅行）及 Lakekeeper 目录、Medallion 架构（Raw → Staging → Golden）、Spark、Trino、dbt</td>
+</tr>
+<tr>
+<td><strong>5. Data Governance</strong></td>
+<td>保证数据可信、合规、可审计</td>
+<td>元数据管理、血缘、质量控制、RBAC/ABAC、审计日志</td>
+</tr>
+<tr>
+<td><strong>6. Master Data Management</strong></td>
+<td>为每个重要实体建立并维护唯一的标准记录</td>
+<td>Golden Record、匹配与合并、去重、来源优先规则、版本管理</td>
+</tr>
+<tr>
+<td><strong>7. AI &amp; GenAI</strong></td>
+<td>人工智能层，直接使用湖仓上已治理的数据（包括结构化和非结构化数据）来回答问题、按语义搜索并自动执行任务</td>
+<td>RAG 管道、向量数据库（embedding）、基于开放模型（Llama、Qwen、Mistral）的 LLM 推理、遵循 MCP 标准的 AI 智能体、语义搜索</td>
+</tr>
+<tr>
+<td><strong>8. Analytics &amp; Applications</strong></td>
+<td>通过报表、自然语言问答、API 和数据科学环境，把数据转化为支持决策的知识</td>
+<td>管理仪表板、统计分析与预测、AI Chatbot &amp; Copilot（ChatToData、ChatToDoc）、数据 API 与数据应用、用于数据科学和机器学习的 JupyterHub</td>
+</tr>
+<tr>
+<td><strong>9. Security &amp; Observability</strong></td>
+<td>保护平台并监控运行健康状况</td>
+<td>IAM 与 SSO、访问授权、通信加密、日志、指标、链路追踪、SIEM</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="arch" id="hinh-1">
+<div class="arch-top">
+<p class="arch-title"><b>Data Ocean Platform</b><span>现代数据平台架构：湖仓与 AI</span></p>
+<ul class="arch-legend"><li><i class="k-ai">AI</i>AI 组件</li><li><i class="k-cmp">CMP</i>衔接层</li><li><i class="k-com">DO</i>Data Ocean 商业产品</li></ul>
+</div>
+<div class="arch-grid">
+<div class="arch-side">
+<p class="arch-h"><b>安全与身份</b><span>Security &amp; IAM</span></p>
+<ul>
+<li><b>Keycloak SSO</b><span>OAuth2, OpenID Connect</span></li>
+<li><b>LDAP Federation</b><span>集中身份管理</span></li>
+<li><b>RBAC / ABAC</b><span>细粒度权限</span></li>
+<li><b>Open Policy Agent</b><span>Policy-as-Code (OPA)</span></li>
+<li><b>Audit Log</b><span>日志、追溯</span></li>
+</ul>
+</div>
+<div class="arch-core">
+<div class="arch-row">
+<p class="arch-h"><b>应用</b><span>与数据使用</span></p>
+<ul>
+<li><b>BI &amp; Dashboard</b><span>报表、分析</span></li>
+<li class="is-ai"><b>AI Chatbot &amp; Copilot</b><span>ChatToData, ChatToDoc</span><i class="k-com">DO</i></li>
+<li><b>Data API / Apps</b><span>API 网关、应用</span></li>
+<li><b>JupyterHub</b><span>Data science, ML</span></li>
+</ul>
+</div>
+<div class="arch-row is-ai">
+<p class="arch-h"><b>AI &amp; GenAI</b><span>人工智能</span><i class="k-ai">AI</i></p>
+<ul>
+<li><b>RAG Pipeline</b><span>Retrieval-Augmented</span></li>
+<li><b>Vector Database</b><span>Embeddings</span></li>
+<li><b>LLM Inference</b><span>Llama, Qwen, Mistral</span></li>
+<li><b>AI Agent, MCP</b><span>任务自动化</span></li>
+<li><b>Semantic Search</b><span>按语义搜索</span></li>
+</ul>
+</div>
+<div class="arch-row is-mdm">
+<p class="arch-h"><b>主数据</b><span>Master Data Management</span><i class="k-com">DO</i></p>
+<ul>
+<li><b>Golden Record</b><span>唯一的标准记录</span></li>
+<li><b>匹配与合并</b><span>去重</span></li>
+<li><b>来源优先级</b><span>来源冲突时</span></li>
+<li><b>版本管理</b><span>变更追溯</span></li>
+</ul>
+</div>
+<div class="arch-row is-store">
+<p class="arch-h"><b>存储</b><span>Lakehouse</span></p>
+<ul>
+<li><b>Apache Iceberg + Lakekeeper</b><span>Table format, ACID, time travel, catalog</span></li>
+<li><b>Object Storage</b><span>兼容 S3、分布式、PB 级</span></li>
+<li><b>Medallion</b><span>Raw → Staging → Golden</span></li>
+</ul>
+</div>
+<div class="arch-row">
+<p class="arch-h"><b>集成</b><span>与采集</span></p>
+<ul>
+<li><b>Airbyte</b><span>Batch, ELT</span></li>
+<li><b>Kafka + Debezium</b><span>CDC、事件流</span></li>
+<li><b>Apache Flink</b><span>实时处理</span></li>
+<li><b>API Gateway</b><span>API 管理、安全</span></li>
+<li><b>ESB</b><span>服务集成总线</span></li>
+</ul>
+</div>
+<div class="arch-row is-src">
+<p class="arch-h"><b>数据源</b></p>
+<ul>
+<li><b>ERP</b></li><li><b>CRM</b></li><li><b>HRM</b></li><li><b>e-Office</b></li><li><b>SCADA / DCS</b></li><li><b>IoT / OT</b></li><li><b>Files</b></li><li><b>External API</b></li><li><b>R2S, ECM</b><span>文档数字化</span></li>
+</ul>
+</div>
+</div>
+<div class="arch-side">
+<p class="arch-h"><b>治理与运维</b><span>Governance &amp; Operations</span></p>
+<ul>
+<li><b>OpenMetadata</b><span>Catalog, lineage, business glossary</span></li>
+<li><b>Data Quality</b><span>Profiling, rules</span></li>
+<li><b>Apache Airflow</b><span>Orchestration</span></li>
+<li><b>GitOps, CI/CD</b><span>自动化部署</span></li>
+<li><b>Monitoring</b><span>Observability</span></li>
+</ul>
+</div>
+</div>
+<div class="arch-band is-cmp">
+<p class="arch-h"><b>CMP</b><span>Case Management Platform：衔接数据治理作业中工作流与内容的一层</span><i class="k-com">DO</i></p>
+<ul>
+<li><b>Workflow Engine</b><span>作业流程、BPM</span></li>
+<li><b>Content Management</b><span>文档管理、版本</span></li>
+<li><b>Task &amp; SLA</b><span>任务分派、SLA 监控</span></li>
+<li><b>Case Management</b><span>案件、业务档案</span></li>
+</ul>
+</div>
+<div class="arch-band is-infra">
+<p class="arch-h"><b>部署与计算基础设施</b><span>计算引擎直接在湖仓上查询和处理</span></p>
+<ul>
+<li><b>Trino</b><span>Distributed federated SQL</span></li>
+<li><b>Apache Spark</b><span>ETL/ELT、大规模处理、ML</span></li>
+<li><b>dbt</b><span>Transformation, Medallion</span></li>
+</ul>
+<p class="arch-chips"><span>Kubernetes-native</span><span>On-premise / Hybrid Cloud</span><span>High Availability</span><span>Scale-out</span><span>开源数据基础设施</span></p>
+</div>
+<figcaption>图 1. Data Ocean Platform 的组件架构。AI 与生成式 AI 层位于存储层和应用层之间；安全与身份、治理与运维贯穿所有层；CMP 是衔接数据治理作业中工作流与内容的一层。MDM、CMP 和 ChatToData 是 Data Ocean 的商业产品；数据基础设施组件为开源。</figcaption>
+</figure>
+<h3 id="tang-ai-genai-tri-tue-nhan-tao-tren-du-lieu-da-quan-tri">AI 与生成式 AI 层 — 建立在已治理数据之上的人工智能</h3>
+<p>AI 与生成式 AI 层位于湖仓和应用层之间（图 1）。这个位置体现了一项设计原则：AI 不是需要把数据复制过去的独立系统，而是直接使用平台上已经整合、清洗并做了权限管理的数据的一层。聊天机器人的每个回答、每个搜索结果以及 AI 智能体执行的每项任务，都基于 BI 报表正在使用的同一个数据源，并遵循同一套访问策略。</p>
+<p>这一层包括五个组成部分，全部采用开放技术，可以本地部署。</p>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>组成部分</strong></th>
+<th><strong>作用与价值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RAG Pipeline</strong><br/>Retrieval-Augmented Generation</td>
+<td>在语言模型生成回答之前，先从湖仓中检索出相关的数据和文档。这样，回答立足于企业的真实数据并附带来源引用，而不是依赖模型的通用“记忆”。</td>
+</tr>
+<tr>
+<td><strong>Vector Database</strong><br/>Embeddings</td>
+<td>保存文档、记录和图像的向量表示（embedding），以便按含义而不是按关键词搜索。合同、流程、报告、邮件等非结构化数据由此成为可查询的资产。</td>
+</tr>
+<tr>
+<td><strong>LLM Inference</strong><br/>Llama · Qwen · Mistral</td>
+<td>在企业自己的基础设施内运行开源大语言模型。敏感数据不必发送到外部 AI 服务；有更好的模型时可以直接替换，无需改变架构。</td>
+</tr>
+<tr>
+<td><strong>AI Agent · MCP</strong><br/>Model Context Protocol</td>
+<td>让 AI 执行多步骤任务，例如查询、汇总、编制报告、发起处理请求。通过开放协议 MCP，在被授予的权限范围内安全地连接平台的数据和工具。</td>
+</tr>
+<tr>
+<td><strong>Semantic Search</strong><br/>语义搜索</td>
+<td>对全部已治理的数据和文档按语义搜索：用户用自然语言提问，系统理解意图，即使关键词不匹配也能返回相关结果。</td>
+</tr>
+</tbody>
+</table></div>
+<p>对业务用户来说，AI 与生成式 AI 层以应用层中的 <strong>AI Chatbot &amp; Copilot</strong> 的形式出现：<strong>ChatToData</strong> 用自然语言直接对结构化数据（收入、库存、产量）提问，无需编写查询；<strong>ChatToDoc</strong> 对数字化文档、合同、流程和内部规定进行问答。两者都基于 RAG 和语义搜索，因此每个回答都附带原始数据或原始文档，供用户核对。</p>
+<aside class="callout">
+<p class="callout-title">AI 只有运行在已治理的数据上才可信</p>
+<p>平台的三项机制完整地适用于 AI 层。<strong>基于 OPA 的 RBAC/ABAC 权限控制：</strong> 聊天机器人只在提问者被允许查看的数据范围内回答。<strong>血缘与来源引用：</strong> 每个回答都可以追溯到原始数据表或文档。<strong>审计日志：</strong> 每个问题、每个回答和 AI 智能体的每项操作都会留痕。这是满足《个人数据保护法》和正在形成的 AI 治理要求的条件。</p>
+<p>结合在本地运行的开放模型，企业部署生成式 AI 时数据不会离开自身的管控范围，也不会被锁定在某一家模型供应商上。</p>
+</aside>
+<h3 id="bon-dac-tinh-kien-truc">四个架构特性</h3>
+<ul>
+<li><p><strong>模块化。</strong> 每一层都是可替换的边界。企业可以更换某一层的工具，而不必重建整个平台。</p></li>
+<li><p><strong>混合。</strong> 本地部署与云作为一个统一的系统运行，两个区域适用同一套数据策略。</p></li>
+<li><p><strong>可扩展。</strong> 通过增加计算节点或存储节点横向扩展，两者相互独立。</p></li>
+<li><p><strong>安全。</strong> 细粒度的访问控制，存储和传输加密，完整记录对数据的每一次操作。</p></li>
+</ul>
+<h2 id="muc-5-hybrid-ready-loi-the-chien-luoc">5. 支持混合部署 — 战略优势</h2>
+<p>越南企业面对一个看似无解的矛盾：按照法律规定，敏感数据必须留在境内，而最强大的计算能力和 AI 模型却在国际云上。Data Ocean 的混合架构正是为化解这个矛盾而设计的。</p>
+<h3 id="muc-5-1-ket-hop-on-premise-va-cloud">5.1. 本地部署与云的结合</h3>
+<p>在混合模式下，企业把敏感数据和关键工作负载留在内部系统，同时用云来做大数据分析、AI/ML 模型训练、高级仪表板和低成本的长期存储。Data Ocean 支持三大云服务商。</p>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>云平台</strong></th>
+<th><strong>与 Data Ocean 结合时的优势</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Microsoft Fabric + OneLake</strong></td>
+<td>与 Microsoft 365、Entra ID 和 Power BI 生态自然集成。OneLake 提供统一的数据湖层；Fabric 以一体化架构支持管道、AI 和 BI。</td>
+</tr>
+<tr>
+<td><strong>Google Cloud Platform</strong></td>
+<td>BigQuery 用于大数据量的高速分析；Vertex AI 用于 AI/ML 和大语言模型；自动伸缩的基础设施可优化成本。</td>
+</tr>
+<tr>
+<td><strong>Amazon Web Services</strong></td>
+<td>S3 是对象存储事实上的标准；Glue、EMR 和 Athena 支持管道和湖仓；SageMaker 用于深度的 AI/ML。</td>
+</tr>
+</tbody>
+</table></div>
+<p>由于连接经由 Data Ocean，企业不依赖单一的云，可以为每类业务选择最合适的平台，也可以在商业条件变化时切换。</p>
+<h3 id="muc-5-2-can-cu-phap-ly">5.2. 法律依据</h3>
+<p>2023 年至 2025 年间，越南几乎完成了数据方面的全部法律框架，从框架法、专门法到实施议定，以及关于国家数据架构和治理的决定。这是数据法律环境迄今最大的变化，它把许多原本被视为“最好具备”的要求变成了强制义务。Data Ocean 的架构和能力依照下列文件体系设计。</p>
+<h4 id="a-luat">a) 法律</h4>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>文件</strong></th>
+<th><strong>调整范围</strong></th>
+<th><strong>对数据平台的要求</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>《数据法》</strong><br/><strong>第 60/2024/QH15 号</strong><br/><strong>（2024 年 11 月 30 日）</strong></td>
+<td>关于数据的建设、发展、处理、治理、利用和保护的框架法；国家综合数据库和数据共享的基础</td>
+<td>按生命周期治理数据；数据分类与登记；按统一标准连接、共享和利用数据的能力</td>
+</tr>
+<tr>
+<td><strong>《数字化转型法》</strong><br/><strong>第 148/2025/QH15 号</strong><br/><strong>（2025 年 12 月 11 日）</strong></td>
+<td>国家机关、组织和企业开展数字化转型的法律框架</td>
+<td>共用数据基础设施；数据和数字流程的标准化；系统之间的互联互通</td>
+</tr>
+<tr>
+<td><strong>《个人数据保护法》</strong><br/><strong>第 91/2025/QH15 号</strong><br/><strong>（2025 年 6 月 26 日）</strong></td>
+<td>个人数据保护、数据主体的权利、数据控制方和处理方的义务</td>
+<td>记录个人数据访问日志；发现并报告侵害事件；支持数据主体行使权利；数据处理影响评估</td>
+</tr>
+<tr>
+<td><strong>《网络安全法》</strong><br/><strong>第 116/2025/QH15 号</strong><br/><strong>（2025 年 12 月 10 日）</strong></td>
+<td>保护网络安全、信息系统安全和网络空间中的数据安全</td>
+<td>按等级对数据分类；访问控制；加密；事件监测与响应；对适用范围内的数据要求在越南境内存储</td>
+</tr>
+<tr>
+<td><strong>《电子交易法》</strong><br/><strong>第 20/2023/QH15 号</strong><br/><strong>（2023 年 6 月 22 日）</strong></td>
+<td>数据电文、电子签名、电子合同以及电子数据的法律效力</td>
+<td>保证电子数据的完整性和可证明性；变更留痕；来源可追溯</td>
+</tr>
+<tr>
+<td><strong>《档案法》</strong><br/><strong>第 33/2024/QH15 号</strong><br/><strong>（2024 年 6 月 21 日）</strong></td>
+<td>档案的保存，包括数字档案和档案数据库</td>
+<td>生命周期策略与保存期限；保证数据的真实性和长期可读性</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="b-nghi-dinh-va-quyet-dinh">b) 议定与决定</h4>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>文件</strong></th>
+<th><strong>内容</strong></th>
+<th><strong>对数据平台的意义</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>第 165/2025/ND-CP 号议定</strong><br/><strong>（2025 年 6 月 30 日）</strong></td>
+<td>《数据法》的实施细则与执行措施</td>
+<td>把平台在技术层面必须满足的治理、连接和数据共享义务具体化</td>
+</tr>
+<tr>
+<td><strong>第 356/2025/ND-CP 号议定</strong><br/><strong>（2025 年 12 月 31 日）</strong></td>
+<td>《个人数据保护法》的实施细则与执行措施</td>
+<td>明确处理个人数据的系统必须具备的保护措施、档案记录和流程</td>
+</tr>
+<tr>
+<td><strong>第 20/2025/QD-TTg 号总理决定</strong><br/><strong>（2025 年 7 月 1 日）</strong></td>
+<td>颁布重要数据、核心数据目录</td>
+<td>对数据分类并判断哪些数据必须留在本地部署环境或境内基础设施的依据</td>
+</tr>
+<tr>
+<td><strong>第 2439/QD-TTg 号总理决定</strong><br/><strong>（2025 年 11 月 4 日）</strong></td>
+<td>颁布国家数据架构框架、国家数据治理与管理框架、通用数据字典（1.0 版）</td>
+<td>企业架构为保证互联互通而应遵循的架构、治理模型和数据语义的参考标准</td>
+</tr>
+<tr>
+<td><strong>第 142/QD-TTg 号总理决定</strong><br/><strong>（2024 年 2 月 2 日）</strong></td>
+<td>批准至 2030 年国家数据战略</td>
+<td>数据发展和利用的长期方向，是企业规划 5–10 年数据路线图的基础</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout">
+<p class="callout-title">遵循国家数据架构标准</p>
+<p>第 2439/QD-TTg 号总理决定提出了国家数据架构框架、国家数据治理框架和通用数据字典。Data Ocean 把自己的元数据层和语义层映射到这一框架，因此企业数据可以与国家数据系统和行业数据互联互通，而不必从头重新标准化。这是选择平台时常被忽略的一项隐性成本。</p>
+</aside>
+<p>除了通用的文件体系之外，企业还要遵守越南国家银行、工贸部、公安部以及相应行业监管机构的专门要求，主要集中在检查时能够证明数据来源、完整的审计轨迹和严格的权限管理。</p>
+<h4 id="c-data-ocean-dap-ung-nhu-the-nao">c) Data Ocean 如何应对</h4>
+<p>Data Ocean 通过固化在架构中的三项运行原则来解决合规问题：</p>
+<ol type="1">
+<li><p>个人数据、关键运营数据以及属于第 20/2025/QD-TTg 号总理决定所列重要数据、核心数据目录的数据，始终放在本地部署环境或境内云上。</p></li>
+<li><p>只有经过处理、汇总或匿名化的数据才会上到国际云。</p></li>
+<li><p>治理、血缘和审计保证每一次数据流动都透明、可控。</p></li>
+</ol>
+<h3 id="muc-5-3-mo-rong-theo-mo-hinh-scale-out">5.3. 按横向扩展模式扩容</h3>
+<p>Data Ocean 采用横向扩展（scale-out）架构：需求增长时，只需增加节点来扩展性能和容量，而不是像传统的纵向扩展（scale-up）模式那样把整台服务器换成更强的机器。这一模式适用于本地部署（增加物理服务器）、云（自动伸缩）和混合环境。企业可以从小规模起步，随时扩展而不中断系统。</p>
+<h3 id="muc-5-4-api-mo-de-xay-dung-he-sinh-thai-du-lieu">5.4. 用开放 API 构建数据生态</h3>
+<p>Data Ocean 提供现代的 API 标准：REST、GraphQL、用于描述的 OpenAPI/Swagger，以及用于联合认证的 OAuth2/OpenID/Keycloak。借助这些标准，企业可以方便地与现有的 ERP、CRM、HRM 集成，连接第三方应用，为合作伙伴构建数据服务，并在云和本地部署环境之间安全地共享数据。</p>
+<p>开放 API 让 Data Ocean 成为核心数据主干：每个新系统接入这条主干，而不是与其他系统逐一交叉连接，集成的复杂度因此呈线性增长，而不是指数级增长。</p>
+<h2 id="muc-6-data-governance-dung-du-sach-va-luon-san-sang">6. 数据治理 — 正确、完整、干净并且随时可用</h2>
+<p>当数据成为核心资产，对其质量、含义、来源和访问权限的管控就与财务管理同等重要。但在大多数企业，数据的产生和使用仍然没有责任人，没有标准，也没有审批流程。</p>
+<p>数据治理是一整套流程、标准和工具，用来保证数据正确、完整、干净，并随时可用于分析、运营和 AI。关键在于：治理只有在底层有技术平台时才能运转。没有数据平台，数据治理制度就只停留在纸面上。Data Ocean 内置了五个核心组成部分。</p>
+<h3 id="muc-6-1-metadata-tap-trung-mot-ngon-ngu-du-lieu-chung">6.1. 集中式元数据 — 一种共同的数据语言</h3>
+<p>元数据是描述数据的数据：定义、计量单位、来源、业务含义和所有者。元数据集中管理之后，各个部门对数据的理解就一致了。</p>
+<p>这就结束了“每个部门各算各的”局面，例如“活跃客户”“净收入”“实际产量”这些看似不言自明的概念。这正是同一主题的两份报表在同一场会议上给出两个不同数字的最常见原因。</p>
+<h3 id="muc-6-2-data-quality-tu-dong-du-lieu-duoc-lam-sach-lien-tuc">6.2. 自动化数据质量检查 — 数据被持续清洗</h3>
+<p>数据质量直接决定报表和 AI 模型的质量。Data Ocean 自动检查常见的错误：数据为空或缺列、格式错误、异常值、重复记录、不同来源之间数字对不上，以及违反业务逻辑。</p>
+<p>规则只需定义一次，数据每次流过时都会自动应用，而不必依赖 Excel 或只有在有人想起来时才执行的人工检查。</p>
+<h3 id="muc-6-3-data-lineage-end-to-end-minh-bach-toan-bo-hanh-trinh">6.3. 端到端数据血缘 — 数据的全程透明</h3>
+<p>血缘是指追踪数据从产生到出现在某份 BI 报表或某个 AI 模型中的路径的能力。Data Ocean 以可视化方式展示：数据取自哪个系统，经过哪条管道，如何转换，依赖哪些表，最终用在哪个仪表板上。</p>
+<p>这项能力在四种情形下不可或缺：审计时、向监管机构说明时、核实数据错误时，以及在变更管道之前评估影响时。</p>
+<h3 id="muc-6-4-rbac-abac-theo-opa-dung-nguoi-dung-du-lieu-dung-muc">6.4. 基于 OPA 的 RBAC/ABAC — 对的人、对的数据、对的目的</h3>
+<p>Data Ocean 使用两种相互补充的权限模型。RBAC（Role-Based Access Control）按角色授权，例如财务、人事、运营。ABAC（Attribute-Based Access Control）按属性授权，例如部门、数据敏感级别、分支机构、审批级别。</p>
+<p>全部策略都用 OPA（Open Policy Agent）定义，这是业内广泛采用的开放标准。策略以源代码的形式集中在一处，像代码一样做版本管理和评审，而不是散落在各个系统的配置里。</p>
+<h3 id="muc-6-5-quy-trinh-phe-duyet-du-lieu-duoc-van-hanh-nhu-tai-sa">6.5. 审批流程 — 把数据当作受控资产来运营</h3>
+<p>数据不能随意变更。Data Ocean 为有影响的变更建立审批工作流：schema 变更、新增表、修改管道、调整权限、对外共享数据以及更新质量规则。</p>
+<p>每次变更都记录申请人、审批人、时间、内容和完整的追溯历史。这与企业对财务和资产采用的管控标准相同。</p>
+<aside class="callout">
+<p class="callout-title">治理全面运转之后的结果</p>
+<p>企业的数据变得正确（accuracy）、完整（completeness）、干净（quality）、来源透明（lineage）、安全（access control），并且责任人明确（stewardship）。这是所有国际数据治理框架都用作基准的六项属性。</p>
+</aside>
+<h2 id="muc-7-lo-trinh-120-ngay-nhanh-kiem-soat-duoc-rui-ro-thap">7. 120 天路线图 — 快速、可控、低风险</h2>
+<p>部署数据平台常被看作历时多年的复杂项目。Data Ocean 采取相反的做法：分成五个较短的阶段，每个阶段都有可验证的产出，尽早把用真实数据运行的真实系统交到管理层手中。总时长约 17 周，相当于 120 天。</p>
+<div class="table-wrap cols-4"><table>
+<thead>
+<tr>
+<th><strong>阶段</strong></th>
+<th><strong>时长</strong></th>
+<th><strong>主要内容</strong></th>
+<th><strong>产出</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. 现状评估</strong></td>
+<td>2 周</td>
+<td>梳理源系统、数据质量和数据分散程度；找出瓶颈；确定优先用例；评估法律和安全要求</td>
+<td>数据现状报告和总体路线图</td>
+</tr>
+<tr>
+<td><strong>2. 架构设计</strong></td>
+<td>3 周</td>
+<td>制定面向 3–5 年的 Data Architecture Blueprint：主数据模型，元数据、质量、血缘的规范，安全与权限策略，混合架构</td>
+<td>经管理层批准的架构蓝图</td>
+</tr>
+<tr>
+<td><strong>3. POC</strong></td>
+<td>5 周</td>
+<td>从 2–3 个系统真实采集数据；建立标准的 Iceberg 表；配置元数据、质量和血缘；为一个数据域建立 Golden Record；搭建示例 BI 仪表板；演示实时管道</td>
+<td>用真实数据运行的真实系统，由管理层直接验证</td>
+</tr>
+<tr>
+<td><strong>4. 试点</strong></td>
+<td>3 周</td>
+<td>连接 5–10 个系统；完成 1–2 个数据域的 MDM；部署 RBAC/ABAC；建立管道监控；优化性能</td>
+<td>已针对真实环境调优的中等规模试运行版本</td>
+</tr>
+<tr>
+<td><strong>5. 全企业推广</strong></td>
+<td>4 周</td>
+<td>连接全部系统；完成主要数据域的 MDM；把治理扩展到整个组织；大规模启用 AI 与生成式 AI 层和 BI；建设数据市场和数据共享 API</td>
+<td>完整的数据平台，为 AI 做好准备</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout">
+<p class="callout-title">为什么分阶段能降低风险</p>
+<p>每个阶段都以一次单独的投资决策结束。企业可以在第 1、2 或 3 阶段之后停止或调整方向，已经投入的费用仍然产生可用的价值，因为现状报告、架构蓝图和 POC 系统都是独立的资产。这与总包项目模式有根本区别，后者的价值只在最后出现，风险全部压在一次决策上。</p>
+</aside>
+<h2 id="muc-8-ket-luan-va-buoc-tiep-theo">8. 结论与下一步</h2>
+<p>Data Ocean Platform 是为一个具体的背景而设计的：越南企业面临日益严格的法律压力，对 AI 应用的需求快速增长，实时运营正在成为默认要求，而技术预算始终要证明其成效。</p>
+<p>平台带来五项具体成果：数据整合到单一来源；数据治理按国际标准实际运转，而不是停留在纸面上；成本按范围固定，并借助开放的横向扩展架构进一步优化；安全与合规从设计上得到保证；AI 与生成式 AI 层直接运行在已治理的数据之上，达到真实规模，而不是停留在试验阶段。</p>
+<p>更重要的是，这是一项有寿命的投资。基于开放标准的湖仓架构是整个行业正在汇聚的方向，因此今天建成的平台在未来 5–10 年仍有发展空间，而不必在三年后推倒重来。</p>
+<aside class="callout">
+<p class="callout-title">下一步</p>
+<p><strong>数据现状评估工作会（2 小时）。</strong> Data Ocean 与企业团队一起快速梳理源系统，找出代价最高的三个数据瓶颈，并勾勒优先用例。不收费，不附带任何约束。</p>
+<p><strong>产出：</strong> 一份关于企业数据现状的简要评估，以及合适的实施范围建议。</p>
+</aside>
+<p><strong>联系方式</strong></p>
+<p><strong>Data Ocean — an IMIP company</strong></p>
+<p>邮箱：<a href="mailto:info@dataocean.vn">info@dataocean.vn</a> · 网站：<a href="https://dataocean.vn/">dataocean.vn</a></p>
+<h2 id="phu-luc-a-data-platform-va-chuan-ky-thuat-phan-mem">附录 A. 数据平台与软件工程实践</h2>
+<p><em>本附录面向技术团队和系统架构师。</em></p>
+<p>评估数据平台时，有一个重要但常被忽略的理由：它是让数据工程能够完整采用软件工程最佳实践的唯一基础。传统的数据基础设施，即数据仓库、手工 ETL、Excel 处理、点对点集成，不支持这些能力，使数据工作无法扩展、容易出错并且难以管控。</p>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>实践</strong></th>
+<th><strong>有了数据平台之后</strong></th>
+<th><strong>带来的价值</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CI/CD</strong></td>
+<td>像管理代码版本一样管理数据、管道和 schema 的版本；不中断地自动部署新管道；尽早发现错误；出现故障时快速回滚</td>
+<td>数据变更变得安全、可撤销，不再是每改一次管道就赌一次</td>
+</tr>
+<tr>
+<td><strong>DataOps</strong></td>
+<td>把管道当作代码来管理，有评审和审批流程；自动测试数据质量；自动构建和部署；实时监控与告警；容器与编排（Docker、Kubernetes）</td>
+<td>缩短把一条新数据流投入运行的时间</td>
+</tr>
+<tr>
+<td><strong>可重现性（Reproducibility）</strong></td>
+<td>用 Iceberg 做数据表版本管理；管道版本管理；完整的血缘；带有标准化元数据的语义层</td>
+<td>可以准确重现过去任意时间点的某份报表或某次模型训练的结果</td>
+</tr>
+<tr>
+<td><strong>Infrastructure as Code</strong></td>
+<td>用代码声明全部基础设施（Terraform、Ansible）；一条命令重新部署；审计每一次基础设施变更；回滚基础设施版本</td>
+<td>消除手工配置，而手工配置正是基础设施故障和环境不一致最常见的根源</td>
+</tr>
+<tr>
+<td><strong>可观测性</strong></td>
+<td>详细的管道日志；实时指标；数据全程的链路追踪（OpenTelemetry）；对错误数据告警的仪表板</td>
+<td>在错误报表送到管理层手中之前就发现数据问题，而不是之后</td>
+</tr>
+<tr>
+<td><strong>变更管理</strong></td>
+<td>审批 schema 和数据契约的变更；部署前测试数据；对管道做 QA/UAT；管控谁在什么时候改了什么、影响如何</td>
+<td>数据治理成为实际的运营流程，而不是一摞文件</td>
+</tr>
+</tbody>
+</table></div>
+<p>数据平台不只是存放数据的地方。它是让数据工程成为一门真正的工程学科的基础设施，继承了软件工程二十年来积累的全部成果：CI/CD、Infrastructure as Code、可观测性、版本管理和可重现性。只有这样，企业才能准确、透明、自动并且可扩展地运营数据。</p>
+<h2 id="phu-luc-b-thuat-ngu">附录 B. 术语</h2>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>术语</strong></th>
+<th><strong>说明</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ABAC</strong></td>
+<td>Attribute-Based Access Control，按属性（部门、敏感级别、分支机构）授权。</td>
+</tr>
+<tr>
+<td><strong>ACID</strong></td>
+<td>数据事务的四项保证：原子性、一致性、隔离性和持久性。</td>
+</tr>
+<tr>
+<td><strong>AI Agent</strong></td>
+<td>AI 智能体，使用大语言模型、通过被授权的工具自行执行多步骤任务（查询、汇总、发起请求）的软件。</td>
+</tr>
+<tr>
+<td><strong>CDC</strong></td>
+<td>Change Data Capture，实时捕获源系统变更的机制。</td>
+</tr>
+<tr>
+<td><strong>Data Lineage</strong></td>
+<td>追踪数据从产生的来源到最终报表或模型的路径的能力。</td>
+</tr>
+<tr>
+<td><strong>DataOps</strong></td>
+<td>把 DevOps 原则应用到数据生命周期：自动化、测试、监控和持续部署。</td>
+</tr>
+<tr>
+<td><strong>Embedding</strong></td>
+<td>文本、图像或记录的向量表示，使按含义而不是按关键词进行比较和搜索成为可能。</td>
+</tr>
+<tr>
+<td><strong>Golden Record</strong></td>
+<td>由多个来源合并而成的、关于某个实体的标准、唯一、最准确的记录。</td>
+</tr>
+<tr>
+<td><strong>IaC</strong></td>
+<td>Infrastructure as Code，用源代码而不是手工配置来管理基础设施。</td>
+</tr>
+<tr>
+<td><strong>Lakehouse</strong></td>
+<td>湖仓，兼具数据湖的灵活性和数据仓库的可靠性与治理的架构。</td>
+</tr>
+<tr>
+<td><strong>LLM</strong></td>
+<td>Large Language Model，大语言模型。Data Ocean 使用本地部署的开源模型（Llama、Qwen、Mistral）。</td>
+</tr>
+<tr>
+<td><strong>MCP</strong></td>
+<td>Model Context Protocol，让 AI 智能体在被授予的权限范围内安全连接平台数据和工具的开放协议。</td>
+</tr>
+<tr>
+<td><strong>MDM</strong></td>
+<td>Master Data Management，主数据管理，建立并维护 Golden Record。</td>
+</tr>
+<tr>
+<td><strong>Metadata</strong></td>
+<td>元数据，描述数据的数据：定义、计量单位、来源、业务含义、所有者。</td>
+</tr>
+<tr>
+<td><strong>Object storage</strong></td>
+<td>对象存储，以对象形式存放数据的存储层，成本低，几乎可以无限扩展（Amazon S3、ADLS 以及兼容 S3 的系统）。</td>
+</tr>
+<tr>
+<td><strong>Observability</strong></td>
+<td>可观测性，通过日志、指标和链路追踪深入观察系统、尽早发现故障的能力。</td>
+</tr>
+<tr>
+<td><strong>OPA</strong></td>
+<td>Open Policy Agent，以代码形式定义并执行访问策略的开放标准。</td>
+</tr>
+<tr>
+<td><strong>Open Table Format</strong></td>
+<td>开放表格式标准（Iceberg、Delta Lake、Hudi），为对象存储带来 ACID 和版本管理。</td>
+</tr>
+<tr>
+<td><strong>RAG</strong></td>
+<td>Retrieval-Augmented Generation，在模型生成回答之前先从平台检索相关的数据和文档，使回答立足于真实数据并附带来源引用。</td>
+</tr>
+<tr>
+<td><strong>RBAC</strong></td>
+<td>Role-Based Access Control，按工作角色授权。</td>
+</tr>
+<tr>
+<td><strong>Reproducibility</strong></td>
+<td>可重现性，准确重现某个分析结果或某次模型训练的能力。</td>
+</tr>
+<tr>
+<td><strong>Scale-out</strong></td>
+<td>通过增加节点来扩展，与 scale-up（换成更强的机器）相对。</td>
+</tr>
+<tr>
+<td><strong>Semantic Search</strong></td>
+<td>语义搜索，按问题的含义搜索，即使关键词不匹配也能返回相关结果。</td>
+</tr>
+<tr>
+<td><strong>Single Source of Truth</strong></td>
+<td>全企业共同参照的唯一权威数据源。</td>
+</tr>
+<tr>
+<td><strong>Time travel</strong></td>
+<td>时间旅行，按过去任意时间点的状态查询数据的能力。</td>
+</tr>
+<tr>
+<td><strong>Vector Database</strong></td>
+<td>向量数据库，存储并查询 embedding 的数据库，是语义搜索和 RAG 的技术基础。</td>
+</tr>
+</tbody>
+</table></div>

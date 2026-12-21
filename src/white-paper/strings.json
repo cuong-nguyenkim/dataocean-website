@@ -1,0 +1,57 @@
+{
+ "vi": {
+  "s_title": "White paper Data Ocean Platform: nền tảng dữ liệu thống nhất cho chuyển đổi số và AI",
+  "s_desc": "White paper của Data Ocean về nền tảng dữ liệu doanh nghiệp: vì sao cần data platform, kiến trúc lakehouse 9 lớp, quản trị dữ liệu, khung pháp lý Việt Nam và lộ trình 120 ngày.",
+  "s_home": "Trang chủ",
+  "s_kicker": "White paper",
+  "s_sub": "Nền tảng dữ liệu thống nhất cho chuyển đổi số và AI",
+  "s_tags": "Hợp nhất dữ liệu, quản trị theo chuẩn quốc tế, tuân thủ pháp lý Việt Nam, sẵn sàng cho AI.",
+  "s_version": "Phiên bản",
+  "s_date": "Tháng 12 năm 2026",
+  "s_pdf": "Tải bản PDF"
+ },
+ "en": {
+  "s_title": "Data Ocean Platform white paper: a unified data platform for digital transformation and AI",
+  "s_desc": "Data Ocean's white paper on the enterprise data platform: why a data platform is needed, the nine-layer lakehouse architecture, data governance, Vietnam's legal framework and the 120-day roadmap.",
+  "s_home": "Home",
+  "s_kicker": "White paper",
+  "s_sub": "A unified data platform for digital transformation and AI",
+  "s_tags": "Consolidated data, governance to international standards, compliance with Vietnamese law, ready for AI.",
+  "s_version": "Version",
+  "s_date": "December 2026",
+  "s_pdf": "Download the PDF"
+ },
+ "ja": {
+  "s_title": "Data Ocean Platform ホワイトペーパー：デジタルトランスフォーメーションとAIのための統合データ基盤",
+  "s_desc": "Data Oceanによるエンタープライズ向けデータプラットフォームのホワイトペーパー。データプラットフォームが必要な理由、9層のレイクハウスアーキテクチャ、データガバナンス、ベトナムの法的枠組み、120日のロードマップを解説します。",
+  "s_home": "ホーム",
+  "s_kicker": "ホワイトペーパー",
+  "s_sub": "デジタルトランスフォーメーションとAIのための統合データ基盤",
+  "s_tags": "データの統合、国際標準に沿ったガバナンス、ベトナム法令への準拠、AIへの備え。",
+  "s_version": "バージョン",
+  "s_date": "2026年12月",
+  "s_pdf": "PDF版をダウンロード"
+ },
+ "ko": {
+  "s_title": "Data Ocean Platform 백서: 디지털 전환과 AI를 위한 통합 데이터 플랫폼",
+  "s_desc": "엔터프라이즈 데이터 플랫폼에 관한 Data Ocean의 백서. 데이터 플랫폼이 필요한 이유, 9계층 레이크하우스 아키텍처, 데이터 거버넌스, 베트남의 법적 체계, 120일 로드맵을 다룹니다.",
+  "s_home": "홈",
+  "s_kicker": "백서",
+  "s_sub": "디지털 전환과 AI를 위한 통합 데이터 플랫폼",
+  "s_tags": "데이터 통합, 국제 표준에 따른 거버넌스, 베트남 법규 준수, AI를 위한 준비.",
+  "s_version": "버전",
+  "s_date": "2026년 12월",
+  "s_pdf": "PDF 다운로드"
+ },
+ "zh": {
+  "s_title": "Data Ocean Platform 白皮书：面向数字化转型与 AI 的统一数据平台",
+  "s_desc": "Data Ocean 关于企业数据平台的白皮书：为什么需要数据平台、九层湖仓架构、数据治理、越南的法律框架以及 120 天路线图。",
+  "s_home": "首页",
+  "s_kicker": "白皮书",
+  "s_sub": "面向数字化转型与 AI 的统一数据平台",
+  "s_tags": "整合数据，按国际标准治理，遵守越南法律，为 AI 做好准备。",
+  "s_version": "版本",
+  "s_date": "2026 年 12 月",
+  "s_pdf": "下载 PDF 版"
+ }
+}

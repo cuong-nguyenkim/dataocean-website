@@ -1,8 +1,12 @@
 {
- "index.html": "80f72588bc57b52b795cdd6860c62ea3e384973a7cc100ae1c227cffd5bc41c2",
- "en/index.html": "d4747491828b9401cc9e8ff9f7a77f248619e42bdd54cab7f1ba5c30d012d9c2",
- "ja/index.html": "9f52c2e13638892fd72975fa5c424608974be9c84598eacd151143e7eae3abc5",
- "ko/index.html": "79afd36a256fe67afd7e9ce3b47cd00d99a16d974b86c822f9e922c67fb4732c",
- "zh/index.html": "84eb9024ed6e8495c744487931254f7e4ef7ac54a6a9d2e33804d0a36e9af817",
- "white-paper/index.html": "45c46da80cc975aba529f388e024de3aace2f1439319c717063984064fa9ea5e"
+ "index.html": "6f91d413f85a46943ea4cdc565d07456d3f8c2e5760f87c27d9983349e222514",
+ "en/index.html": "6a3e0325116cbe65b6a0df8f2ebe8bbab541171114a3e0a6acdbac7ea29c8455",
+ "ja/index.html": "88e35b65304f6d67bb0c87ed14416dbc6f736184b17425d7dee412ce758d7747",
+ "ko/index.html": "6247bce114d572dde85a291c5923110300752d3ddda9e2e1d94995a280e497bb",
+ "zh/index.html": "9589c9583427eadd460b426084defc5a653ba7a53108a8f64dc3a3f8b13d9e52",
+ "white-paper/index.html": "31e3c7e3404f1e9e2c75686e70feb96ea10c3662e1ec1a5ebc48fdd091939813",
+ "en/white-paper/index.html": "d7a16f1144838c08bccf9110870a22fad10ae4beeeea0d8c7e6d16beebb0bbcb",
+ "ja/white-paper/index.html": "b1c89346718abb7da0976b46bf7b8cd7477bd41efd879058e9a9c52c1c4ca682",
+ "ko/white-paper/index.html": "efa84ba639775d6c5e3c8a071b19be121b6fb9b634827bece9812f1798009f10",
+ "zh/white-paper/index.html": "760097be68364cabdaee3c3638e51276ee6f68fd2aef1ff36da34639d3fb23d9"
 }

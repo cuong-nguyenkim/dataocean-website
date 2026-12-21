@@ -18,8 +18,8 @@ Trang web tĩnh chạy trên GitHub Pages, có năm ngôn ngữ. Mỗi ngôn ng�
 | `src/i18n/<mã>.json` | Chuỗi nội dung của từng ngôn ngữ; mỗi dòng là `"mã": "nội dung"` |
 | `tools/build.py` | Ghép khuôn với chuỗi để sinh năm trang và `sitemap.xml` |
 | `index.html`, `en/`, `ja/`, `ko/`, `zh/` | Các trang đã sinh. GitHub Pages phục vụ các file này |
-| `src/white-paper/` | White paper tiếng Việt: `vi.html` (nội dung), `template.html` (khuôn trang), `meta.json` (phiên bản, ngày, tên file PDF) |
-| `white-paper/` | Trang white paper đã sinh (`index.html`) và bản PDF để tải |
+| `src/white-paper/` | White paper: `<mã>.html` (nội dung từng ngôn ngữ), `template.html` (khuôn trang), `strings.json` (chuỗi giao diện), `meta.json` (phiên bản, ngày, tên file PDF) |
+| `white-paper/`, `<mã>/white-paper/` | Trang white paper đã sinh (`index.html`) và bản PDF để tải của từng ngôn ngữ |
 | `assets/white-paper.css` | Giao diện riêng của trang white paper, gồm cả bố cục khi in |
 | `assets/site.css`, `assets/site.js` | Giao diện và phần tương tác, dùng chung cho mọi ngôn ngữ |
 | `assets/` | Logo, favicon, ảnh chia sẻ mạng xã hội, font chữ |
@@ -47,12 +47,21 @@ Lưu ý khi sửa chuỗi:
 
 ## White paper
 
-Trang `https://dataocean.vn/white-paper/` hiện chỉ có tiếng Việt.
+White paper có năm ngôn ngữ, mỗi ngôn ngữ một trang và một file PDF:
 
-1. Sửa câu chữ trong `src/white-paper/vi.html`. Mỗi chương bắt đầu bằng thẻ `<h2>`; mục lục được sinh tự động từ các thẻ này. Hình kiến trúc là khối `<figure class="arch">` trong cùng file.
-2. Khi đổi phiên bản, sửa `version`, `date_label`, `date_iso` và tên file `pdf` trong `src/white-paper/meta.json` (sửa nhỏ tăng số sau dấu chấm, đổi lớn tăng số trước dấu chấm), rồi xoá file PDF cũ trong `white-paper/`.
-3. Chạy `python3 tools/build.py`, sau đó `python3 tools/make_pdf.py` để xuất lại PDF (cần cài `playwright`), rồi commit và push.
-4. Cập nhật dòng white paper trong `llms.txt` nếu đổi phiên bản.
+| Ngôn ngữ | Địa chỉ | File nội dung |
+|---|---|---|
+| Tiếng Việt | `https://dataocean.vn/white-paper/` | `src/white-paper/vi.html` |
+| English | `https://dataocean.vn/en/white-paper/` | `src/white-paper/en.html` |
+| 日本語 | `https://dataocean.vn/ja/white-paper/` | `src/white-paper/ja.html` |
+| 한국어 | `https://dataocean.vn/ko/white-paper/` | `src/white-paper/ko.html` |
+| 简体中文 | `https://dataocean.vn/zh/white-paper/` | `src/white-paper/zh.html` |
+
+1. Sửa câu chữ trong `src/white-paper/vi.html`, rồi sửa đoạn tương ứng trong bốn file còn lại. Các file có cùng cấu trúc và cùng mã `id` ở tiêu đề, nên tìm theo `id` của chương là ra đúng chỗ. Mỗi chương bắt đầu bằng thẻ `<h2>`; mục lục được sinh tự động từ các thẻ này. Hình kiến trúc là khối `<figure class="arch">` trong từng file.
+2. Tiêu đề trang, mô tả cho Google, dòng phiên bản và nhãn nút nằm trong `src/white-paper/strings.json`.
+3. Khi đổi phiên bản, sửa `version`, `date_iso` và tên `pdf` trong `src/white-paper/meta.json`, sửa `s_date` trong `strings.json` (sửa nhỏ tăng số sau dấu chấm, đổi lớn tăng số trước dấu chấm), rồi xoá các file PDF cũ trong `white-paper/`, `en/white-paper/`, `ja/white-paper/`, `ko/white-paper/`, `zh/white-paper/`.
+4. Chạy `python3 tools/build.py`, sau đó `python3 tools/make_pdf.py` để xuất lại PDF (cần cài `playwright`), rồi commit và push.
+5. Cập nhật các dòng white paper trong `llms.txt` nếu đổi phiên bản.
 
 ## Sửa bố cục hoặc thêm mục
 

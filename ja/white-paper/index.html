@@ -1,0 +1,993 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Ocean Platform ホワイトペーパー：デジタルトランスフォーメーションとAIのための統合データ基盤</title>
+<meta name="description" content="Data Oceanによるエンタープライズ向けデータプラットフォームのホワイトペーパー。データプラットフォームが必要な理由、9層のレイクハウスアーキテクチャ、データガバナンス、ベトナムの法的枠組み、120日のロードマップを解説します。">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://dataocean.vn/ja/white-paper/">
+<link rel="alternate" hreflang="vi" href="https://dataocean.vn/white-paper/">
+<link rel="alternate" hreflang="en" href="https://dataocean.vn/en/white-paper/">
+<link rel="alternate" hreflang="ja" href="https://dataocean.vn/ja/white-paper/">
+<link rel="alternate" hreflang="ko" href="https://dataocean.vn/ko/white-paper/">
+<link rel="alternate" hreflang="zh-Hans" href="https://dataocean.vn/zh/white-paper/">
+<link rel="alternate" hreflang="x-default" href="https://dataocean.vn/en/white-paper/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Data Ocean">
+<meta property="og:title" content="Data Ocean Platform ホワイトペーパー：デジタルトランスフォーメーションとAIのための統合データ基盤">
+<meta property="og:description" content="Data Oceanによるエンタープライズ向けデータプラットフォームのホワイトペーパー。データプラットフォームが必要な理由、9層のレイクハウスアーキテクチャ、データガバナンス、ベトナムの法的枠組み、120日のロードマップを解説します。">
+<meta property="og:url" content="https://dataocean.vn/ja/white-paper/">
+<meta property="og:image" content="https://dataocean.vn/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A1D4D">
+<link rel="icon" type="image/png" href="../../assets/favicon.png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="preload" href="../../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/bevietnampro-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/site.css?v=06d91bef38">
+<link rel="stylesheet" href="../../assets/white-paper.css?v=9b0e474606">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "@id": "https://dataocean.vn/ja/white-paper/#white-paper",
+ "headline": "Data Ocean Platform ホワイトペーパー：デジタルトランスフォーメーションとAIのための統合データ基盤",
+ "name": "Data Ocean Platform ホワイトペーパー：デジタルトランスフォーメーションとAIのための統合データ基盤",
+ "description": "Data Oceanによるエンタープライズ向けデータプラットフォームのホワイトペーパー。データプラットフォームが必要な理由、9層のレイクハウスアーキテクチャ、データガバナンス、ベトナムの法的枠組み、120日のロードマップを解説します。",
+ "inLanguage": "ja",
+ "version": "10.1",
+ "datePublished": "2026-12-21",
+ "dateModified": "2026-12-21",
+ "url": "https://dataocean.vn/ja/white-paper/",
+ "mainEntityOfPage": "https://dataocean.vn/ja/white-paper/",
+ "image": "https://dataocean.vn/assets/og-image.png",
+ "about": {
+  "@id": "https://dataocean.vn/#product"
+ },
+ "author": {
+  "@type": "Organization",
+  "@id": "https://dataocean.vn/#org",
+  "name": "Data Ocean",
+  "url": "https://dataocean.vn/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://dataocean.vn/#org",
+  "name": "Data Ocean",
+  "url": "https://dataocean.vn/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://dataocean.vn/assets/apple-touch-icon.png"
+  }
+ },
+ "encoding": {
+  "@type": "MediaObject",
+  "encodingFormat": "application/pdf",
+  "contentUrl": "https://dataocean.vn/ja/white-paper/DataOcean_WhitePaper_v10.1_ja.pdf"
+ }
+}
+</script>
+</head>
+<body class="wp">
+<!-- Trang sinh tự động từ src/white-paper/ (template.html, ja.html, strings.json, meta.json) bằng tools/build.py. Sửa ở các file đó, không sửa trực tiếp file này. -->
+<a class="skip" href="#noi-dung">本文へ移動</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../" aria-label="Data Ocean, ホーム">
+      <img src="../../assets/logo-mark-160.png" alt="" width="38" height="38">
+      <b>DATA OCEAN</b>
+    </a>
+    <a class="wp-home" href="../">ホーム</a>
+    <details class="lang"><summary aria-label="言語">JA</summary><ul><li><a href="../../white-paper/" lang="vi" hreflang="vi">Tiếng Việt</a></li><li><a href="../../en/white-paper/" lang="en" hreflang="en">English</a></li><li><a href="../../ja/white-paper/" lang="ja" hreflang="ja" aria-current="page">日本語</a></li><li><a href="../../ko/white-paper/" lang="ko" hreflang="ko">한국어</a></li><li><a href="../../zh/white-paper/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details>
+    <a class="btn btn-primary btn-small" href="../#lien-he">診断を予約</a>
+  </div>
+</header>
+
+<main id="noi-dung">
+<div class="wp-hero">
+  <div class="wrap">
+    <p class="wp-kicker">ホワイトペーパー</p>
+    <h1>Data Ocean Platform</h1>
+    <p class="wp-sub">デジタルトランスフォーメーションとAIのための統合データ基盤</p>
+    <p class="wp-tags">データの統合、国際標準に沿ったガバナンス、ベトナム法令への準拠、AIへの備え。</p>
+    <p class="wp-meta">Data Ocean — an IMIP company<br>バージョン 10.1 · 2026年12月</p>
+    <p class="wp-actions">
+      <a class="btn btn-light" href="DataOcean_WhitePaper_v10.1_ja.pdf" download>PDF版をダウンロード</a>
+      <a class="btn btn-ghost" href="../#lien-he">2時間の診断を予約</a>
+    </p>
+  </div>
+</div>
+
+<div class="wrap wp-body">
+  <nav class="wp-toc" aria-label="メニュー">
+    <details open>
+      <summary>メニュー</summary>
+      <ol>
+        <li><a href="#tom-tat-cho-lanh-dao">エグゼクティブサマリー</a></li>
+        <li><a href="#muc-1-vi-sao-doanh-nghiep-can-mot-data-platform">1. なぜ企業にデータプラットフォームが必要か</a></li>
+        <li><a href="#muc-2-nam-nang-luc-tao-khac-biet-cua-data-ocean">2. Data Oceanを際立たせる5つの能力</a></li>
+        <li><a href="#muc-3-lakehouse-kien-truc-du-lieu-cho-ky-nguyen-ai">3. レイクハウス — AI時代のデータアーキテクチャ</a></li>
+        <li><a href="#muc-4-kien-truc-data-ocean-platform">4. Data Ocean Platformのアーキテクチャ</a></li>
+        <li><a href="#muc-5-hybrid-ready-loi-the-chien-luoc">5. ハイブリッド対応 — 戦略的な優位性</a></li>
+        <li><a href="#muc-6-data-governance-dung-du-sach-va-luon-san-sang">6. データガバナンス — 正しく、揃い、きれいで、いつでも使えるデータ</a></li>
+        <li><a href="#muc-7-lo-trinh-120-ngay-nhanh-kiem-soat-duoc-rui-ro-thap">7. 120日のロードマップ — 速く、管理でき、リスクが低い</a></li>
+        <li><a href="#muc-8-ket-luan-va-buoc-tiep-theo">8. 結論と次のステップ</a></li>
+        <li><a href="#phu-luc-a-data-platform-va-chuan-ky-thuat-phan-mem">付録A. データプラットフォームとソフトウェアエンジニアリングの実践</a></li>
+        <li><a href="#phu-luc-b-thuat-ngu">付録B. 用語集</a></li>
+      </ol>
+    </details>
+  </nav>
+  <article class="wp-article">
+<h2 id="tom-tat-cho-lanh-dao">エグゼクティブサマリー</h2>
+<p><strong>課題。</strong> ベトナム企業の多くは、データが足りないのではありません。自社のデータを信頼できないことが問題です。データはERP、CRM、HRM、SCADA、そして数十のExcelファイルに散在し、部門ごとに「売上」や「アクティブ顧客」の定義が異なります。レポートは手作業の突合に何日もかかり、監督当局から数字の出所を問われても誰も答えられません。このようなデータの上では、BIやAIへの投資はどれも信頼できない結果しか生みません。</p>
+<p><strong>解決策。</strong> Data Ocean Platformは、企業のあらゆるデータソースをオープンなレイクハウスアーキテクチャに統合する中核のデータ基盤であり、ガバナンスとセキュリティを標準で備えています。機微なデータは法令の要件どおりオンプレミスに留めたまま、クラウドの計算能力とAIを十分に活用できます。ガバナンスされたデータの上にはAI・生成AIレイヤーが組み込まれており、RAG、ベクトルデータベース、オープンモデルによるLLM推論、MCP準拠のAIエージェント、セマンティック検索を備えています。これにより、データを自社の管理範囲から出すことなく、チャットボット、コパイロット、自動化タスクを業務に投入できます。</p>
+<aside class="callout">
+<p class="callout-title">Data Oceanの5つの特長</p>
+<p><strong>1. オープンアーキテクチャ —</strong> Apache Iceberg、Kafka、Spark、Trino、OpenMetadata、OPAの上に構築。技術のロックインも独自ライセンスもありません。</p>
+<p><strong>2. ハイブリッドネイティブ —</strong> 2023〜2025年に整備されたベトナムのデータ法制と国家データアーキテクチャ枠組みに、後付けではなく設計段階から準拠しています。</p>
+<p><strong>3. リアルタイム —</strong> Kafka／Flink／Spark Streamingのパイプラインにより、夜間バッチを待たず、発生した時点でデータを利用できます。</p>
+<p><strong>4. MDMによるGolden Record —</strong> 顧客、仕入先、資産、人材について唯一の標準レコードを持ち、BIとAIが一貫した結果を出すための土台になります。</p>
+<p><strong>5. 範囲に応じた固定費用 —</strong> 価格はデータドメイン数で決まり、ノード数、容量、クエリ量には依存しません。データが増えても費用は増えません。</p>
+</aside>
+<p><strong>ロードマップ。</strong> Data Oceanは、現状評価、アーキテクチャ設計、POC、パイロット、全社展開という5つの管理されたフェーズからなる120日の枠組みで導入します。経営層は、全社展開を決定する前の第10週から、実データで動く実システムを確認できます。</p>
+<p>本書は、データ基盤への投資を検討している<strong>経営層、最高技術責任者、最高データ責任者</strong>を対象としています。第1章と第2章は「なぜ必要か」「なぜData Oceanか」に答えます。第3章から第6章はアーキテクチャと技術的な能力を扱い、そのうち第4章は9層のアーキテクチャとAI・生成AIレイヤーを説明します。第7章は導入ロードマップ、第8章は結論と次のステップです。付録Aは技術チーム向けです。</p>
+<h2 id="muc-1-vi-sao-doanh-nghiep-can-mot-data-platform">1. なぜ企業にデータプラットフォームが必要か</h2>
+<p>デジタルトランスフォーメーションにおいて、データは中核資産だと言われます。しかし金融資産や固定資産と違い、多くの企業ではデータの棚卸しが行われたことがなく、責任者も品質基準も承認プロセスもありません。その結果、よく知られた矛盾が生じます。業務ソフトウェアに数百億ドンを投資していながら、経営層の一見単純な質問に答えるのに何日もかかるのです。</p>
+<h3 id="muc-1-1-nam-nut-that-du-lieu-dien-hinh">1.1. 典型的な5つのデータのボトルネック</h3>
+<p>業種や規模が違っても、企業は同じ種類の問題に直面しています。</p>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>ボトルネック</strong></th>
+<th><strong>実際の現れ方</strong></th>
+<th><strong>結果</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>分散したデータ</strong></td>
+<td>ERP、CRM、HRM、e-Office、EAM、IoT／SCADAがそれぞれ独自の基準でデータを生み、別々のサイロに置かれている</td>
+<td>正式なデータソースがなく、どのレポートも手作業の突合が必要</td>
+</tr>
+<tr>
+<td><strong>ばらばらな統合</strong></td>
+<td>システム同士が連携できない、または高コストなポイントツーポイント連携しかなく、システムを1つ加えるたびにパイプラインを作り直す</td>
+<td>ITコストは年々増えるのに見合う価値が生まれず、他のソフトに既にあるデータを手入力している現場も多い</td>
+</tr>
+<tr>
+<td><strong>法令遵守の圧力</strong></td>
+<td>データ法、個人データ保護法、サイバーセキュリティ法、デジタルトランスフォーメーション法と、2024〜2025年に公布された一連の施行政令（詳細は5.2節）</td>
+<td>重要データ・核心データを分類できず、出所を追跡できず、報告や説明の要求に応えられない</td>
+</tr>
+<tr>
+<td><strong>リアルタイムデータがない</strong></td>
+<td>手作業のパイプライン、夜間のETL、数時間から数日遅れのダッシュボード</td>
+<td>経営層は昨日の状況をもとに判断し、現場は適時に手を打てない</td>
+</tr>
+<tr>
+<td><strong>AI活用の壁</strong></td>
+<td>データの欠落、誤り、重複。データを説明するメタデータも、出所を証明するリネージもない</td>
+<td>AIモデルは本番運用に耐える信頼性がなく、プロジェクトは実験段階で止まる</td>
+</tr>
+</tbody>
+</table></div>
+<p>5つのボトルネックに共通するのは、特定のソフトウェアの問題ではなく、企業がデータを組織する方法全体の問題だという点です。したがって、ソフトウェアをもう1つ買い足しても解決できません。</p>
+<aside class="callout">
+<p class="callout-title">AIについてのよくある誤解</p>
+<p>多くのAIプロジェクトが期待に届かないのは、アルゴリズムが劣っているからではなく、入力データが十分にきれいでなく、十分に揃っておらず、出所を証明できないからです。今日、アルゴリズムは誰でも同じオープンソースモデルを使えるコモディティです。差を生むのは、その下にあるデータ基盤の品質です。</p>
+</aside>
+<h3 id="muc-1-2-bon-nang-luc-mot-data-platform-mang-lai">1.2. データプラットフォームがもたらす4つの能力</h3>
+<p>データプラットフォームは、業務システムとデータを活用するアプリケーションの間に位置する中核の基盤レイヤーです。単独のシステムでは提供できない4つの能力をもたらします。</p>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>能力</strong></th>
+<th><strong>内容</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>データの統合</strong></td>
+<td>オンプレミスでもクラウドでも、あらゆるソースからデータを収集・統合し、共通のストアに集約します。その結果がSingle Source of Truthです。食い違いと重複をなくし、部門間で定義を揃え、突合なしでレポートを集計できます。</td>
+</tr>
+<tr>
+<td><strong>標準化されたガバナンス</strong></td>
+<td>データガバナンスの5つの構成要素が全社規模で機能します。メタデータはデータが何であり何に使うかを記述し、データ品質は正しくきれいなデータを保ち、データリネージはソースからレポートまでを追跡し、アクセス制御は誰がどのデータを見られるかを管理し、承認ワークフローは変更ごとの責任者を明確にします。</td>
+</tr>
+<tr>
+<td><strong>セキュリティとコンプライアンス</strong></td>
+<td>役割ベース（RBAC）と属性ベース（ABAC）のアクセス制御、保存時と転送時の暗号化、すべてのアクセスのログ記録、監査時にデータの出所を証明できること。</td>
+</tr>
+<tr>
+<td><strong>BIとAIの基盤</strong></td>
+<td>きれいで、一貫し、追跡でき、常に最新のデータ。これは、リアルタイムダッシュボード、高度な分析モデル、機械学習パイプラインが実験段階で止まらず、持続的に運用されるための4つの条件です。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="muc-1-3-vi-sao-cac-lua-chon-thay-the-khong-du">1.3. なぜ代替手段では足りないのか</h3>
+<p>データプラットフォームに投資する前に、企業はたいてい、より馴染みのある4つの選択肢を検討します。次の表はそれぞれの限界を示します。</p>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>選択肢</strong></th>
+<th><strong>得意なこと</strong></th>
+<th><strong>解決できないこと</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ERP／CRM／HRM</strong></td>
+<td>各機能の範囲内で業務プロセスをデジタル化・標準化する</td>
+<td>システム横断の統合、メタデータ管理、リネージ、データ品質、大規模データ処理、AI／ML。各業務システムは主に自らの範囲内のデータを管理します。</td>
+</tr>
+<tr>
+<td><strong>BI（Power BI、Tableau）</strong></td>
+<td>準備済みのデータを可視化・分析する</td>
+<td>データの統合、クレンジング、標準化、メタデータと権限の管理、リアルタイム処理。データが誤っていれば、BIは誤ったデータに色を付けるだけで、誤った判断をより早く招きます。</td>
+</tr>
+<tr>
+<td><strong>従来型データウェアハウス</strong></td>
+<td>丁寧にモデル化されたリレーショナルデータに対する管理レポート</td>
+<td>リアルタイム処理とIoT／SCADAデータ、非構造化・半構造化データ、柔軟な拡張。ライセンス費用は容量とともに急増します。</td>
+</tr>
+<tr>
+<td><strong>データレイク単体</strong></td>
+<td>大量の生データを低コストで保存する</td>
+<td>ACIDトランザクション、バージョン管理、品質とガバナンス。上位にガバナンス層がなければ、データレイクはすぐに「データスワンプ」になります。</td>
+</tr>
+</tbody>
+</table></div>
+<p>総じて言えば、これらの選択肢はどれも必要ですが、それぞれが問題の一部しか解決しません。データプラットフォームはそれらを置き換えるものではなく、一貫して連携させるための土台です。</p>
+<aside class="callout">
+<p class="callout-title">データプラットフォームは企業のデータの神経系です。</p>
+<p>これがなければ、新しいシステムは加えるたびにばらばらの部品となり、統合は後になるほど複雑になり、運用コストは指数関数的に増え、AIは実験室の外へ広がりません。</p>
+</aside>
+<h2 id="muc-2-nam-nang-luc-tao-khac-biet-cua-data-ocean">2. Data Oceanを際立たせる5つの能力</h2>
+<p>データプラットフォームの市場に選択肢は不足していません。Databricks、Snowflake、Microsoft Fabricはいずれも強力な製品です。ベトナム企業にとっての現実的な問いは「世界で最も優れたプラットフォームはどれか」ではなく、「十分に強力で、国内法令を遵守でき、単一のベンダーに縛られず、予算の範囲に収まるプラットフォームはどれか」です。Data Oceanはまさにその問いのために設計されています。</p>
+<aside class="callout">
+<p class="callout-title">Data Oceanについて</p>
+<p>Data OceanはIMIP Technology Groupからスピンオフした企業で、ベトナムの石油・ガス、エネルギー、物流、製造の各分野の大企業向けにデータ基盤を導入してきた技術力と経験をすべて受け継いでいます。独立した企業となったことで、Data Oceanはエンタープライズ向けデータプラットフォームという単一の製品に専念できます。</p>
+</aside>
+<h3 id="muc-2-1-kien-truc-mo-khong-phu-thuoc-nha-cung-cap">2.1. オープンアーキテクチャ — ベンダーに依存しない</h3>
+<p>Data Oceanはすべてオープン標準の上に構築されています。テーブルフォーマットにApache Iceberg、イベントストリームにKafka、処理とクエリにSparkとTrino、メタデータ管理にOpenMetadata、アクセスポリシーにOPAを用います。</p>
+<ul>
+<li><p><strong>技術のロックインがない。</strong> データは企業自身のオブジェクトストレージ上にオープンフォーマットで置かれます。ベンダーや処理ツールを変えても、データを変換し直す必要はありません。</p></li>
+<li><p><strong>必要に応じて拡張。</strong> 独自ライセンスを毎年一括で購入するのではなく、必要なときにモジュールやノードを追加します。</p></li>
+<li><p><strong>既存システムとの互換性。</strong> 稼働中のERP、CRM、HRMに直接接続でき、置き換えは不要です。</p></li>
+</ul>
+<p><em>クローズドなプラットフォームでは、データとツールが特定ベンダーのエコシステムに結び付きがちです。オープンアーキテクチャなら、選択権は企業の側に残ります。</em></p>
+<aside class="callout">
+<p class="callout-title">基盤はオープン、ガバナンスアプリケーションは商用製品</p>
+<p>データ基盤レイヤー（保存、処理、クエリ、オーケストレーション）はすべてオープンソース技術を使用しており、企業はデータをオープンフォーマットで所有し、ロックインされません。その上で動くガバナンスアプリケーション、すなわちGolden Recordを作るMDM、データ運用管理プラットフォーム（CMP）、ChatToDataは、Data Oceanのライセンス制の商用ソフトウェアです。この階層分けにより、データレイヤーではロックインなしを約束しつつ、製品への長期的な開発投資を確保できます。</p>
+</aside>
+<h3 id="muc-2-2-hybrid-native-tuan-thu-phap-ly-viet-nam-tu-thiet-ke">2.2. ハイブリッドネイティブ — 設計段階からベトナム法令に準拠</h3>
+<p>これはベトナム企業にとって最も重要な特長であり、純粋なクラウド型プラットフォームでは対応が難しい点でもあります。Data Oceanはコンプライアンスを追加レイヤーとは考えず、最初からアーキテクチャの原則に組み込んでいます。</p>
+<ul>
+<li><p>個人データ、機微な業務データ、国内保存が義務付けられたデータは、常にオンプレミスまたは国内クラウドに置かれます。</p></li>
+<li><p>集計、加工、匿名化を経たデータだけが、計算能力とAIを活用するために海外クラウドに送られます。</p></li>
+<li><p>2つのゾーン間のデータ移動はすべてリネージと監査ログに記録されるため、どのデータがいつどこへ移り、誰が承認したかを常に証明できます。</p></li>
+</ul>
+<p>その結果、企業は、対立するものとされがちなコンプライアンスと分析能力のどちらかを選ぶ必要がなくなります。</p>
+<h3 id="muc-2-3-pipeline-thoi-gian-thuc-du-lieu-san-sang-ngay-khi-ph">2.3. リアルタイムパイプライン — 発生と同時に使えるデータ</h3>
+<p>バッチ処理のみの従来型データウェアハウスと異なり、Data OceanはKafka、Spark Streaming、Apache Flinkによるリアルタイムパイプラインをサポートします。</p>
+<ul>
+<li><p>生産ラインや設備を、イベントが発生したその時点で監視する。</p></li>
+<li><p>月次レポートの発行後ではなく、データの異常を即座に検知する。</p></li>
+<li><p>顧客行動をリアルタイムに分析し、適切なタイミングで働きかける。</p></li>
+<li><p>最も低い遅延を必要とするオペレーショナルAIに、最新のデータを供給する。</p></li>
+</ul>
+<h3 id="muc-2-4-mdm-tao-golden-record-nen-mong-cho-moi-con-so">2.4. MDMによるGolden Record — すべての数字の土台</h3>
+<p>マスターデータ管理は多くの企業に最も欠けている能力であり、BIやAIのプロジェクトが互いに矛盾する結果を出す根本原因でもあります。Data Oceanは、顧客、仕入先、人材、資産、製品といった重要なエンティティごとに、標準的で唯一の、最も正確なレコードであるGolden Recordを作成します。</p>
+<p>その仕組みには、複数ソースのレコードの照合と統合、重複の排除、ソース間で矛盾がある場合の優先ルール、すべての変更を追跡できるバージョン管理が含まれます。</p>
+<aside class="callout">
+<p class="callout-title">なぜGolden RecordがAIの成否を決めるのか</p>
+<p>同じ顧客が4つのシステムに4つの異なるレコードとして存在すると、AIモデルは1人の実在の顧客ではなく、4人の架空の顧客から学習してしまいます。この統合の工程がなければ、モデルの精度を高める努力はすべて無意味になります。</p>
+</aside>
+<h3 id="muc-2-5-chi-phi-co-dinh-theo-pham-vi">2.5. 範囲に応じた固定費用</h3>
+<p>Data Oceanの費用は、課題の範囲、つまり接続・管理するデータドメインの数で決まり、ノード数、容量、クエリ量には依存しません。データが増えても費用は増えません。加えて、総所有コスト（TCO）は次の4つの面から最適化されます。</p>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>節約の源泉</strong></th>
+<th><strong>仕組み</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ライセンス費用</strong></td>
+<td>プラットフォームはオープンソース技術をベースとしており、データ容量やユーザー数に応じたライセンス料はありません。</td>
+</tr>
+<tr>
+<td><strong>インフラ費用</strong></td>
+<td>スケールアウト型のアーキテクチャにより、3年先の能力を先に購入するのではなく、小さく始めて実際の需要に応じて拡張できます。</td>
+</tr>
+<tr>
+<td><strong>運用費用</strong></td>
+<td>自動化されたパイプラインと集中監視により、手作業と障害対応の時間が減ります。</td>
+</tr>
+<tr>
+<td><strong>統合費用</strong></td>
+<td>REST、GraphQL、OpenAPIに準拠したオープンAPIにより、新しいシステムを接続するたびに一から開発する必要がありません。</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>実際の節約額は、各企業のデータ規模、ソースシステムの数、導入形態によって異なります。Data Oceanは現状評価フェーズで、顧客ごとに詳細なTCO分析を提供します。</em></p>
+<h2 id="muc-3-lakehouse-kien-truc-du-lieu-cho-ky-nguyen-ai">3. レイクハウス — AI時代のデータアーキテクチャ</h2>
+<p>30年以上の間に、企業のデータアーキテクチャは4つの世代を経てきました。各世代は前の世代の限界を解決するために生まれ、その時代の技術的な要請を反映しています。この進化の流れを理解することで、企業は発展の余地が尽きたアーキテクチャへの投資を避けられます。</p>
+<h3 id="muc-3-1-bon-the-he-kien-truc-du-lieu">3.1. データアーキテクチャの4つの世代</h3>
+<div class="table-wrap cols-4"><table>
+<thead>
+<tr>
+<th><strong>世代</strong></th>
+<th><strong>代表例</strong></th>
+<th><strong>解決したこと</strong></th>
+<th><strong>限界</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OLTP</strong><br/><strong>（1980年代〜）</strong></td>
+<td>Oracle DB、SQL Server、IBM DB2</td>
+<td>高速で正確なトランザクション処理、業務データの整合性の確保</td>
+<td>大規模分析や履歴データ向けには設計されていない</td>
+</tr>
+<tr>
+<td><strong>データウェアハウス</strong><br/><strong>（1990年代〜）</strong></td>
+<td>Teradata、Exadata、SAP BW</td>
+<td>ダッシュボード、経営レポート、リレーショナルデータの多次元分析</td>
+<td>構造化データのみ、高いライセンス費用、拡張が難しい、バッチ処理のみ</td>
+</tr>
+<tr>
+<td><strong>データレイク</strong><br/><strong>（2010年代〜）</strong></td>
+<td>Hadoop HDFS、Amazon S3、Azure Data Lake</td>
+<td>あらゆる形式のデータを低コストでほぼ無制限に保存</td>
+<td>ACIDなし、バージョン管理なし、ガバナンス不足で「データスワンプ」になりやすい</td>
+</tr>
+<tr>
+<td><strong>レイクハウス</strong><br/><strong>（2020年代〜）</strong></td>
+<td>オブジェクトストレージ上のIceberg／Delta／Hudi</td>
+<td>データレイクの柔軟性にデータウェアハウスの信頼性とガバナンスを加え、AI向けに最適化</td>
+<td>運用にはより高い技術力とガバナンス能力が必要</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="muc-3-2-lakehouse-la-gi">3.2. レイクハウスとは</h3>
+<p>レイクハウスは特定の製品でも、データレイクやデータウェアハウスの単なる新バージョンでもありません。オブジェクトストレージを中核の保存レイヤーとし、従来はデータベースにしかなかった保証を提供するオープンなテーブルフォーマットを組み合わせたデータアーキテクチャです。</p>
+<p>このアーキテクチャでは、オブジェクトストレージが企業の全データのSingle Source of Truthになります。BI、AI、ETL／ELT、ストリーミング分析、機械学習といったすべてのワークロードが同じデータを読み取り、チームごとにコピーを作って次第に食い違っていくことがありません。</p>
+<p>もう1つの重要な特徴は、コンピュートとストレージが完全に分離されていることです。従来のシステムのように両方を同時に拡張するのではなく、必要に応じてそれぞれを独立して拡張できます。これが現代的なアーキテクチャにおける最大のコスト削減要因です。</p>
+<h3 id="muc-3-3-open-table-format-trai-tim-cua-lakehouse">3.3. オープンテーブルフォーマット — レイクハウスの心臓部</h3>
+<p>レイクハウスという転換点を生んだのは、オープンテーブルフォーマットです。Apache Iceberg、Delta Lake、Apache Hudiといった標準が、オブジェクトストレージを単なるファイル置き場から規律あるデータレイヤーに変えました。</p>
+<p>これらの標準が登場するまで、オブジェクトストレージにはACIDトランザクションも、ロールバックも、スキーマ進化も、タイムトラベルもありませんでした。第1世代のデータレイクが、財務報告やコンプライアンス報告に必要な信頼性に達しにくかったのはそのためです。</p>
+<aside class="callout">
+<p class="callout-title">Icebergは「データのためのGit」です。</p>
+<p>企業は過去の任意の時点のデータ状態に戻り、テーブルの変更履歴をすべて確認し、6か月前に発行したレポートの結果を正確に再現し、全社規模でリネージを管理できます。これらは以前、ソフトウェア開発のプロセスにしかなかった能力です。</p>
+</aside>
+<h3 id="muc-3-4-lakehouse-va-kien-truc-ai-native">3.4. レイクハウスとAIネイティブなアーキテクチャ</h3>
+<p>現代のAIは、リレーショナルなテーブルだけを扱うものではありません。今日のモデルは、ログ、文書、画像、動画、エンベディング、センサーデータのストリーム、ベクトルデータを必要とします。従来型のデータウェアハウスは、こうしたデータ向けには設計されていません。</p>
+<p>レイクハウスは、構造化、半構造化、非構造化のデータを同じ基盤に保存できるため、AIに自然に適合します。企業はワークロードの種類ごとにばらばらなデータストアを持つのではなく、統一されたAIデータ基盤を構築できます。</p>
+<p>多様なデータを保存できることに加え、レイクハウスは大規模なリネージ、再現性、メタデータ管理もサポートします。これらは、AIガバナンスに関する規制が厳しくなるにつれて重要性を増している要素です。</p>
+<p>注目すべき兆候があります。現代のAIプラットフォームのほとんどが、レイクハウスアーキテクチャの上に構築されつつあります。Microsoft FabricはDelta／Parquetを用いるOneLakeを採用し、DatabricksはDelta Lakeを開発しています。Snowflake、Google BigQuery、AWSはいずれもIcebergのサポートを追加しました。レイクハウスはもはや実験的なトレンドではなく、AI時代の標準的なアーキテクチャになっています。Data OceanのAI・生成AIレイヤー（第4章）は、このレイクハウス基盤の上に直接構築されています。</p>
+<h3 id="muc-3-5-lakehouse-va-doanh-nghiep-thoi-gian-thuc">3.5. レイクハウスとリアルタイム企業</h3>
+<p>現代の企業は、夜間のETLや数時間遅れで更新されるダッシュボードをもはや受け入れません。物流、石油・ガス、製造、金融、電子商取引のいずれも、イベントが起きたその時点での分析を必要としています。</p>
+<p>現代的なレイクハウスは、Kafka、Spark Streaming、Apache Flink、Icebergを組み合わせてリアルタイム分析アーキテクチャを構築します。データはほぼ即時に収集、変換、クエリされ、AIパイプラインに送られます。その間も、テーブルレイヤーのトランザクションとガバナンスの保証は保たれます。</p>
+<h2 id="muc-4-kien-truc-data-ocean-platform">4. Data Ocean Platformのアーキテクチャ</h2>
+<p>Data Oceanは4つの原則に基づいて設計されています。モジュラー（独立し交換可能なレイヤー）、ハイブリッド（オンプレミスとクラウドの組み合わせ）、スケーラブル（ノード単位で拡張）、セキュア（アクセス制御、暗号化、監査を完備）です。プラットフォーム全体は9つの機能レイヤーで構成され、各レイヤーは責任範囲が明確で、独立してアップグレードできます。</p>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>レイヤー</strong></th>
+<th><strong>役割</strong></th>
+<th><strong>主な構成要素</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Data Sources</strong></td>
+<td>構造、形式、速度がさまざまな、企業内でデータを生むすべてのシステム</td>
+<td>ERP、CRM、HRM、e-Office、SCADA／DCS、IoT／OT、トランザクションデータベース、社内およびパートナーのAPI、データファイル、電子化文書（R2S、ECM）</td>
+</tr>
+<tr>
+<td><strong>2. Ingestion &amp; Integration</strong></td>
+<td>ソースシステムから中核プラットフォームへ自動的に収集し、入力を標準化して、システム間の依存を減らす</td>
+<td>バッチ収集、リアルタイム収集、サービス統合バス（ESB）、CDC、コネクタ</td>
+</tr>
+<tr>
+<td><strong>3. Orchestration</strong></td>
+<td>すべての処理フローを標準ワークフローで制御し、障害時に復旧できるようにする</td>
+<td>パイプラインのスケジューリング、依存関係の管理、リトライとエラー処理、ジョブ監視、SLAの追跡</td>
+</tr>
+<tr>
+<td><strong>4. Lakehouse</strong></td>
+<td>データレイクの柔軟性とデータウェアハウスの一貫性を兼ね備えた、中核の保存・処理レイヤー</td>
+<td>S3互換オブジェクトストレージ、Apache Iceberg（ACID、スキーマ進化、タイムトラベル）とLakekeeperカタログ、メダリオンアーキテクチャ（Raw → Staging → Golden）、Spark、Trino、dbt</td>
+</tr>
+<tr>
+<td><strong>5. Data Governance</strong></td>
+<td>データが信頼でき、規制に準拠し、監査可能であることを保証する</td>
+<td>メタデータ管理、リネージ、品質管理、RBAC／ABAC、監査ログ</td>
+</tr>
+<tr>
+<td><strong>6. Master Data Management</strong></td>
+<td>重要なエンティティごとに唯一の標準レコードを作成・維持する</td>
+<td>Golden Record、照合と統合、重複排除、ソース優先ルール、バージョン管理</td>
+</tr>
+<tr>
+<td><strong>7. AI &amp; GenAI</strong></td>
+<td>レイクハウス上のガバナンスされたデータを、構造化・非構造化を問わず直接活用し、質問への回答、意味による検索、タスクの自動化を行うAIレイヤー</td>
+<td>RAGパイプライン、ベクトルデータベース（エンベディング）、オープンモデル（Llama、Qwen、Mistral）によるLLM推論、MCP準拠のAIエージェント、セマンティック検索</td>
+</tr>
+<tr>
+<td><strong>8. Analytics &amp; Applications</strong></td>
+<td>レポート、自然言語での質問応答、API、データサイエンス環境を通じて、データを意思決定のための知識に変える</td>
+<td>経営ダッシュボード、統計分析と予測、AI Chatbot &amp; Copilot（ChatToData、ChatToDoc）、データAPIとデータアプリケーション、データサイエンスと機械学習のためのJupyterHub</td>
+</tr>
+<tr>
+<td><strong>9. Security &amp; Observability</strong></td>
+<td>プラットフォームを保護し、運用の健全性を監視する</td>
+<td>IAMとSSO、アクセス認可、通信の暗号化、ログ、メトリクス、トレース、SIEM</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="arch" id="hinh-1">
+<div class="arch-top">
+<p class="arch-title"><b>Data Ocean Platform</b><span>最新のデータプラットフォームアーキテクチャ：レイクハウスとAI</span></p>
+<ul class="arch-legend"><li><i class="k-ai">AI</i>AIコンポーネント</li><li><i class="k-cmp">CMP</i>連携レイヤー</li><li><i class="k-com">DO</i>Data Oceanの商用製品</li></ul>
+</div>
+<div class="arch-grid">
+<div class="arch-side">
+<p class="arch-h"><b>セキュリティとID管理</b><span>Security &amp; IAM</span></p>
+<ul>
+<li><b>Keycloak SSO</b><span>OAuth2, OpenID Connect</span></li>
+<li><b>LDAP Federation</b><span>IDの一元管理</span></li>
+<li><b>RBAC / ABAC</b><span>きめ細かな権限管理</span></li>
+<li><b>Open Policy Agent</b><span>Policy-as-Code (OPA)</span></li>
+<li><b>Audit Log</b><span>ログ、追跡</span></li>
+</ul>
+</div>
+<div class="arch-core">
+<div class="arch-row">
+<p class="arch-h"><b>活用</b><span>とアプリケーション</span></p>
+<ul>
+<li><b>BI &amp; Dashboard</b><span>レポート、分析</span></li>
+<li class="is-ai"><b>AI Chatbot &amp; Copilot</b><span>ChatToData, ChatToDoc</span><i class="k-com">DO</i></li>
+<li><b>Data API / Apps</b><span>APIゲートウェイ、アプリ</span></li>
+<li><b>JupyterHub</b><span>Data science, ML</span></li>
+</ul>
+</div>
+<div class="arch-row is-ai">
+<p class="arch-h"><b>AI &amp; GenAI</b><span>人工知能</span><i class="k-ai">AI</i></p>
+<ul>
+<li><b>RAG Pipeline</b><span>Retrieval-Augmented</span></li>
+<li><b>Vector Database</b><span>Embeddings</span></li>
+<li><b>LLM Inference</b><span>Llama, Qwen, Mistral</span></li>
+<li><b>AI Agent, MCP</b><span>タスクの自動化</span></li>
+<li><b>Semantic Search</b><span>意味による検索</span></li>
+</ul>
+</div>
+<div class="arch-row is-mdm">
+<p class="arch-h"><b>マスターデータ</b><span>Master Data Management</span><i class="k-com">DO</i></p>
+<ul>
+<li><b>Golden Record</b><span>唯一の標準レコード</span></li>
+<li><b>照合と統合</b><span>重複排除</span></li>
+<li><b>ソースの優先順位</b><span>ソース間で矛盾がある場合</span></li>
+<li><b>バージョン管理</b><span>変更履歴</span></li>
+</ul>
+</div>
+<div class="arch-row is-store">
+<p class="arch-h"><b>ストレージ</b><span>Lakehouse</span></p>
+<ul>
+<li><b>Apache Iceberg + Lakekeeper</b><span>Table format, ACID, time travel, catalog</span></li>
+<li><b>Object Storage</b><span>S3互換、分散、ペタバイト級</span></li>
+<li><b>Medallion</b><span>Raw → Staging → Golden</span></li>
+</ul>
+</div>
+<div class="arch-row">
+<p class="arch-h"><b>統合</b><span>と収集</span></p>
+<ul>
+<li><b>Airbyte</b><span>Batch, ELT</span></li>
+<li><b>Kafka + Debezium</b><span>CDC、イベントストリーム</span></li>
+<li><b>Apache Flink</b><span>リアルタイム処理</span></li>
+<li><b>API Gateway</b><span>API管理、セキュリティ</span></li>
+<li><b>ESB</b><span>サービス統合バス</span></li>
+</ul>
+</div>
+<div class="arch-row is-src">
+<p class="arch-h"><b>ソース</b><span>データ</span></p>
+<ul>
+<li><b>ERP</b></li><li><b>CRM</b></li><li><b>HRM</b></li><li><b>e-Office</b></li><li><b>SCADA / DCS</b></li><li><b>IoT / OT</b></li><li><b>Files</b></li><li><b>External API</b></li><li><b>R2S, ECM</b><span>文書の電子化</span></li>
+</ul>
+</div>
+</div>
+<div class="arch-side">
+<p class="arch-h"><b>ガバナンスと運用</b><span>Governance &amp; Operations</span></p>
+<ul>
+<li><b>OpenMetadata</b><span>Catalog, lineage, business glossary</span></li>
+<li><b>Data Quality</b><span>Profiling, rules</span></li>
+<li><b>Apache Airflow</b><span>Orchestration</span></li>
+<li><b>GitOps, CI/CD</b><span>自動デプロイ</span></li>
+<li><b>Monitoring</b><span>Observability</span></li>
+</ul>
+</div>
+</div>
+<div class="arch-band is-cmp">
+<p class="arch-h"><b>CMP</b><span>Case Management Platform：データガバナンス業務のワークフローとコンテンツをつなぐ連携レイヤー</span><i class="k-com">DO</i></p>
+<ul>
+<li><b>Workflow Engine</b><span>業務ワークフロー、BPM</span></li>
+<li><b>Content Management</b><span>文書管理、バージョン</span></li>
+<li><b>Task &amp; SLA</b><span>割り当て、SLA監視</span></li>
+<li><b>Case Management</b><span>案件、業務記録</span></li>
+</ul>
+</div>
+<div class="arch-band is-infra">
+<p class="arch-h"><b>デプロイと処理の基盤</b><span>コンピュートエンジンがレイクハウス上で直接クエリと処理を実行</span></p>
+<ul>
+<li><b>Trino</b><span>Distributed federated SQL</span></li>
+<li><b>Apache Spark</b><span>ETL/ELT、大規模処理、ML</span></li>
+<li><b>dbt</b><span>Transformation, Medallion</span></li>
+</ul>
+<p class="arch-chips"><span>Kubernetes-native</span><span>On-premise / Hybrid Cloud</span><span>High Availability</span><span>Scale-out</span><span>オープンソースのデータ基盤</span></p>
+</div>
+<figcaption>図1. Data Ocean Platformのコンポーネントアーキテクチャ。AI・生成AIレイヤーはストレージレイヤーと活用レイヤーの間に位置し、セキュリティとID管理、ガバナンスと運用がすべてのレイヤーにまたがります。CMPはデータガバナンス業務のワークフローとコンテンツをつなぐ連携レイヤーです。MDM、CMP、ChatToDataはData Oceanの商用製品であり、データ基盤の構成要素はオープンソースです。</figcaption>
+</figure>
+<h3 id="tang-ai-genai-tri-tue-nhan-tao-tren-du-lieu-da-quan-tri">AI・生成AIレイヤー — ガバナンスされたデータの上のAI</h3>
+<p>AI・生成AIレイヤーは、レイクハウスと活用レイヤーの間に位置します（図1）。この位置は1つの設計原則を表しています。AIはデータをコピーして渡す別システムではなく、プラットフォーム上で統合、クレンジング、権限管理されたデータを直接活用するレイヤーだということです。チャットボットの回答、検索結果、AIエージェントが実行するタスクはすべて、BIレポートが使っているのと同じデータソースに基づき、同じアクセスポリシーに従います。</p>
+<p>このレイヤーは5つの構成要素からなり、すべてオープン技術で、オンプレミスに導入できます。</p>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>構成要素</strong></th>
+<th><strong>役割と価値</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RAG Pipeline</strong><br/>Retrieval-Augmented Generation</td>
+<td>言語モデルが回答を生成する前に、関連する正しいデータと文書をレイクハウスから取り出します。これにより回答は企業の実データに基づき、出典が示され、モデルの一般的な「記憶」に頼りません。</td>
+</tr>
+<tr>
+<td><strong>Vector Database</strong><br/>Embeddings</td>
+<td>文書、レコード、画像のベクトル表現（エンベディング）を保存し、キーワードではなく意味で検索できるようにします。契約書、手順書、報告書、メールといった非構造化データが、検索可能な資産になります。</td>
+</tr>
+<tr>
+<td><strong>LLM Inference</strong><br/>Llama · Qwen · Mistral</td>
+<td>オープンソースの大規模言語モデルを企業自身のインフラ内で実行します。機微なデータを外部のAIサービスに送る必要がなく、より良いモデルが出ればアーキテクチャを変えずに入れ替えられます。</td>
+</tr>
+<tr>
+<td><strong>AI Agent · MCP</strong><br/>Model Context Protocol</td>
+<td>照会、要約、レポート作成、処理依頼の起票といった複数ステップのタスクを、AIが実行できるようにします。オープンなMCPプロトコルを通じて、付与された権限の範囲内でプラットフォームのデータとツールに安全に接続します。</td>
+</tr>
+<tr>
+<td><strong>Semantic Search</strong><br/>セマンティック検索</td>
+<td>ガバナンスされたすべてのデータと文書を意味で検索します。利用者が自然言語で尋ねると、システムは意図を理解し、キーワードが一致しなくても関連する結果を返します。</td>
+</tr>
+</tbody>
+</table></div>
+<p>業務ユーザーにとって、AI・生成AIレイヤーは活用レイヤーの<strong>AI Chatbot &amp; Copilot</strong>として現れます。<strong>ChatToData</strong>は、構造化データ（売上、在庫、生産量）に対して自然言語で直接質問でき、クエリを書く必要がありません。<strong>ChatToDoc</strong>は、電子化された文書、契約書、手順書、社内規程に対する質問応答です。どちらもRAGとセマンティック検索に基づいているため、各回答には利用者が確認できるよう、元のデータまたは文書が添えられます。</p>
+<aside class="callout">
+<p class="callout-title">AIはガバナンスされたデータの上で動いてこそ信頼できる</p>
+<p>プラットフォームの3つの仕組みは、AIレイヤーにもそのまま適用されます。<strong>OPAによるRBAC／ABACのアクセス制御：</strong> チャットボットは、質問者が閲覧を許可されたデータの範囲内でのみ回答します。<strong>リネージと出典の明示：</strong> 各回答は元のテーブルまたは文書までさかのぼって確認できます。<strong>監査ログ：</strong> すべての質問、回答、AIエージェントの操作が記録されます。これは、個人データ保護法と、形成されつつあるAIガバナンスの要件を満たすための条件です。</p>
+<p>オンプレミスで動くオープンモデルと組み合わせることで、企業はデータを自社の管理範囲から出すことなく、また特定のモデルベンダーに縛られることなく、生成AIを導入できます。</p>
+</aside>
+<h3 id="bon-dac-tinh-kien-truc">アーキテクチャの4つの特性</h3>
+<ul>
+<li><p><strong>モジュラー。</strong> 各レイヤーは交換可能な境界です。プラットフォーム全体を作り直すことなく、あるレイヤーのツールを入れ替えられます。</p></li>
+<li><p><strong>ハイブリッド。</strong> オンプレミスとクラウドは1つのシステムとして運用され、共通のデータポリシーが両方のゾーンに適用されます。</p></li>
+<li><p><strong>スケーラブル。</strong> コンピュートノードまたはストレージノードを追加して、それぞれ独立に水平拡張できます。</p></li>
+<li><p><strong>セキュア。</strong> きめ細かなアクセス制御、保存時と転送時の暗号化、データに対するすべての操作の記録。</p></li>
+</ul>
+<h2 id="muc-5-hybrid-ready-loi-the-chien-luoc">5. ハイブリッド対応 — 戦略的な優位性</h2>
+<p>ベトナム企業は、一見解決できない矛盾に直面しています。機微なデータは法令により国内に置かなければならない一方、最も強力な計算能力とAIモデルは海外クラウドにあります。Data Oceanのハイブリッドアーキテクチャは、まさにこの矛盾を解消するために設計されています。</p>
+<h3 id="muc-5-1-ket-hop-on-premise-va-cloud">5.1. オンプレミスとクラウドの組み合わせ</h3>
+<p>ハイブリッドモデルでは、企業は機微なデータと重要なワークロードを社内システムに保持しつつ、大規模データ分析、AI／MLモデルの学習、高度なダッシュボード、低コストの長期保存にクラウドを利用します。Data Oceanは主要な3つのクラウド事業者すべてに対応しています。</p>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>クラウド基盤</strong></th>
+<th><strong>Data Oceanと組み合わせたときの強み</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Microsoft Fabric + OneLake</strong></td>
+<td>Microsoft 365、Entra ID、Power BIのエコシステムと自然に統合できます。OneLakeは統一されたレイク層を提供し、Fabricはパイプライン、AI、BIをオールインワンのアーキテクチャでサポートします。</td>
+</tr>
+<tr>
+<td><strong>Google Cloud Platform</strong></td>
+<td>大量データを高速に分析するBigQuery、AI／MLと大規模言語モデルのためのVertex AI、コストを最適化するオートスケール基盤。</td>
+</tr>
+<tr>
+<td><strong>Amazon Web Services</strong></td>
+<td>S3はオブジェクトストレージの事実上の標準です。Glue、EMR、Athenaがパイプラインとレイクハウスをサポートし、SageMakerが高度なAI／MLに対応します。</td>
+</tr>
+</tbody>
+</table></div>
+<p>接続はData Oceanを経由するため、企業は単一のクラウドに依存せず、業務の種類ごとに最適な基盤を選べます。商業条件が変わったときに切り替えることもできます。</p>
+<h3 id="muc-5-2-can-cu-phap-ly">5.2. 法的根拠</h3>
+<p>2023年から2025年にかけて、ベトナムはデータに関する法的枠組みをほぼすべて整備しました。枠組み法、分野別の法律から、施行政令、国家データのアーキテクチャとガバナンスに関する決定までが含まれます。これはデータをめぐる法的環境のこれまでで最大の変化であり、「あったほうがよい」とされてきた多くの要件を法的義務に変えました。Data Oceanのアーキテクチャと機能は、以下の文書に沿って設計されています。</p>
+<h4 id="a-luat">a) 法律</h4>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>文書</strong></th>
+<th><strong>規律の範囲</strong></th>
+<th><strong>データプラットフォームへの要件</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>データ法</strong><br/><strong>第60/2024/QH15号</strong><br/><strong>（2024年11月30日）</strong></td>
+<td>データの構築、発展、処理、ガバナンス、活用、保護に関する枠組み法。国家総合データベースとデータ共有の基礎</td>
+<td>ライフサイクルに沿ったデータガバナンス、データの分類と登録、統一基準によるデータの接続、共有、活用</td>
+</tr>
+<tr>
+<td><strong>デジタルトランスフォーメーション法</strong><br/><strong>第148/2025/QH15号</strong><br/><strong>（2025年12月11日）</strong></td>
+<td>国家機関、組織、企業のデジタルトランスフォーメーションに関する法的枠組み</td>
+<td>共用データ基盤、データとデジタルプロセスの標準化、システム間の相互運用性</td>
+</tr>
+<tr>
+<td><strong>個人データ保護法</strong><br/><strong>第91/2025/QH15号</strong><br/><strong>（2025年6月26日）</strong></td>
+<td>個人データの保護、データ主体の権利、データ管理者と処理者の義務</td>
+<td>個人データへのアクセスログ、侵害の検知と報告、データ主体の権利行使への対応、データ処理の影響評価</td>
+</tr>
+<tr>
+<td><strong>サイバーセキュリティ法</strong><br/><strong>第116/2025/QH15号</strong><br/><strong>（2025年12月10日）</strong></td>
+<td>サイバーセキュリティ、情報システムとサイバー空間上のデータの安全の保護</td>
+<td>レベル別のデータ分類、アクセス制御、暗号化、インシデントの監視と対応、対象となるデータのベトナム国内保存</td>
+</tr>
+<tr>
+<td><strong>電子取引法</strong><br/><strong>第20/2023/QH15号</strong><br/><strong>（2023年6月22日）</strong></td>
+<td>データメッセージ、電子署名、電子契約、電子データの法的効力</td>
+<td>電子データの完全性と証明可能性、変更履歴の保持、出所の追跡</td>
+</tr>
+<tr>
+<td><strong>アーカイブ法</strong><br/><strong>第33/2024/QH15号</strong><br/><strong>（2024年6月21日）</strong></td>
+<td>デジタルアーカイブ文書とアーカイブ文書データベースを含む文書の保存</td>
+<td>ライフサイクル方針と保存期間、長期にわたるデータの真正性と可読性の確保</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="b-nghi-dinh-va-quyet-dinh">b) 政令と決定</h4>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>文書</strong></th>
+<th><strong>内容</strong></th>
+<th><strong>データプラットフォームにとっての意味</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>政令165/2025/ND-CP</strong><br/><strong>（2025年6月30日）</strong></td>
+<td>データ法の詳細規定と施行措置</td>
+<td>プラットフォームが技術面で満たすべきガバナンス、接続、データ共有の義務を具体化</td>
+</tr>
+<tr>
+<td><strong>政令356/2025/ND-CP</strong><br/><strong>（2025年12月31日）</strong></td>
+<td>個人データ保護法の詳細規定と施行措置</td>
+<td>個人データを処理するシステムが備えるべき保護措置、記録、手続きを規定</td>
+</tr>
+<tr>
+<td><strong>首相決定20/2025/QD-TTg</strong><br/><strong>（2025年7月1日）</strong></td>
+<td>重要データ・核心データの一覧を公布</td>
+<td>データを分類し、どのデータをオンプレミスまたは国内インフラに留めるべきかを判断する根拠</td>
+</tr>
+<tr>
+<td><strong>首相決定2439/QD-TTg</strong><br/><strong>（2025年11月4日）</strong></td>
+<td>国家データアーキテクチャ枠組み、国家データガバナンス・管理枠組み、共通データ辞書（バージョン1.0）を公布</td>
+<td>相互運用性を確保するために企業アーキテクチャが従うべき、アーキテクチャ、ガバナンスモデル、データセマンティクスの参照基準</td>
+</tr>
+<tr>
+<td><strong>首相決定142/QD-TTg</strong><br/><strong>（2024年2月2日）</strong></td>
+<td>2030年までの国家データ戦略を承認</td>
+<td>データの発展と活用に関する長期方針。企業が5〜10年のデータロードマップを策定する際の基礎</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout">
+<p class="callout-title">国家データアーキテクチャ基準への準拠</p>
+<p>首相決定2439/QD-TTgは、国家データアーキテクチャ枠組み、国家データガバナンス枠組み、共通データ辞書を定めています。Data Oceanはメタデータ層とセマンティック層をこの枠組みに対応付けているため、企業のデータは、一から標準化し直すことなく、国家データシステムや業界データと相互運用できます。これは、プラットフォーム選定の際に見落とされがちな隠れたコストです。</p>
+</aside>
+<p>共通の枠組みに加えて、企業はベトナム国家銀行、商工省、公安省、各業界の監督機関による分野別の要件にも従います。その中心は、検査時にデータの出所を証明できること、完全な監査証跡、厳格な権限管理です。</p>
+<h4 id="c-data-ocean-dap-ung-nhu-the-nao">c) Data Oceanの対応</h4>
+<p>Data Oceanは、アーキテクチャに組み込まれた3つの運用原則によってコンプライアンスの課題に対応します。</p>
+<ol type="1">
+<li><p>個人データ、重要な業務データ、首相決定20/2025/QD-TTgに基づく重要データ・核心データの一覧に該当するデータは、常にオンプレミスまたは国内クラウドに置かれます。</p></li>
+<li><p>加工、集計、匿名化を経たデータだけが海外クラウドに送られます。</p></li>
+<li><p>ガバナンス、リネージ、監査により、データの移動はすべて透明で管理可能な状態に保たれます。</p></li>
+</ol>
+<h3 id="muc-5-3-mo-rong-theo-mo-hinh-scale-out">5.3. スケールアウトモデルによる拡張</h3>
+<p>Data Oceanはスケールアウト型のアーキテクチャを採用しています。需要が増えたときは、従来のスケールアップモデルのようにサーバー全体をより強力な機種に置き換えるのではなく、ノードを追加して性能と容量を拡張します。このモデルは、オンプレミス（物理サーバーの増設）、クラウド（オートスケーリング）、ハイブリッドのいずれにも適用できます。企業は小さな規模で始め、システムを止めることなくいつでも拡張できます。</p>
+<h3 id="muc-5-4-api-mo-de-xay-dung-he-sinh-thai-du-lieu">5.4. データエコシステムを築くためのオープンAPI</h3>
+<p>Data Oceanは、REST、GraphQL、記述のためのOpenAPI／Swagger、連携認証のためのOAuth2／OpenID／Keycloakといった現代的なAPI標準を提供します。これにより、既存のERP、CRM、HRMとの統合、サードパーティアプリケーションの接続、パートナー向けデータサービスの構築、クラウドとオンプレミス間の安全なデータ共有が容易になります。</p>
+<p>オープンAPIは、Data Oceanを中核のデータバックボーンにします。新しいシステムは、他の各システムと個別に相互接続するのではなく、このバックボーンに接続します。そのため、統合の複雑さは指数関数的ではなく線形に増えます。</p>
+<h2 id="muc-6-data-governance-dung-du-sach-va-luon-san-sang">6. データガバナンス — 正しく、揃い、きれいで、いつでも使えるデータ</h2>
+<p>データが中核資産になると、その品質、意味、出所、アクセス権の管理は、財務管理と同じくらい重要になります。しかし多くの企業では、責任者も基準も承認プロセスもないまま、データが作られ使われています。</p>
+<p>データガバナンスとは、データが正しく、揃い、きれいで、分析、業務、AIにいつでも使える状態を保つためのプロセス、基準、ツールの総体です。要点は、ガバナンスは技術基盤があって初めて機能するということです。データプラットフォームがなければ、データガバナンスの規程は紙の上にしか存在しません。Data Oceanは5つの中核的な構成要素を標準で備えています。</p>
+<h3 id="muc-6-1-metadata-tap-trung-mot-ngon-ngu-du-lieu-chung">6.1. メタデータの一元管理 — 共通のデータ言語</h3>
+<p>メタデータとは、データを説明するデータです。定義、単位、出所、業務上の意味、所有者などを指します。メタデータを一元管理すれば、すべての部門がデータを同じように理解できます。</p>
+<p>これにより、「アクティブ顧客」「純売上高」「実績生産量」といった一見自明な概念を「部門ごとに違う方法で計算する」状況がなくなります。これは、同じテーマの2つのレポートが同じ会議で異なる数字を示す、最もよくある原因です。</p>
+<h3 id="muc-6-2-data-quality-tu-dong-du-lieu-duoc-lam-sach-lien-tuc">6.2. データ品質の自動チェック — データは継続的にクレンジングされる</h3>
+<p>データ品質は、レポートとAIモデルの品質を直接左右します。Data Oceanは、空のデータや列の欠落、形式の誤り、異常値、重複レコード、ソース間の数値の不一致、業務ロジックへの違反といった一般的なエラーを自動的に検査します。</p>
+<p>ルールは一度定義すれば、データが流れるたびに自動的に適用されます。Excelや、誰かが思い出したときにだけ行われる手作業のチェックに頼る必要はありません。</p>
+<h3 id="muc-6-3-data-lineage-end-to-end-minh-bach-toan-bo-hanh-trinh">6.3. エンドツーエンドのデータリネージ — データの全行程を透明に</h3>
+<p>リネージとは、データが発生してからBIレポートやAIモデルに現れるまでの経路を追跡できる能力です。Data Oceanは、データがどのシステムから取得され、どのパイプラインを通り、どのように変換され、どのテーブルに依存し、最終的にどのダッシュボードで使われているかを視覚的に示します。</p>
+<p>この能力は、4つの場面で不可欠になります。監査のとき、監督当局に説明するとき、データの誤りを確認するとき、そしてパイプラインを変更する前に影響を評価するときです。</p>
+<h3 id="muc-6-4-rbac-abac-theo-opa-dung-nguoi-dung-du-lieu-dung-muc">6.4. OPAによるRBAC／ABAC — 正しい人に、正しいデータを、正しい目的で</h3>
+<p>Data Oceanは、互いに補い合う2つのアクセス制御モデルを使います。RBAC（Role-Based Access Control）は、経理、人事、運用といった役割に基づいて権限を与えます。ABAC（Attribute-Based Access Control）は、部門、データの機微度、拠点、承認レベルといった属性に基づいて権限を与えます。</p>
+<p>すべてのポリシーは、業界で広く採用されているオープン標準であるOPA（Open Policy Agent）で定義されます。ポリシーは各システムの設定に散らばるのではなく、ソースコードとして1か所に置かれ、コードと同じようにバージョン管理され、レビューされます。</p>
+<h3 id="muc-6-5-quy-trinh-phe-duyet-du-lieu-duoc-van-hanh-nhu-tai-sa">6.5. 承認ワークフロー — データを管理された資産として運用する</h3>
+<p>データは勝手に変更してよいものではありません。Data Oceanは、影響のある変更に対して承認ワークフローを設定します。スキーマの変更、新しいテーブルの追加、パイプラインの修正、権限の変更、外部へのデータ共有、品質ルールの更新が対象です。</p>
+<p>各変更について、依頼者、承認者、日時、内容、完全な履歴が記録されます。これは、企業が財務や資産に適用しているのと同じ管理水準です。</p>
+<aside class="callout">
+<p class="callout-title">ガバナンスが完全に機能した後の結果</p>
+<p>企業のデータは、正確で（accuracy）、揃っており（completeness）、きれいで（quality）、出所が透明で（lineage）、安全で（access control）、責任者が明確（stewardship）になります。これは、国際的なデータガバナンスの枠組みがいずれも基準としている6つの属性です。</p>
+</aside>
+<h2 id="muc-7-lo-trinh-120-ngay-nhanh-kiem-soat-duoc-rui-ro-thap">7. 120日のロードマップ — 速く、管理でき、リスクが低い</h2>
+<p>データプラットフォームの導入は、何年もかかる複雑なプロジェクトだと思われがちです。Data Oceanは逆のアプローチを取ります。短い5つのフェーズに分け、各フェーズに検証可能な成果物を設け、実データで動く実システムをできるだけ早く経営層に届けます。全体の期間は約17週間、120日に相当します。</p>
+<div class="table-wrap cols-4"><table>
+<thead>
+<tr>
+<th><strong>フェーズ</strong></th>
+<th><strong>期間</strong></th>
+<th><strong>主な内容</strong></th>
+<th><strong>成果物</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. 現状評価</strong></td>
+<td>2週間</td>
+<td>ソースシステム、データの品質と分散の度合いを調査。ボトルネックを特定し、優先ユースケースを合意し、法令とセキュリティの要件を評価</td>
+<td>データの現状報告書と全体ロードマップ</td>
+</tr>
+<tr>
+<td><strong>2. アーキテクチャ設計</strong></td>
+<td>3週間</td>
+<td>3〜5年を見据えたData Architecture Blueprintを作成。マスターデータモデル、メタデータ／品質／リネージの基準、セキュリティと権限のポリシー、ハイブリッドアーキテクチャ</td>
+<td>経営層が承認したアーキテクチャのブループリント</td>
+</tr>
+<tr>
+<td><strong>3. POC</strong></td>
+<td>5週間</td>
+<td>2〜3システムからの実データ収集、標準的なIcebergテーブルの構築、メタデータ・品質・リネージの設定、1ドメインのGolden Record作成、BIダッシュボードのサンプル、リアルタイムパイプラインのデモ</td>
+<td>実データで動く実システム。経営層が直接検証</td>
+</tr>
+<tr>
+<td><strong>4. パイロット</strong></td>
+<td>3週間</td>
+<td>5〜10システムを接続、1〜2ドメインのMDMを完成、RBAC／ABACを導入、パイプライン監視を設定、性能を最適化</td>
+<td>実環境に合わせて調整済みの中規模の試行版</td>
+</tr>
+<tr>
+<td><strong>5. 全社展開</strong></td>
+<td>4週間</td>
+<td>全システムを接続、主要ドメインのMDMを完成、ガバナンスを全組織に拡大、AI・生成AIレイヤーとBIを大規模に稼働、データマーケットプレイスとデータ共有APIを構築</td>
+<td>AIに対応できる完成したデータプラットフォーム</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout">
+<p class="callout-title">なぜフェーズ分けがリスクを下げるのか</p>
+<p>各フェーズは、それぞれ独立した投資判断で終わります。企業はフェーズ1、2、3の後に中止や方向転換ができ、それまでの費用は利用可能な価値として残ります。現状報告書、アーキテクチャのブループリント、POCシステムはいずれも独立した資産だからです。これは、価値が最後にしか現れず、リスクが一度の判断に集中する一括請負型のプロジェクトとの根本的な違いです。</p>
+</aside>
+<h2 id="muc-8-ket-luan-va-buoc-tiep-theo">8. 結論と次のステップ</h2>
+<p>Data Ocean Platformは、特定の状況のために設計されています。ベトナム企業は、ますます厳しくなる法的要請、急速に高まるAI活用のニーズ、当たり前になりつつあるリアルタイム運用、そして常に効果の説明を求められるIT予算に直面しています。</p>
+<p>このプラットフォームは5つの具体的な成果をもたらします。データが単一のソースに統合されること、データガバナンスが紙の上ではなく国際標準に沿って実際に機能すること、費用が範囲に応じて固定され、オープンでスケールアウト型のアーキテクチャによってさらに最適化されること、セキュリティと法令遵守が設計段階から確保されること、そしてAI・生成AIレイヤーがガバナンスされたデータの上で、実験にとどまらず実規模で稼働することです。</p>
+<p>何より重要なのは、これが長く使える投資だという点です。オープン標準に基づくレイクハウスアーキテクチャは業界全体が収束しつつある方向であり、今日構築したプラットフォームは、3年後に作り直すことなく、今後5〜10年にわたって発展の余地を保ちます。</p>
+<aside class="callout">
+<p class="callout-title">次のステップ</p>
+<p><strong>データ現状評価のワークセッション（2時間）。</strong> Data Oceanと企業のチームが、ソースシステムを手早く確認し、最もコストのかかっている3つのデータのボトルネックを特定し、優先ユースケースの概要をまとめます。無料で、契約上の拘束はありません。</p>
+<p><strong>成果物：</strong> 企業のデータの現状に関する簡潔な評価と、適切な導入範囲の提案。</p>
+</aside>
+<p><strong>お問い合わせ</strong></p>
+<p><strong>Data Ocean — an IMIP company</strong></p>
+<p>メール：<a href="mailto:info@dataocean.vn">info@dataocean.vn</a> · Webサイト：<a href="https://dataocean.vn/">dataocean.vn</a></p>
+<h2 id="phu-luc-a-data-platform-va-chuan-ky-thuat-phan-mem">付録A. データプラットフォームとソフトウェアエンジニアリングの実践</h2>
+<p><em>この付録は、技術チームとシステムアーキテクト向けです。</em></p>
+<p>データプラットフォームを評価する際に見落とされがちな重要な理由があります。データプラットフォームは、データエンジニアリングがソフトウェアエンジニアリングのベストプラクティスを全面的に適用できる唯一の基盤だということです。従来のデータ基盤、すなわちデータウェアハウス、手作業のETL、Excelでの処理、ポイントツーポイント連携は、こうした能力をサポートしておらず、データ業務は拡張できず、誤りが起きやすく、管理しにくいものになります。</p>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>実践</strong></th>
+<th><strong>データプラットフォームがある場合</strong></th>
+<th><strong>もたらされる価値</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CI/CD</strong></td>
+<td>データ、パイプライン、スキーマをコードと同じようにバージョン管理。新しいパイプラインを無停止で自動デプロイ。エラーを早期に発見し、障害時には素早くロールバック</td>
+<td>データの変更が安全で元に戻せるものになり、パイプラインの修正が毎回の賭けではなくなる</td>
+</tr>
+<tr>
+<td><strong>DataOps</strong></td>
+<td>レビューと承認のプロセスを伴うコードとしてのパイプライン管理、データ品質テストの自動化、ビルドとデプロイの自動化、リアルタイムの監視とアラート、コンテナとオーケストレーション（Docker、Kubernetes）</td>
+<td>新しいデータフローを本番運用に乗せるまでの時間を短縮</td>
+</tr>
+<tr>
+<td><strong>再現性（Reproducibility）</strong></td>
+<td>Icebergによるテーブルのバージョン管理、パイプラインのバージョン管理、完全なリネージ、標準化されたメタデータを持つセマンティックレイヤー</td>
+<td>レポートやモデル学習の結果を、過去の任意の時点について正確に再現できる</td>
+</tr>
+<tr>
+<td><strong>Infrastructure as Code</strong></td>
+<td>インフラ全体をコードで宣言（Terraform、Ansible）。1つのコマンドで再デプロイ。インフラの変更をすべて監査し、インフラのバージョンをロールバック</td>
+<td>インフラ障害と環境差異の最もよくある原因である手作業の設定をなくす</td>
+</tr>
+<tr>
+<td><strong>オブザーバビリティ</strong></td>
+<td>パイプラインの詳細なログ、リアルタイムのメトリクス、データの行程のトレース（OpenTelemetry）、不正データを警告するダッシュボード</td>
+<td>誤ったレポートが経営層に届いた後ではなく、届く前にデータの問題を検知</td>
+</tr>
+<tr>
+<td><strong>変更管理</strong></td>
+<td>スキーマとデータコントラクトの変更の承認、デプロイ前のデータテスト、パイプラインのQA／UAT、誰がいつ何を変更しどんな影響があるかの管理</td>
+<td>データガバナンスが文書の束ではなく、実際の運用プロセスになる</td>
+</tr>
+</tbody>
+</table></div>
+<p>データプラットフォームは、単にデータを保存する場所ではありません。データエンジニアリングを本格的な工学分野にするための基盤であり、CI/CD、Infrastructure as Code、オブザーバビリティ、バージョン管理、再現性という、ソフトウェアエンジニアリングが20年かけて蓄積した成果をすべて受け継ぎます。それによって初めて、企業はデータを正確に、透明に、自動的に、拡張可能な形で運用できます。</p>
+<h2 id="phu-luc-b-thuat-ngu">付録B. 用語集</h2>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>用語</strong></th>
+<th><strong>説明</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ABAC</strong></td>
+<td>Attribute-Based Access Control。属性（部門、機微度、拠点）に基づくアクセス制御。</td>
+</tr>
+<tr>
+<td><strong>ACID</strong></td>
+<td>データトランザクションの4つの保証。原子性、一貫性、独立性、永続性。</td>
+</tr>
+<tr>
+<td><strong>AI Agent</strong></td>
+<td>AIエージェント。大規模言語モデルを使い、権限を与えられたツールを通じて、複数ステップのタスク（照会、要約、依頼の起票）を自ら実行するソフトウェア。</td>
+</tr>
+<tr>
+<td><strong>CDC</strong></td>
+<td>Change Data Capture。ソースシステムの変更をリアルタイムに捕捉する仕組み。</td>
+</tr>
+<tr>
+<td><strong>Data Lineage</strong></td>
+<td>データが発生したソースから最終的なレポートやモデルまでの経路を追跡できる能力。</td>
+</tr>
+<tr>
+<td><strong>DataOps</strong></td>
+<td>DevOpsの原則をデータのライフサイクルに適用したもの。自動化、テスト、監視、継続的デプロイ。</td>
+</tr>
+<tr>
+<td><strong>Embedding</strong></td>
+<td>テキスト、画像、レコードのベクトル表現。キーワードではなく意味による比較と検索を可能にする。</td>
+</tr>
+<tr>
+<td><strong>Golden Record</strong></td>
+<td>複数のソースから統合された、あるエンティティについての標準的で唯一の、最も正確なレコード。</td>
+</tr>
+<tr>
+<td><strong>IaC</strong></td>
+<td>Infrastructure as Code。手作業の設定ではなく、ソースコードでインフラを管理すること。</td>
+</tr>
+<tr>
+<td><strong>Lakehouse</strong></td>
+<td>データレイクの柔軟性と、データウェアハウスの信頼性およびガバナンスを兼ね備えたアーキテクチャ。</td>
+</tr>
+<tr>
+<td><strong>LLM</strong></td>
+<td>Large Language Model。大規模言語モデル。Data Oceanはオープンソースのモデル（Llama、Qwen、Mistral）をオンプレミスに導入して使用する。</td>
+</tr>
+<tr>
+<td><strong>MCP</strong></td>
+<td>Model Context Protocol。AIエージェントが、付与された権限の範囲内でプラットフォームのデータとツールに安全に接続するためのオープンなプロトコル。</td>
+</tr>
+<tr>
+<td><strong>MDM</strong></td>
+<td>Master Data Management。マスターデータを管理し、Golden Recordを作成・維持すること。</td>
+</tr>
+<tr>
+<td><strong>Metadata</strong></td>
+<td>データを説明するデータ。定義、単位、出所、業務上の意味、所有者。</td>
+</tr>
+<tr>
+<td><strong>Object storage</strong></td>
+<td>データをオブジェクトとして保存するレイヤー。低コストで、ほぼ無制限に拡張できる（Amazon S3、ADLS、S3互換システム）。</td>
+</tr>
+<tr>
+<td><strong>Observability</strong></td>
+<td>ログ、メトリクス、トレースを通じてシステムを深く観察し、障害を早期に発見する能力。</td>
+</tr>
+<tr>
+<td><strong>OPA</strong></td>
+<td>Open Policy Agent。アクセスポリシーをコードとして定義・適用するためのオープン標準。</td>
+</tr>
+<tr>
+<td><strong>Open Table Format</strong></td>
+<td>オブジェクトストレージにACIDとバージョン管理をもたらすオープンなテーブルフォーマットの標準（Iceberg、Delta Lake、Hudi）。</td>
+</tr>
+<tr>
+<td><strong>RAG</strong></td>
+<td>Retrieval-Augmented Generation。モデルが回答を生成する前に、関連するデータと文書をプラットフォームから取り出すこと。回答が実データに基づき、出典が示される。</td>
+</tr>
+<tr>
+<td><strong>RBAC</strong></td>
+<td>Role-Based Access Control。職務上の役割に基づくアクセス制御。</td>
+</tr>
+<tr>
+<td><strong>Reproducibility</strong></td>
+<td>分析結果やモデル学習を正確に再現できる能力。</td>
+</tr>
+<tr>
+<td><strong>Scale-out</strong></td>
+<td>ノードを追加して拡張すること。スケールアップ（より強力な機種への置き換え）の対義語。</td>
+</tr>
+<tr>
+<td><strong>Semantic Search</strong></td>
+<td>セマンティック検索。質問の意味に基づいて検索し、キーワードが一致しなくても関連する結果を返す。</td>
+</tr>
+<tr>
+<td><strong>Single Source of Truth</strong></td>
+<td>全社が共通して参照する、唯一の正式なデータソース。</td>
+</tr>
+<tr>
+<td><strong>Time travel</strong></td>
+<td>過去の任意の時点の状態のデータをクエリできる能力。</td>
+</tr>
+<tr>
+<td><strong>Vector Database</strong></td>
+<td>エンベディングを保存しクエリするデータベース。セマンティック検索とRAGの技術的な基盤。</td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="../"><img src="../../assets/logo-mark-160.png" alt="" width="38" height="38"><b>DATA OCEAN</b></a>
+        <p>Data Ocean Joint Stock Company（Công ty Cổ phần Data Ocean）</p>
+        <p>税務番号：0111541519</p>
+        <p>5th Floor, Lucky Building, 81 Tran Thai Tong, Cau Giay Ward, Hanoi, Vietnam</p>
+        <p>メール： <a href="mailto:info@dataocean.vn">info@dataocean.vn</a></p>
+      </div>
+      <nav aria-label="フッターメニュー">
+        <a href="../">ホーム</a>
+        <a href="../#nen-tang">プラットフォーム</a>
+        <a href="../#tuan-thu">法令対応</a>
+        <a href="../#lo-trinh">導入ロードマップ</a>
+        <a href="../#hoi-dap">よくある質問</a>
+        <a href="../#lien-he">お問い合わせ</a>
+      </nav>
+    </div>
+    <p class="copy">© <span id="year">2026</span> Data Ocean. オープンソース製品およびクラウドプラットフォームの名称は、各所有者に帰属します。本ページの内容は法的助言ではありません。</p>
+    <nav class="langs" aria-label="言語"><a href="../../white-paper/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../en/white-paper/" lang="en" hreflang="en">English</a><a href="../../ja/white-paper/" lang="ja" hreflang="ja" aria-current="page">日本語</a><a href="../../ko/white-paper/" lang="ko" hreflang="ko">한국어</a><a href="../../zh/white-paper/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></nav>
+  </div>
+</footer>
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var toc = document.querySelector('.wp-toc details');
+  if(toc && window.matchMedia('(max-width:1020px)').matches) toc.open = false;
+  if(toc) toc.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.matchMedia('(max-width:1020px)').matches) toc.open = false;
+  });
+  var lang = document.querySelector('.lang');
+  if(lang){
+    document.addEventListener('click', function(e){ if(lang.open && !lang.contains(e.target)) lang.open = false; });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') lang.open = false; });
+  }
+})();
+</script>
+</body>
+</html>

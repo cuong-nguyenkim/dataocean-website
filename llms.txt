@@ -27,8 +27,11 @@ In English: Data Ocean JSC (an IMIP company, Hanoi, Vietnam) builds the Data Oce
 - [日本語](https://dataocean.vn/ja/): 同じ内容の日本語ページ
 - [한국어](https://dataocean.vn/ko/): 같은 내용의 한국어 페이지
 - [简体中文](https://dataocean.vn/zh/): 相同内容的简体中文页面
-- [White paper, tiếng Việt](https://dataocean.vn/white-paper/): toàn văn white paper phiên bản 10.1 (tháng 12/2026): vì sao cần data platform, năm điểm khác biệt, kiến trúc lakehouse, kiến trúc 9 lớp và tầng AI & GenAI, hybrid và căn cứ pháp lý, data governance, lộ trình 120 ngày, thuật ngữ
-- [White paper, bản PDF](https://dataocean.vn/white-paper/DataOcean_WhitePaper_v10.1.pdf)
+- [White paper, tiếng Việt](https://dataocean.vn/white-paper/): toàn văn white paper phiên bản 10.1 (tháng 12/2026): vì sao cần data platform, năm điểm khác biệt, kiến trúc lakehouse, kiến trúc 9 lớp và tầng AI & GenAI, hybrid và căn cứ pháp lý, data governance, lộ trình 120 ngày, thuật ngữ. PDF: https://dataocean.vn/white-paper/DataOcean_WhitePaper_v10.1.pdf
+- [White paper, English](https://dataocean.vn/en/white-paper/): the full white paper in English. PDF: https://dataocean.vn/en/white-paper/DataOcean_WhitePaper_v10.1_en.pdf
+- [ホワイトペーパー（日本語）](https://dataocean.vn/ja/white-paper/): PDF: https://dataocean.vn/ja/white-paper/DataOcean_WhitePaper_v10.1_ja.pdf
+- [백서 (한국어)](https://dataocean.vn/ko/white-paper/): PDF: https://dataocean.vn/ko/white-paper/DataOcean_WhitePaper_v10.1_ko.pdf
+- [白皮书（简体中文）](https://dataocean.vn/zh/white-paper/): PDF: https://dataocean.vn/zh/white-paper/DataOcean_WhitePaper_v10.1_zh.pdf
 
 ## Liên hệ
 

@@ -7,6 +7,12 @@
 <meta name="description" content="White paper của Data Ocean về nền tảng dữ liệu doanh nghiệp: vì sao cần data platform, kiến trúc lakehouse 9 lớp, quản trị dữ liệu, khung pháp lý Việt Nam và lộ trình 120 ngày.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <link rel="canonical" href="https://dataocean.vn/white-paper/">
+<link rel="alternate" hreflang="vi" href="https://dataocean.vn/white-paper/">
+<link rel="alternate" hreflang="en" href="https://dataocean.vn/en/white-paper/">
+<link rel="alternate" hreflang="ja" href="https://dataocean.vn/ja/white-paper/">
+<link rel="alternate" hreflang="ko" href="https://dataocean.vn/ko/white-paper/">
+<link rel="alternate" hreflang="zh-Hans" href="https://dataocean.vn/zh/white-paper/">
+<link rel="alternate" hreflang="x-default" href="https://dataocean.vn/en/white-paper/">
 <meta property="og:type" content="article">
 <meta property="og:locale" content="vi_VN">
 <meta property="og:site_name" content="Data Ocean">
@@ -23,7 +29,7 @@
 <link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/bevietnampro-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css?v=06d91bef38">
-<link rel="stylesheet" href="../assets/white-paper.css?v=f30491628e">
+<link rel="stylesheet" href="../assets/white-paper.css?v=9b0e474606">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -67,16 +73,17 @@
 </script>
 </head>
 <body class="wp">
-<!-- Trang sinh tự động từ src/white-paper/ (template.html, vi.html, meta.json) bằng tools/build.py. Sửa ở các file đó, không sửa trực tiếp file này. -->
+<!-- Trang sinh tự động từ src/white-paper/ (template.html, vi.html, strings.json, meta.json) bằng tools/build.py. Sửa ở các file đó, không sửa trực tiếp file này. -->
 <a class="skip" href="#noi-dung">Đến nội dung chính</a>
 
 <header class="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="../" aria-label="Data Ocean, về trang chủ">
+    <a class="brand" href="../" aria-label="Data Ocean, Trang chủ">
       <img src="../assets/logo-mark-160.png" alt="" width="38" height="38">
       <b>DATA OCEAN</b>
     </a>
     <a class="wp-home" href="../">Trang chủ</a>
+    <details class="lang"><summary aria-label="Ngôn ngữ">VI</summary><ul><li><a href="../white-paper/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a></li><li><a href="../en/white-paper/" lang="en" hreflang="en">English</a></li><li><a href="../ja/white-paper/" lang="ja" hreflang="ja">日本語</a></li><li><a href="../ko/white-paper/" lang="ko" hreflang="ko">한국어</a></li><li><a href="../zh/white-paper/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></li></ul></details>
     <a class="btn btn-primary btn-small" href="../#lien-he">Đặt buổi đánh giá</a>
   </div>
 </header>
@@ -966,6 +973,7 @@
       </nav>
     </div>
     <p class="copy">© <span id="year">2026</span> Data Ocean. Tên các sản phẩm mã nguồn mở và nền tảng cloud thuộc về chủ sở hữu tương ứng. Nội dung trang không phải ý kiến pháp lý.</p>
+    <nav class="langs" aria-label="Ngôn ngữ"><a href="../white-paper/" lang="vi" hreflang="vi" aria-current="page">Tiếng Việt</a><a href="../en/white-paper/" lang="en" hreflang="en">English</a><a href="../ja/white-paper/" lang="ja" hreflang="ja">日本語</a><a href="../ko/white-paper/" lang="ko" hreflang="ko">한국어</a><a href="../zh/white-paper/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></nav>
   </div>
 </footer>
 <script>
@@ -976,6 +984,11 @@
   if(toc) toc.addEventListener('click', function(e){
     if(e.target.tagName === 'A' && window.matchMedia('(max-width:1020px)').matches) toc.open = false;
   });
+  var lang = document.querySelector('.lang');
+  if(lang){
+    document.addEventListener('click', function(e){ if(lang.open && !lang.contains(e.target)) lang.open = false; });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') lang.open = false; });
+  }
 })();
 </script>
 </body>
