@@ -1,8 +1,8 @@
 {
- "version": "10.0",
+ "version": "10.1",
  "date_label": "Tháng 12 năm 2026",
  "date_iso": "2026-12-21",
- "pdf": "DataOcean_WhitePaper_v10.0.pdf",
+ "pdf": "DataOcean_WhitePaper_v10.1.pdf",
  "title": "White paper Data Ocean Platform: nền tảng dữ liệu thống nhất cho chuyển đổi số và AI",
  "description": "White paper của Data Ocean về nền tảng dữ liệu doanh nghiệp: vì sao cần data platform, kiến trúc lakehouse 9 lớp, quản trị dữ liệu, khung pháp lý Việt Nam và lộ trình 120 ngày."
 }
