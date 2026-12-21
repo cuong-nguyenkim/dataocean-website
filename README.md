@@ -18,6 +18,9 @@ Trang web tĩnh chạy trên GitHub Pages, có năm ngôn ngữ. Mỗi ngôn ng�
 | `src/i18n/<mã>.json` | Chuỗi nội dung của từng ngôn ngữ; mỗi dòng là `"mã": "nội dung"` |
 | `tools/build.py` | Ghép khuôn với chuỗi để sinh năm trang và `sitemap.xml` |
 | `index.html`, `en/`, `ja/`, `ko/`, `zh/` | Các trang đã sinh. GitHub Pages phục vụ các file này |
+| `src/white-paper/` | White paper tiếng Việt: `vi.html` (nội dung), `template.html` (khuôn trang), `meta.json` (phiên bản, ngày, tên file PDF) |
+| `white-paper/` | Trang white paper đã sinh (`index.html`) và bản PDF để tải |
+| `assets/white-paper.css` | Giao diện riêng của trang white paper, gồm cả bố cục khi in |
 | `assets/site.css`, `assets/site.js` | Giao diện và phần tương tác, dùng chung cho mọi ngôn ngữ |
 | `assets/` | Logo, favicon, ảnh chia sẻ mạng xã hội, font chữ |
 | `CNAME` | Tên miền gắn với GitHub Pages (`dataocean.vn`), không xoá |
@@ -41,6 +44,15 @@ Lưu ý khi sửa chuỗi:
 - Tiêu đề và mô tả trang cho Google là các mã `x_title`, `x_desc`, `x_og_title`, `x_og_desc`.
 - Email liên hệ nằm trong `src/template.html` và `llms.txt`.
 - Tên công ty, mã số thuế, địa chỉ ở chân trang là các mã `t274`, `t275`, `t276`; bản dùng cho Google nằm trong `tools/build.py`.
+
+## White paper
+
+Trang `https://dataocean.vn/white-paper/` hiện chỉ có tiếng Việt.
+
+1. Sửa câu chữ trong `src/white-paper/vi.html`. Mỗi chương bắt đầu bằng thẻ `<h2>`; mục lục được sinh tự động từ các thẻ này. Hình kiến trúc là khối `<figure class="arch">` trong cùng file.
+2. Khi đổi phiên bản, sửa `version`, `date_label`, `date_iso` và tên file `pdf` trong `src/white-paper/meta.json` (sửa nhỏ tăng số sau dấu chấm, đổi lớn tăng số trước dấu chấm), rồi xoá file PDF cũ trong `white-paper/`.
+3. Chạy `python3 tools/build.py`, sau đó `python3 tools/make_pdf.py` để xuất lại PDF (cần cài `playwright`), rồi commit và push.
+4. Cập nhật dòng white paper trong `llms.txt` nếu đổi phiên bản.
 
 ## Sửa bố cục hoặc thêm mục
 

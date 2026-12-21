@@ -11,7 +11,7 @@ In English: Data Ocean JSC (an IMIP company, Hanoi, Vietnam) builds the Data Oce
 - Triển khai: on-premise, private cloud, hybrid cloud (Microsoft Fabric, Google Cloud, AWS)
 - Kiến trúc 9 lớp: nguồn dữ liệu; thu thập và tích hợp; điều phối; lakehouse; quản trị dữ liệu; quản trị dữ liệu chủ (MDM); AI và GenAI; phân tích và ứng dụng; bảo mật và giám sát
 - Công nghệ nền mã nguồn mở: Apache Iceberg, Spark, Trino, dbt, Kafka, Flink, Airbyte, Debezium, Airflow, OpenMetadata, Open Policy Agent, Keycloak, Apache Superset
-- Phần mềm thương mại của Data Ocean: DataOcean MDM, DataOcean CMP, Text-to-Data, AI Chatbot và Copilot (ChatToData, ChatToDoc), Policy Pack (gói tuân thủ dữ liệu)
+- Phần mềm thương mại của Data Ocean: DataOcean MDM, DataOcean CMP, AI Chatbot và Copilot (ChatToData, ChatToDoc), Policy Pack (gói tuân thủ dữ liệu)
 - Năm điểm khác biệt: kiến trúc mở; hybrid và tuân thủ pháp lý Việt Nam từ thiết kế; dữ liệu thời gian thực; Golden Record qua MDM; chi phí cố định theo số domain dữ liệu
 - Lộ trình triển khai: 120 ngày, năm giai đoạn (đánh giá hiện trạng, thiết kế kiến trúc, POC, pilot, mở rộng)
 - Khung pháp lý bám theo: Luật Dữ liệu 60/2024/QH15, Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15, Luật An ninh mạng 116/2025/QH15, Quyết định 20/2025/QĐ-TTg, Quyết định 2439/QĐ-TTg
@@ -27,6 +27,8 @@ In English: Data Ocean JSC (an IMIP company, Hanoi, Vietnam) builds the Data Oce
 - [日本語](https://dataocean.vn/ja/): 同じ内容の日本語ページ
 - [한국어](https://dataocean.vn/ko/): 같은 내용의 한국어 페이지
 - [简体中文](https://dataocean.vn/zh/): 相同内容的简体中文页面
+- [White paper, tiếng Việt](https://dataocean.vn/white-paper/): toàn văn white paper phiên bản 10.0 (tháng 12/2026): vì sao cần data platform, năm điểm khác biệt, kiến trúc lakehouse, kiến trúc 9 lớp và tầng AI & GenAI, hybrid và căn cứ pháp lý, data governance, lộ trình 120 ngày, thuật ngữ
+- [White paper, bản PDF](https://dataocean.vn/white-paper/DataOcean_WhitePaper_v10.0.pdf)
 
 ## Liên hệ
 

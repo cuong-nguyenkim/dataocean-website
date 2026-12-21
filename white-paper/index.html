@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>White paper Data Ocean Platform: nền tảng dữ liệu thống nhất cho chuyển đổi số và AI</title>
+<meta name="description" content="White paper của Data Ocean về nền tảng dữ liệu doanh nghiệp: vì sao cần data platform, kiến trúc lakehouse 9 lớp, quản trị dữ liệu, khung pháp lý Việt Nam và lộ trình 120 ngày.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+<link rel="canonical" href="https://dataocean.vn/white-paper/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:site_name" content="Data Ocean">
+<meta property="og:title" content="White paper Data Ocean Platform: nền tảng dữ liệu thống nhất cho chuyển đổi số và AI">
+<meta property="og:description" content="White paper của Data Ocean về nền tảng dữ liệu doanh nghiệp: vì sao cần data platform, kiến trúc lakehouse 9 lớp, quản trị dữ liệu, khung pháp lý Việt Nam và lộ trình 120 ngày.">
+<meta property="og:url" content="https://dataocean.vn/white-paper/">
+<meta property="og:image" content="https://dataocean.vn/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0A1D4D">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bevietnampro-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/site.css?v=22f610acb1">
+<link rel="stylesheet" href="../assets/white-paper.css?v=f30491628e">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "@id": "https://dataocean.vn/white-paper/#white-paper",
+ "headline": "White paper Data Ocean Platform: nền tảng dữ liệu thống nhất cho chuyển đổi số và AI",
+ "name": "White paper Data Ocean Platform: nền tảng dữ liệu thống nhất cho chuyển đổi số và AI",
+ "description": "White paper của Data Ocean về nền tảng dữ liệu doanh nghiệp: vì sao cần data platform, kiến trúc lakehouse 9 lớp, quản trị dữ liệu, khung pháp lý Việt Nam và lộ trình 120 ngày.",
+ "inLanguage": "vi",
+ "version": "10.0",
+ "datePublished": "2026-12-21",
+ "dateModified": "2026-12-21",
+ "url": "https://dataocean.vn/white-paper/",
+ "mainEntityOfPage": "https://dataocean.vn/white-paper/",
+ "image": "https://dataocean.vn/assets/og-image.png",
+ "about": {
+  "@id": "https://dataocean.vn/#product"
+ },
+ "author": {
+  "@type": "Organization",
+  "@id": "https://dataocean.vn/#org",
+  "name": "Data Ocean",
+  "url": "https://dataocean.vn/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "@id": "https://dataocean.vn/#org",
+  "name": "Data Ocean",
+  "url": "https://dataocean.vn/",
+  "logo": {
+   "@type": "ImageObject",
+   "url": "https://dataocean.vn/assets/apple-touch-icon.png"
+  }
+ },
+ "encoding": {
+  "@type": "MediaObject",
+  "encodingFormat": "application/pdf",
+  "contentUrl": "https://dataocean.vn/white-paper/DataOcean_WhitePaper_v10.0.pdf"
+ }
+}
+</script>
+</head>
+<body class="wp">
+<!-- Trang sinh tự động từ src/white-paper/ (template.html, vi.html, meta.json) bằng tools/build.py. Sửa ở các file đó, không sửa trực tiếp file này. -->
+<a class="skip" href="#noi-dung">Đến nội dung chính</a>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="../" aria-label="Data Ocean, về trang chủ">
+      <img src="../assets/logo-mark-160.png" alt="" width="38" height="38">
+      <b>DATA OCEAN</b>
+    </a>
+    <a class="wp-home" href="../">Trang chủ</a>
+    <a class="btn btn-primary btn-small" href="../#lien-he">Đặt buổi đánh giá</a>
+  </div>
+</header>
+
+<main id="noi-dung">
+<div class="wp-hero">
+  <div class="wrap">
+    <p class="wp-kicker">White paper</p>
+    <h1>Data Ocean Platform</h1>
+    <p class="wp-sub">Nền tảng dữ liệu thống nhất cho chuyển đổi số và AI</p>
+    <p class="wp-tags">Hợp nhất dữ liệu, quản trị theo chuẩn quốc tế, tuân thủ pháp lý Việt Nam, sẵn sàng cho AI.</p>
+    <p class="wp-meta">Data Ocean — an IMIP company<br>Phiên bản 10.0 · Tháng 12 năm 2026</p>
+    <p class="wp-actions">
+      <a class="btn btn-light" href="DataOcean_WhitePaper_v10.0.pdf" download>Tải bản PDF</a>
+      <a class="btn btn-ghost" href="../#lien-he">Đặt buổi đánh giá 2 giờ</a>
+    </p>
+  </div>
+</div>
+
+<div class="wrap wp-body">
+  <nav class="wp-toc" aria-label="Mục lục">
+    <details open>
+      <summary>Mục lục</summary>
+      <ol>
+        <li><a href="#tom-tat-dieu-hanh">Tóm tắt điều hành</a></li>
+        <li><a href="#muc-1-vi-sao-doanh-nghiep-can-mot-data-platform">1. Vì sao doanh nghiệp cần một Data Platform</a></li>
+        <li><a href="#muc-2-nam-nang-luc-tao-khac-biet-cua-data-ocean">2. Năm năng lực tạo khác biệt của Data Ocean</a></li>
+        <li><a href="#muc-3-lakehouse-kien-truc-du-lieu-cho-ky-nguyen-ai">3. Lakehouse — kiến trúc dữ liệu cho kỷ nguyên AI</a></li>
+        <li><a href="#muc-4-kien-truc-data-ocean-platform">4. Kiến trúc Data Ocean Platform</a></li>
+        <li><a href="#muc-5-hybrid-ready-loi-the-chien-luoc">5. Hybrid-ready — lợi thế chiến lược</a></li>
+        <li><a href="#muc-6-data-governance-dung-du-sach-va-luon-san-sang">6. Data Governance — đúng, đủ, sạch và luôn sẵn sàng</a></li>
+        <li><a href="#muc-7-lo-trinh-120-ngay-nhanh-kiem-soat-duoc-rui-ro-thap">7. Lộ trình 120 ngày — nhanh, kiểm soát được, rủi ro thấp</a></li>
+        <li><a href="#muc-8-ket-luan-va-buoc-tiep-theo">8. Kết luận và bước tiếp theo</a></li>
+        <li><a href="#phu-luc-a-data-platform-va-chuan-ky-thuat-phan-mem">Phụ lục A. Data Platform và chuẩn kỹ thuật phần mềm</a></li>
+        <li><a href="#phu-luc-b-thuat-ngu">Phụ lục B. Thuật ngữ</a></li>
+      </ol>
+    </details>
+  </nav>
+  <article class="wp-article">
+<h2 id="tom-tat-dieu-hanh">Tóm tắt điều hành</h2>
+<p><strong>Vấn đề.</strong> Hầu hết doanh nghiệp Việt Nam hiện không thiếu dữ liệu — họ thiếu khả năng tin vào dữ liệu của chính mình. Dữ liệu nằm rải rác trong ERP, CRM, HRM, SCADA và hàng chục file Excel; mỗi phòng ban định nghĩa "doanh thu" hay "khách hàng hoạt động" theo một cách khác nhau; báo cáo phải đối soát thủ công nhiều ngày; và khi cơ quan quản lý hỏi một con số đến từ đâu, không ai trả lời được. Trên nền dữ liệu đó, mọi khoản đầu tư vào BI và AI đều cho kết quả không đáng tin.</p>
+<p><strong>Giải pháp.</strong> Data Ocean Platform là lớp hạ tầng dữ liệu trung tâm hợp nhất toàn bộ nguồn dữ liệu của doanh nghiệp vào một kiến trúc lakehouse mở, có quản trị và bảo mật tích hợp sẵn. Dữ liệu nhạy cảm ở lại on-premise theo yêu cầu pháp lý; năng lực tính toán và AI của đám mây vẫn được khai thác trọn vẹn. Trên nền dữ liệu đã quản trị, tầng AI &amp; GenAI tích hợp sẵn — RAG, vector database, LLM inference với mô hình mở, AI Agent theo chuẩn MCP và semantic search — cho phép doanh nghiệp đưa chatbot, copilot và tác vụ tự động vào vận hành mà dữ liệu không rời khỏi phạm vi kiểm soát của mình.</p>
+<aside class="callout"><p class="callout-title">Năm điểm khác biệt của Data Ocean</p>
+<p><strong>1. Kiến trúc mở —</strong> xây trên Apache Iceberg, Kafka, Spark, Trino, OpenMetadata, OPA. Không khóa công nghệ, không license độc quyền.</p>
+<p><strong>2. Hybrid-native —</strong> bám khung pháp lý dữ liệu Việt Nam 2023–2025 và Khung kiến trúc dữ liệu quốc gia ngay từ thiết kế, không phải vá thêm về sau.</p>
+<p><strong>3. Thời gian thực —</strong> pipeline Kafka/Flink/Spark Streaming, dữ liệu sẵn sàng ngay khi phát sinh thay vì chờ batch qua đêm.</p>
+<p><strong>4. Golden Record qua MDM —</strong> một bản ghi chuẩn duy nhất cho khách hàng, nhà cung cấp, tài sản, nhân sự — nền móng để BI và AI cho kết quả nhất quán.</p>
+<p><strong>5. Chi phí cố định theo phạm vi —</strong> giá tính theo số domain dữ liệu, không theo node, dung lượng hay lượng truy vấn; dữ liệu tăng không làm tăng phí.</p></aside>
+<p><strong>Lộ trình.</strong> Data Ocean triển khai theo khung 120 ngày gồm năm giai đoạn có kiểm soát — Đánh giá hiện trạng, Thiết kế kiến trúc, POC, Pilot và Mở rộng. Lãnh đạo nhìn thấy hệ thống chạy thật với dữ liệu thật ngay từ tuần thứ mười, trước khi cam kết mở rộng toàn doanh nghiệp.</p>
+<p>Tài liệu này dành cho <strong>lãnh đạo doanh nghiệp, giám đốc công nghệ và giám đốc dữ liệu</strong> đang cân nhắc đầu tư nền tảng dữ liệu. Chương 1 và 2 trả lời câu hỏi "vì sao" và "vì sao là Data Ocean". Chương 3 đến 6 đi vào kiến trúc và năng lực kỹ thuật, trong đó chương 4 mô tả kiến trúc chín lớp và tầng AI &amp; GenAI. Chương 7 là lộ trình triển khai, chương 8 là kết luận và bước tiếp theo. Phụ lục A dành cho đội ngũ kỹ thuật.</p>
+<h2 id="muc-1-vi-sao-doanh-nghiep-can-mot-data-platform">1. Vì sao doanh nghiệp cần một Data Platform</h2>
+<p>Trong chuyển đổi số, dữ liệu được nhắc đến như tài sản cốt lõi. Nhưng khác với tài sản tài chính hay tài sản cố định, dữ liệu ở phần lớn doanh nghiệp chưa từng được kiểm kê, chưa có người chịu trách nhiệm, chưa có tiêu chuẩn chất lượng và chưa có quy trình phê duyệt. Kết quả là một nghịch lý quen thuộc: doanh nghiệp đầu tư hàng chục tỷ đồng vào phần mềm nghiệp vụ, nhưng vẫn phải mất nhiều ngày để trả lời một câu hỏi tưởng chừng đơn giản của ban lãnh đạo.</p>
+<h3 id="muc-1-1-nam-nut-that-du-lieu-dien-hinh">1.1. Năm nút thắt dữ liệu điển hình</h3>
+<p>Dù khác nhau về ngành nghề và quy mô, các doanh nghiệp đang vấp phải cùng một nhóm vấn đề.</p>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>Nút thắt</strong></th>
+<th><strong>Biểu hiện thực tế</strong></th>
+<th><strong>Hệ quả</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Dữ liệu phân tán</strong></td>
+<td>ERP, CRM, HRM, e-Office, EAM, IoT/SCADA mỗi hệ thống sinh dữ liệu theo chuẩn riêng, nằm trong silo tách biệt</td>
+<td>Không có nguồn dữ liệu chính thống; mọi báo cáo đều phải đối soát thủ công</td>
+</tr>
+<tr>
+<td><strong>Tích hợp rời rạc</strong></td>
+<td>Các hệ thống không giao tiếp được, hoặc chỉ tích hợp point-to-point với chi phí cao; thêm một hệ thống là viết lại pipeline từ đầu</td>
+<td>Chi phí IT tăng dần theo thời gian mà không tạo giá trị tương ứng; nhiều nơi vẫn nhập tay dữ liệu đã có sẵn ở phần mềm khác</td>
+</tr>
+<tr>
+<td><strong>Áp lực tuân thủ</strong></td>
+<td>Luật Dữ liệu, Luật Bảo vệ dữ liệu cá nhân, Luật An ninh mạng, Luật Chuyển đổi số cùng hệ thống nghị định hướng dẫn ban hành 2024–2025 (chi tiết tại mục 5.2)</td>
+<td>Không thể phân loại dữ liệu quan trọng và dữ liệu cốt lõi, không truy vết được nguồn gốc, không đáp ứng nổi yêu cầu báo cáo và giải trình</td>
+</tr>
+<tr>
+<td><strong>Không có dữ liệu thời gian thực</strong></td>
+<td>Pipeline xử lý thủ công, ETL chạy qua đêm, dashboard trễ vài giờ đến vài ngày</td>
+<td>Lãnh đạo ra quyết định dựa trên bức tranh của ngày hôm qua; vận hành không thể can thiệp kịp thời</td>
+</tr>
+<tr>
+<td><strong>Rào cản với AI</strong></td>
+<td>Dữ liệu thiếu, sai, trùng lặp; không có metadata mô tả; không có lineage chứng minh nguồn gốc</td>
+<td>Mô hình AI không đủ tin cậy để đưa vào vận hành thật, dự án dừng ở mức thử nghiệm</td>
+</tr>
+</tbody>
+</table></div>
+<p>Điểm chung của cả năm nút thắt: chúng không phải vấn đề của một phần mềm cụ thể nào, mà là vấn đề của toàn bộ cách doanh nghiệp tổ chức dữ liệu. Vì vậy chúng cũng không thể được giải quyết bằng cách mua thêm một phần mềm.</p>
+<aside class="callout"><p class="callout-title">Một hiểu lầm phổ biến về AI</p>
+<p>Nhiều dự án AI không đạt kỳ vọng không phải vì thuật toán kém, mà vì dữ liệu đầu vào chưa đủ sạch, chưa đủ đầy và không chứng minh được nguồn gốc. Thuật toán ngày nay là hàng hoá phổ thông — ai cũng tiếp cận được cùng một bộ mô hình mã nguồn mở. Thứ tạo ra khác biệt là chất lượng nền dữ liệu bên dưới.</p></aside>
+<h3 id="muc-1-2-bon-nang-luc-mot-data-platform-mang-lai">1.2. Bốn năng lực một Data Platform mang lại</h3>
+<p>Data Platform là lớp hạ tầng trung tâm nằm giữa các hệ thống nghiệp vụ và các ứng dụng khai thác dữ liệu. Nó mang lại bốn năng lực mà không hệ thống đơn lẻ nào cung cấp được.</p>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>Năng lực</strong></th>
+<th><strong>Nội dung</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hợp nhất dữ liệu</strong></td>
+<td>Thu thập và tích hợp dữ liệu từ mọi nguồn, dù ở on-premise hay trên cloud, vào một kho chung. Kết quả là Single Source of Truth: loại bỏ sai lệch và trùng lặp, đồng nhất định nghĩa giữa các phòng ban, tổng hợp báo cáo mà không cần đối soát.</td>
+</tr>
+<tr>
+<td><strong>Quản trị chuẩn hoá</strong></td>
+<td>Năm thành phần của Data Governance vận hành được ở quy mô doanh nghiệp: metadata mô tả dữ liệu là gì và dùng để làm gì; data quality đảm bảo dữ liệu đúng và sạch; data lineage truy vết từ nguồn đến báo cáo; phân quyền kiểm soát ai được xem dữ liệu nào; quy trình phê duyệt xác định ai chịu trách nhiệm với mỗi thay đổi.</td>
+</tr>
+<tr>
+<td><strong>Bảo mật và tuân thủ</strong></td>
+<td>Phân quyền theo vai trò (RBAC) và theo thuộc tính (ABAC), mã hoá khi lưu trữ và khi truyền tải, ghi log toàn bộ truy cập, chứng minh được nguồn gốc dữ liệu khi kiểm toán.</td>
+</tr>
+<tr>
+<td><strong>Nền tảng cho BI và AI</strong></td>
+<td>Dữ liệu sạch, nhất quán, truy vết được và luôn cập nhật — bốn điều kiện để dashboard thời gian thực, mô hình phân tích nâng cao và pipeline học máy vận hành bền vững thay vì dừng ở mức thử nghiệm.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="muc-1-3-vi-sao-cac-lua-chon-thay-the-khong-du">1.3. Vì sao các lựa chọn thay thế không đủ</h3>
+<p>Trước khi đầu tư một Data Platform, doanh nghiệp thường cân nhắc bốn phương án quen thuộc hơn. Bảng dưới đây làm rõ giới hạn của từng phương án.</p>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>Phương án</strong></th>
+<th><strong>Làm tốt việc gì</strong></th>
+<th><strong>Không giải quyết được</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ERP / CRM / HRM</strong></td>
+<td>Số hoá và chuẩn hoá quy trình nghiệp vụ trong phạm vi từng chức năng</td>
+<td>Tích hợp xuyên hệ thống, quản trị metadata, lineage, chất lượng dữ liệu, xử lý dữ liệu quy mô lớn, AI/ML. Mỗi hệ thống nghiệp vụ chủ yếu quản trị dữ liệu trong phạm vi của chính nó.</td>
+</tr>
+<tr>
+<td><strong>BI (Power BI, Tableau)</strong></td>
+<td>Trực quan hoá và phân tích dữ liệu đã được chuẩn bị sẵn</td>
+<td>Hợp nhất, làm sạch, chuẩn hoá dữ liệu, quản trị metadata và phân quyền, xử lý thời gian thực. Nếu dữ liệu sai, BI chỉ tô màu lên dữ liệu sai và khiến quyết định sai lệch nhanh hơn.</td>
+</tr>
+<tr>
+<td><strong>Data Warehouse truyền thống</strong></td>
+<td>Báo cáo quản trị trên dữ liệu quan hệ đã được mô hình hoá kỹ</td>
+<td>Xử lý thời gian thực và dữ liệu IoT/SCADA, dữ liệu phi cấu trúc và bán cấu trúc, mở rộng linh hoạt. Chi phí license tăng nhanh theo dung lượng.</td>
+</tr>
+<tr>
+<td><strong>Data Lake đơn thuần</strong></td>
+<td>Lưu trữ khối lượng lớn dữ liệu thô với chi phí thấp</td>
+<td>Giao dịch ACID, kiểm soát phiên bản, chất lượng và quản trị. Không có lớp quản trị bên trên, Data Lake nhanh chóng trở thành "data swamp".</td>
+</tr>
+</tbody>
+</table></div>
+<p>Nhận định chung: các phương án trên đều cần thiết, nhưng mỗi phương án chỉ giải quyết một mảnh của bài toán. Data Platform không thay thế chúng — nó là lớp nền giúp chúng hoạt động cùng nhau một cách nhất quán.</p>
+<aside class="callout"><p class="callout-title">Data Platform là hệ thần kinh dữ liệu của doanh nghiệp.</p>
+<p>Không có nó, mỗi hệ thống mới thêm vào là một mảnh rời; tích hợp càng về sau càng rối; chi phí vận hành tăng theo cấp số nhân; và AI không bao giờ mở rộng được ra khỏi phòng thí nghiệm.</p></aside>
+<h2 id="muc-2-nam-nang-luc-tao-khac-biet-cua-data-ocean">2. Năm năng lực tạo khác biệt của Data Ocean</h2>
+<p>Thị trường nền tảng dữ liệu không thiếu lựa chọn. Databricks, Snowflake, Microsoft Fabric đều là những sản phẩm mạnh. Câu hỏi thực tế của doanh nghiệp Việt Nam không phải "nền tảng nào tốt nhất thế giới", mà là "nền tảng nào vừa đủ mạnh, vừa tuân thủ được pháp lý trong nước, vừa không khoá chúng tôi vào một nhà cung cấp duy nhất, và vừa nằm trong khả năng chi trả". Data Ocean được thiết kế cho đúng câu hỏi đó.</p>
+<aside class="callout"><p class="callout-title">Về Data Ocean</p>
+<p>Data Ocean được spin-off từ IMIP Technology Group, kế thừa toàn bộ năng lực kỹ thuật và kinh nghiệm triển khai hạ tầng dữ liệu cho doanh nghiệp lớn trong các ngành dầu khí, năng lượng, logistics và sản xuất tại Việt Nam. Việc tách ra thành đơn vị độc lập cho phép Data Ocean tập trung hoàn toàn vào một sản phẩm duy nhất: nền tảng dữ liệu doanh nghiệp.</p></aside>
+<h3 id="muc-2-1-kien-truc-mo-khong-phu-thuoc-nha-cung-cap">2.1. Kiến trúc mở — không phụ thuộc nhà cung cấp</h3>
+<p>Data Ocean được xây dựng hoàn toàn trên các chuẩn mở: Apache Iceberg cho định dạng bảng, Kafka cho luồng sự kiện, Spark và Trino cho xử lý và truy vấn, OpenMetadata cho quản trị metadata, OPA cho chính sách truy cập.</p>
+<ul>
+<li><p><strong>Không khoá công nghệ.</strong> Dữ liệu nằm ở định dạng mở trên object storage của chính doanh nghiệp. Nếu muốn đổi nhà cung cấp hay đổi công cụ xử lý, dữ liệu không phải chuyển đổi lại.</p></li>
+<li><p><strong>Nâng cấp theo nhu cầu.</strong> Thêm module hoặc thêm node khi cần, không phải mua trọn gói license độc quyền theo năm.</p></li>
+<li><p><strong>Tương thích với hệ thống hiện hữu.</strong> Kết nối trực tiếp với ERP, CRM, HRM đang chạy mà không yêu cầu thay thế.</p></li>
+</ul>
+<p><em>Với nền tảng đóng, dữ liệu và công cụ thường gắn với hệ sinh thái của một nhà cung cấp; kiến trúc mở giữ quyền lựa chọn ở phía doanh nghiệp.</em></p>
+<aside class="callout"><p class="callout-title">Hạ tầng mở — ứng dụng quản trị là sản phẩm thương mại</p>
+<p>Toàn bộ lớp hạ tầng dữ liệu (lưu trữ, xử lý, truy vấn, điều phối) dùng công nghệ mã nguồn mở — doanh nghiệp sở hữu dữ liệu ở định dạng mở và không bị khoá. Các ứng dụng quản trị vận hành bên trên — MDM tạo Golden Record, nền tảng quản lý tác nghiệp dữ liệu (CMP), ChatToData — là sản phẩm phần mềm thương mại có bản quyền của Data Ocean. Chính sự phân tầng này cho phép cam kết không lock-in ở lớp dữ liệu, đồng thời bảo đảm sản phẩm được đầu tư phát triển dài hạn.</p></aside>
+<h3 id="muc-2-2-hybrid-native-tuan-thu-phap-ly-viet-nam-tu-thiet-ke">2.2. Hybrid-native — tuân thủ pháp lý Việt Nam từ thiết kế</h3>
+<p>Đây là điểm khác biệt quan trọng nhất đối với doanh nghiệp Việt Nam, và cũng là điểm mà các nền tảng thuần cloud khó đáp ứng. Data Ocean không coi tuân thủ là một lớp bổ sung, mà đưa nó vào nguyên tắc kiến trúc ngay từ đầu.</p>
+<ul>
+<li><p>Dữ liệu cá nhân, dữ liệu vận hành nhạy cảm và dữ liệu thuộc diện bắt buộc lưu trữ trong nước luôn nằm ở on-premise hoặc cloud nội địa.</p></li>
+<li><p>Chỉ dữ liệu đã được tổng hợp, xử lý hoặc ẩn danh mới được đưa lên cloud quốc tế để tận dụng năng lực tính toán và AI.</p></li>
+<li><p>Mọi luồng di chuyển dữ liệu giữa hai vùng đều được ghi lineage và audit log, nên doanh nghiệp luôn chứng minh được dữ liệu nào đã đi đâu, khi nào và do ai phê duyệt.</p></li>
+</ul>
+<p>Kết quả là doanh nghiệp không phải chọn giữa tuân thủ và năng lực phân tích — hai mục tiêu thường bị đặt đối lập nhau.</p>
+<h3 id="muc-2-3-pipeline-thoi-gian-thuc-du-lieu-san-sang-ngay-khi-ph">2.3. Pipeline thời gian thực — dữ liệu sẵn sàng ngay khi phát sinh</h3>
+<p>Khác với Data Warehouse truyền thống chỉ xử lý theo lô, Data Ocean hỗ trợ pipeline thời gian thực trên nền Kafka, Spark Streaming và Apache Flink.</p>
+<ul>
+<li><p>Giám sát dây chuyền vận hành và thiết bị ngay tại thời điểm phát sinh sự kiện.</p></li>
+<li><p>Phát hiện bất thường trong dữ liệu tức thời thay vì sau khi báo cáo tháng đã phát hành.</p></li>
+<li><p>Phân tích hành vi khách hàng theo thời gian thực để can thiệp đúng lúc.</p></li>
+<li><p>Cung cấp dữ liệu tức thời cho AI vận hành (operational AI) — nhóm ứng dụng AI đòi hỏi độ trễ thấp nhất.</p></li>
+</ul>
+<h3 id="muc-2-4-mdm-tao-golden-record-nen-mong-cho-moi-con-so">2.4. MDM tạo Golden Record — nền móng cho mọi con số</h3>
+<p>Master Data Management là năng lực mà đa số doanh nghiệp thiếu nhất, và cũng là nguyên nhân gốc khiến nhiều dự án BI và AI cho ra kết quả mâu thuẫn nhau. Data Ocean tạo Golden Record — bản ghi chuẩn, duy nhất và chính xác nhất cho từng thực thể quan trọng: khách hàng, nhà cung cấp, nhân sự, tài sản, sản phẩm.</p>
+<p>Cơ chế bao gồm so khớp và hợp nhất bản ghi từ nhiều nguồn, loại bỏ trùng lặp, quy tắc ưu tiên khi các nguồn mâu thuẫn, và quản lý phiên bản để mọi thay đổi đều truy vết được.</p>
+<aside class="callout"><p class="callout-title">Vì sao Golden Record quyết định thành bại của AI</p>
+<p>Khi cùng một khách hàng tồn tại dưới bốn bản ghi khác nhau ở bốn hệ thống, mô hình AI sẽ học từ bốn khách hàng ảo thay vì một khách hàng thật. Không có bước hợp nhất này, mọi nỗ lực nâng cao độ chính xác của mô hình đều vô nghĩa.</p></aside>
+<h3 id="muc-2-5-chi-phi-co-dinh-theo-pham-vi">2.5. Chi phí cố định theo phạm vi</h3>
+<p>Chi phí Data Ocean xác định theo phạm vi bài toán, tức số domain dữ liệu cần kết nối và quản trị, không theo số node, dung lượng hay lượng truy vấn. Dữ liệu tăng trưởng không làm tăng phí. Bên cạnh đó, chi phí sở hữu (TCO) được tối ưu từ bốn nguồn:</p>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>Nguồn tiết kiệm</strong></th>
+<th><strong>Cơ chế</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Chi phí license</strong></td>
+<td>Nền tảng dựa trên công nghệ mã nguồn mở, không có phí license theo dung lượng dữ liệu hay theo số người dùng.</td>
+</tr>
+<tr>
+<td><strong>Chi phí hạ tầng</strong></td>
+<td>Kiến trúc scale-out cho phép bắt đầu nhỏ và mở rộng theo nhu cầu thực tế, thay vì mua trước năng lực cho ba năm tới.</td>
+</tr>
+<tr>
+<td><strong>Chi phí vận hành</strong></td>
+<td>Pipeline tự động hoá và giám sát tập trung giảm khối lượng xử lý thủ công và thời gian khắc phục sự cố.</td>
+</tr>
+<tr>
+<td><strong>Chi phí tích hợp</strong></td>
+<td>API mở theo chuẩn REST, GraphQL, OpenAPI giúp mỗi lần kết nối hệ thống mới không phải phát triển lại từ đầu.</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Mức tiết kiệm cụ thể phụ thuộc vào quy mô dữ liệu, số hệ thống nguồn và mô hình triển khai của từng doanh nghiệp. Data Ocean cung cấp bản phân tích TCO chi tiết cho từng khách hàng trong giai đoạn Đánh giá hiện trạng.</em></p>
+<h2 id="muc-3-lakehouse-kien-truc-du-lieu-cho-ky-nguyen-ai">3. Lakehouse — kiến trúc dữ liệu cho kỷ nguyên AI</h2>
+<p>Trong hơn ba thập kỷ, kiến trúc dữ liệu doanh nghiệp đã trải qua bốn thế hệ. Mỗi thế hệ ra đời để giải quyết giới hạn của thế hệ trước, và mỗi thế hệ phản ánh nhu cầu công nghệ của thời kỳ đó. Hiểu được mạch tiến hoá này giúp doanh nghiệp tránh đầu tư vào một kiến trúc đã hết dư địa phát triển.</p>
+<h3 id="muc-3-1-bon-the-he-kien-truc-du-lieu">3.1. Bốn thế hệ kiến trúc dữ liệu</h3>
+<div class="table-wrap cols-4"><table>
+<thead>
+<tr>
+<th><strong>Thế hệ</strong></th>
+<th><strong>Đại diện</strong></th>
+<th><strong>Giải quyết được</strong></th>
+<th><strong>Giới hạn</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><strong>OLTP</strong></p>
+<p><strong>(1980s–)</strong></p></td>
+<td>Oracle DB, SQL Server, IBM DB2</td>
+<td>Xử lý giao dịch nhanh, chính xác, đảm bảo toàn vẹn dữ liệu nghiệp vụ</td>
+<td>Không thiết kế cho phân tích quy mô lớn hay dữ liệu lịch sử</td>
+</tr>
+<tr>
+<td><p><strong>Data Warehouse</strong></p>
+<p><strong>(1990s–)</strong></p></td>
+<td>Teradata, Exadata, SAP BW</td>
+<td>Dashboard, báo cáo điều hành, phân tích đa chiều trên dữ liệu quan hệ</td>
+<td>Chỉ dữ liệu có cấu trúc, chi phí license cao, mở rộng khó, chỉ xử lý theo lô</td>
+</tr>
+<tr>
+<td><p><strong>Data Lake</strong></p>
+<p><strong>(2010s–)</strong></p></td>
+<td>Hadoop HDFS, Amazon S3, Azure Data Lake</td>
+<td>Lưu trữ gần như vô hạn với chi phí thấp, mọi định dạng dữ liệu</td>
+<td>Không có ACID, không kiểm soát phiên bản, thiếu quản trị — dễ thành "data swamp"</td>
+</tr>
+<tr>
+<td><p><strong>Lakehouse</strong></p>
+<p><strong>(2020s–)</strong></p></td>
+<td>Iceberg / Delta / Hudi trên object storage</td>
+<td>Linh hoạt của Data Lake cộng độ tin cậy và quản trị của Data Warehouse, tối ưu cho AI</td>
+<td>Yêu cầu năng lực kỹ thuật và quản trị cao hơn khi vận hành</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="muc-3-2-lakehouse-la-gi">3.2. Lakehouse là gì</h3>
+<p>Lakehouse không phải một sản phẩm cụ thể, cũng không đơn thuần là một phiên bản mới của Data Lake hay Data Warehouse. Đây là một kiến trúc dữ liệu sử dụng object storage làm lớp lưu trữ trung tâm, kết hợp với một định dạng bảng mở cung cấp các đảm bảo vốn chỉ có ở cơ sở dữ liệu truyền thống.</p>
+<p>Trong kiến trúc này, object storage trở thành single source of truth cho toàn bộ dữ liệu doanh nghiệp. Mọi workload — BI, AI, ETL/ELT, streaming analytics, machine learning — đều đọc từ cùng một bản dữ liệu, thay vì mỗi nhóm tự sao chép ra một bản riêng rồi dần dần lệch nhau.</p>
+<p>Một đặc điểm quan trọng khác là compute và storage được tách biệt hoàn toàn. Thay vì phải mở rộng đồng thời cả hai như hệ thống truyền thống, doanh nghiệp mở rộng độc lập từng phần theo đúng nhu cầu — đây là nguồn tiết kiệm chi phí lớn nhất của kiến trúc hiện đại.</p>
+<h3 id="muc-3-3-open-table-format-trai-tim-cua-lakehouse">3.3. Open Table Format — trái tim của lakehouse</h3>
+<p>Yếu tố tạo nên bước ngoặt lakehouse chính là Open Table Format. Các chuẩn như Apache Iceberg, Delta Lake và Apache Hudi đã biến object storage từ nơi lưu file đơn thuần thành một lớp dữ liệu có kỷ luật.</p>
+<p>Trước khi có các chuẩn này, object storage không hỗ trợ giao dịch ACID, không rollback được, không có schema evolution và không có time travel. Đó là lý do Data Lake thế hệ đầu khó đạt độ tin cậy mà doanh nghiệp cần cho báo cáo tài chính hay báo cáo tuân thủ.</p>
+<aside class="callout"><p class="callout-title">Iceberg là "Git cho dữ liệu".</p>
+<p>Doanh nghiệp có thể quay lại trạng thái dữ liệu tại bất kỳ thời điểm nào trong quá khứ, xem toàn bộ lịch sử thay đổi của một bảng, tái lập chính xác kết quả của một báo cáo đã phát hành từ sáu tháng trước, và kiểm soát lineage ở quy mô doanh nghiệp. Đây là những khả năng mà trước đây chỉ có trong quy trình phát triển phần mềm.</p></aside>
+<h3 id="muc-3-4-lakehouse-va-kien-truc-ai-native">3.4. Lakehouse và kiến trúc AI-native</h3>
+<p>AI hiện đại không còn chỉ làm việc với bảng dữ liệu quan hệ. Các mô hình ngày nay cần log, tài liệu, hình ảnh, video, embedding, luồng dữ liệu cảm biến và dữ liệu vector. Data Warehouse truyền thống không được thiết kế cho những loại dữ liệu này.</p>
+<p>Lakehouse phù hợp tự nhiên với AI vì lưu trữ đồng thời dữ liệu có cấu trúc, bán cấu trúc và phi cấu trúc trên cùng một nền tảng, giúp doanh nghiệp xây dựng một unified AI data foundation thay vì nhiều kho dữ liệu rời rạc cho từng loại workload.</p>
+<p>Ngoài khả năng lưu trữ đa dạng, lakehouse còn hỗ trợ lineage, reproducibility và quản trị metadata ở quy mô lớn — những yếu tố ngày càng quan trọng khi các quy định về AI governance được siết chặt.</p>
+<p>Một chỉ dấu đáng chú ý: hầu hết nền tảng AI hiện đại đều đang được xây trên kiến trúc lakehouse. Microsoft Fabric dùng OneLake với Delta/Parquet. Databricks phát triển Delta Lake. Snowflake, Google BigQuery và AWS đều đã bổ sung hỗ trợ Iceberg. Lakehouse không còn là xu hướng thử nghiệm — nó đã trở thành chuẩn kiến trúc mặc định của kỷ nguyên AI. Tầng AI &amp; GenAI của Data Ocean (chương 4) được xây trực tiếp trên nền lakehouse này.</p>
+<h3 id="muc-3-5-lakehouse-va-doanh-nghiep-thoi-gian-thuc">3.5. Lakehouse và doanh nghiệp thời gian thực</h3>
+<p>Doanh nghiệp hiện đại không còn chấp nhận ETL chạy qua đêm hay dashboard cập nhật chậm vài giờ. Logistics, dầu khí, sản xuất, tài chính và thương mại điện tử đều cần phân tích ngay tại thời điểm sự kiện xảy ra.</p>
+<p>Lakehouse hiện đại kết hợp Kafka, Spark Streaming, Apache Flink và Iceberg để xây dựng kiến trúc phân tích thời gian thực. Dữ liệu được thu thập, biến đổi, truy vấn và đưa vào pipeline AI gần như tức thời — trong khi vẫn giữ nguyên các đảm bảo về giao dịch và quản trị của lớp bảng.</p>
+<h2 id="muc-4-kien-truc-data-ocean-platform">4. Kiến trúc Data Ocean Platform</h2>
+<p>Data Ocean được thiết kế theo bốn nguyên tắc: modular (các lớp độc lập, thay thế được), hybrid (kết hợp on-premise và cloud), scalable (mở rộng theo node) và secure (kiểm soát truy cập, mã hoá và kiểm toán đầy đủ). Toàn bộ nền tảng gồm chín lớp chức năng, mỗi lớp có ranh giới trách nhiệm rõ ràng và có thể nâng cấp độc lập.</p>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>Lớp</strong></th>
+<th><strong>Vai trò</strong></th>
+<th><strong>Thành phần chính</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Data Sources</strong></td>
+<td>Toàn bộ hệ thống phát sinh dữ liệu trong doanh nghiệp — đa dạng về cấu trúc, định dạng và tốc độ</td>
+<td>ERP, CRM, HRM, e-Office, SCADA/DCS, IoT/OT, CSDL giao dịch, API nội bộ và đối tác, file dữ liệu, tài liệu số hoá (R2S, ECM)</td>
+</tr>
+<tr>
+<td><strong>2. Ingestion &amp; Integration</strong></td>
+<td>Thu thập tự động từ hệ thống nguồn vào nền tảng trung tâm, chuẩn hoá đầu vào và giảm phụ thuộc giữa các hệ thống</td>
+<td>Ingestion theo lô, ingestion thời gian thực, trục tích hợp dịch vụ (ESB), CDC, connector</td>
+</tr>
+<tr>
+<td><strong>3. Orchestration</strong></td>
+<td>Điều phối toàn bộ luồng xử lý theo workflow chuẩn, có kiểm soát và khôi phục được khi lỗi</td>
+<td>Lập lịch pipeline, quản lý phụ thuộc, retry và xử lý lỗi, giám sát job, theo dõi SLA</td>
+</tr>
+<tr>
+<td><strong>4. Lakehouse</strong></td>
+<td>Lớp lưu trữ và xử lý lõi, kết hợp linh hoạt của Data Lake với tính nhất quán của Data Warehouse</td>
+<td>Object storage tương thích S3, Apache Iceberg (ACID, schema evolution, time travel) với catalog Lakekeeper, kiến trúc Medallion (Raw → Staging → Golden), Spark, Trino, dbt</td>
+</tr>
+<tr>
+<td><strong>5. Data Governance</strong></td>
+<td>Đảm bảo dữ liệu đáng tin cậy, tuân thủ quy định và kiểm toán được</td>
+<td>Quản lý metadata, lineage, kiểm soát chất lượng, RBAC/ABAC, audit log</td>
+</tr>
+<tr>
+<td><strong>6. Master Data Management</strong></td>
+<td>Tạo và duy trì bản ghi chuẩn duy nhất cho từng thực thể trọng yếu</td>
+<td>Golden Record, so khớp và hợp nhất, loại trùng, quy tắc ưu tiên nguồn, quản lý phiên bản</td>
+</tr>
+<tr>
+<td><strong>7. AI &amp; GenAI</strong></td>
+<td>Lớp trí tuệ nhân tạo khai thác trực tiếp dữ liệu đã được quản trị trên lakehouse — cả có cấu trúc lẫn phi cấu trúc — để trả lời câu hỏi, tìm kiếm theo ngữ nghĩa và tự động hoá tác vụ</td>
+<td>RAG pipeline, vector database (embedding), LLM inference với mô hình mở (Llama, Qwen, Mistral), AI Agent theo chuẩn MCP, semantic search</td>
+</tr>
+<tr>
+<td><strong>8. Analytics &amp; Applications</strong></td>
+<td>Chuyển dữ liệu thành tri thức phục vụ ra quyết định — qua báo cáo, hỏi đáp bằng ngôn ngữ tự nhiên, API và môi trường khoa học dữ liệu</td>
+<td>Dashboard quản trị, phân tích thống kê và dự báo, AI Chatbot &amp; Copilot (ChatToData, ChatToDoc), Data API và ứng dụng dữ liệu, JupyterHub cho data science và machine learning</td>
+</tr>
+<tr>
+<td><strong>9. Security &amp; Observability</strong></td>
+<td>Bảo vệ nền tảng và giám sát sức khoẻ vận hành</td>
+<td>IAM và SSO, uỷ quyền truy cập, mã hoá truyền thông, log, metric, trace, SIEM</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="arch" id="hinh-1">
+<div class="arch-top">
+<p class="arch-title"><b>Data Ocean Platform</b><span>Kiến trúc nền tảng dữ liệu hiện đại: lakehouse và AI</span></p>
+<ul class="arch-legend"><li><i class="k-ai">AI</i>Thành phần AI</li><li><i class="k-cmp">CMP</i>Lớp gắn kết</li><li><i class="k-com">TM</i>Sản phẩm thương mại của Data Ocean</li></ul>
+</div>
+<div class="arch-grid">
+<div class="arch-side">
+<p class="arch-h"><b>Bảo mật và định danh</b><span>Security &amp; IAM</span></p>
+<ul>
+<li><b>Keycloak SSO</b><span>OAuth2, OpenID Connect</span></li>
+<li><b>LDAP Federation</b><span>Định danh tập trung</span></li>
+<li><b>RBAC / ABAC</b><span>Phân quyền chi tiết</span></li>
+<li><b>Open Policy Agent</b><span>Policy-as-Code (OPA)</span></li>
+<li><b>Audit Log</b><span>Nhật ký, truy vết</span></li>
+</ul>
+</div>
+<div class="arch-core">
+<div class="arch-row">
+<p class="arch-h"><b>Khai thác</b><span>và ứng dụng</span></p>
+<ul>
+<li><b>BI &amp; Dashboard</b><span>Báo cáo, phân tích</span></li>
+<li class="is-ai"><b>AI Chatbot &amp; Copilot</b><span>ChatToData, ChatToDoc</span><i class="k-com">TM</i></li>
+<li><b>Data API / Apps</b><span>Cổng API, ứng dụng</span></li>
+<li><b>JupyterHub</b><span>Data science, ML</span></li>
+</ul>
+</div>
+<div class="arch-row is-ai">
+<p class="arch-h"><b>AI &amp; GenAI</b><span>Trí tuệ nhân tạo</span><i class="k-ai">AI</i></p>
+<ul>
+<li><b>RAG Pipeline</b><span>Retrieval-Augmented</span></li>
+<li><b>Vector Database</b><span>Embeddings</span></li>
+<li><b>LLM Inference</b><span>Llama, Qwen, Mistral</span></li>
+<li><b>AI Agent, MCP</b><span>Tự động hoá tác vụ</span></li>
+<li><b>Semantic Search</b><span>Tìm kiếm ngữ nghĩa</span></li>
+</ul>
+</div>
+<div class="arch-row is-mdm">
+<p class="arch-h"><b>Dữ liệu chủ</b><span>Master Data Management</span><i class="k-com">TM</i></p>
+<ul>
+<li><b>Golden Record</b><span>Bản ghi chuẩn duy nhất</span></li>
+<li><b>So khớp, hợp nhất</b><span>Loại trùng</span></li>
+<li><b>Ưu tiên nguồn</b><span>Khi các nguồn mâu thuẫn</span></li>
+<li><b>Quản lý phiên bản</b><span>Truy vết thay đổi</span></li>
+</ul>
+</div>
+<div class="arch-row is-store">
+<p class="arch-h"><b>Lưu trữ</b><span>Lakehouse</span></p>
+<ul>
+<li><b>Apache Iceberg + Lakekeeper</b><span>Table format, ACID, time travel, catalog</span></li>
+<li><b>Object Storage</b><span>Tương thích S3, phân tán, petabyte</span></li>
+<li><b>Medallion</b><span>Raw → Staging → Golden</span></li>
+</ul>
+</div>
+<div class="arch-row">
+<p class="arch-h"><b>Tích hợp</b><span>và thu thập</span></p>
+<ul>
+<li><b>Airbyte</b><span>Batch, ELT</span></li>
+<li><b>Kafka + Debezium</b><span>CDC, luồng sự kiện</span></li>
+<li><b>Apache Flink</b><span>Xử lý thời gian thực</span></li>
+<li><b>API Gateway</b><span>Quản lý API, bảo mật</span></li>
+<li><b>ESB</b><span>Trục tích hợp dịch vụ</span></li>
+</ul>
+</div>
+<div class="arch-row is-src">
+<p class="arch-h"><b>Nguồn</b><span>dữ liệu</span></p>
+<ul>
+<li><b>ERP</b></li><li><b>CRM</b></li><li><b>HRM</b></li><li><b>e-Office</b></li><li><b>SCADA / DCS</b></li><li><b>IoT / OT</b></li><li><b>Files</b></li><li><b>External API</b></li><li><b>R2S, ECM</b><span>Số hoá tài liệu</span></li>
+</ul>
+</div>
+</div>
+<div class="arch-side">
+<p class="arch-h"><b>Quản trị và vận hành</b><span>Governance &amp; Operations</span></p>
+<ul>
+<li><b>OpenMetadata</b><span>Catalog, lineage, business glossary</span></li>
+<li><b>Data Quality</b><span>Profiling, rules</span></li>
+<li><b>Apache Airflow</b><span>Orchestration</span></li>
+<li><b>GitOps, CI/CD</b><span>Triển khai tự động</span></li>
+<li><b>Monitoring</b><span>Observability</span></li>
+</ul>
+</div>
+</div>
+<div class="arch-band is-cmp">
+<p class="arch-h"><b>CMP</b><span>Case Management Platform: lớp gắn kết workflow và content cho tác nghiệp quản trị dữ liệu</span><i class="k-com">TM</i></p>
+<ul>
+<li><b>Workflow Engine</b><span>Quy trình tác nghiệp, BPM</span></li>
+<li><b>Content Management</b><span>Quản trị tài liệu, phiên bản</span></li>
+<li><b>Task &amp; SLA</b><span>Phân công, giám sát SLA</span></li>
+<li><b>Case Management</b><span>Vụ việc, hồ sơ nghiệp vụ</span></li>
+</ul>
+</div>
+<div class="arch-band is-infra">
+<p class="arch-h"><b>Hạ tầng triển khai và xử lý</b><span>Compute engine truy vấn và xử lý trực tiếp trên lakehouse</span></p>
+<ul>
+<li><b>Trino</b><span>Distributed federated SQL</span></li>
+<li><b>Apache Spark</b><span>ETL/ELT, xử lý quy mô lớn, ML</span></li>
+<li><b>dbt</b><span>Transformation, Medallion</span></li>
+</ul>
+<p class="arch-chips"><span>Kubernetes-native</span><span>On-premise / Hybrid Cloud</span><span>High Availability</span><span>Scale-out</span><span>Hạ tầng dữ liệu mã nguồn mở</span></p>
+</div>
+<figcaption>Hình 1. Kiến trúc thành phần Data Ocean Platform. Tầng AI &amp; GenAI nằm giữa lớp lưu trữ và lớp khai thác; Bảo mật và định danh cùng Quản trị và vận hành bao trùm mọi tầng; CMP là lớp gắn kết workflow và content cho tác nghiệp quản trị dữ liệu. MDM, CMP và ChatToData là sản phẩm thương mại của Data Ocean; các thành phần hạ tầng dữ liệu là mã nguồn mở.</figcaption>
+</figure>
+<h3 id="tang-ai-genai-tri-tue-nhan-tao-tren-du-lieu-da-quan-tri">Tầng AI &amp; GenAI — trí tuệ nhân tạo trên dữ liệu đã quản trị</h3>
+<p>Tầng AI &amp; GenAI nằm giữa lakehouse và lớp khai thác (Hình 1). Vị trí này thể hiện một nguyên tắc thiết kế: AI không phải một hệ thống riêng cần sao chép dữ liệu sang, mà là một tầng khai thác trực tiếp dữ liệu đã được hợp nhất, làm sạch và phân quyền trên nền tảng. Mọi câu trả lời của chatbot, mọi kết quả tìm kiếm và mọi tác vụ do AI agent thực hiện đều dựa trên cùng một nguồn dữ liệu mà báo cáo BI đang dùng — và chịu cùng một chính sách truy cập.</p>
+<p>Tầng này gồm năm thành phần, toàn bộ trên công nghệ mở và triển khai được on-premise.</p>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>Thành phần</strong></th>
+<th><strong>Vai trò và giá trị</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><strong>RAG Pipeline</strong></p>
+<p>Retrieval-Augmented Generation</p></td>
+<td>Truy xuất đúng dữ liệu và tài liệu liên quan từ lakehouse trước khi mô hình ngôn ngữ sinh câu trả lời. Nhờ đó câu trả lời bám vào dữ liệu thật của doanh nghiệp và có trích dẫn nguồn, thay vì dựa vào "trí nhớ" chung của mô hình.</td>
+</tr>
+<tr>
+<td><p><strong>Vector Database</strong></p>
+<p>Embeddings</p></td>
+<td>Lưu biểu diễn vector (embedding) của tài liệu, bản ghi và hình ảnh để tìm kiếm theo ý nghĩa thay vì theo từ khoá. Dữ liệu phi cấu trúc — hợp đồng, quy trình, báo cáo, email — trở thành tài sản truy vấn được.</td>
+</tr>
+<tr>
+<td><p><strong>LLM Inference</strong></p>
+<p>Llama · Qwen · Mistral</p></td>
+<td>Chạy các mô hình ngôn ngữ lớn mã nguồn mở ngay trong hạ tầng của doanh nghiệp. Dữ liệu nhạy cảm không phải gửi ra dịch vụ AI bên ngoài; có thể thay mô hình khi có phiên bản tốt hơn mà không thay đổi kiến trúc.</td>
+</tr>
+<tr>
+<td><p><strong>AI Agent · MCP</strong></p>
+<p>Model Context Protocol</p></td>
+<td>Cho phép AI thực hiện tác vụ nhiều bước — tra cứu, tổng hợp, lập báo cáo, khởi tạo yêu cầu xử lý — qua giao thức mở MCP để kết nối an toàn với dữ liệu và công cụ của nền tảng, trong đúng phạm vi quyền được cấp.</td>
+</tr>
+<tr>
+<td><p><strong>Semantic Search</strong></p>
+<p>Tìm kiếm ngữ nghĩa</p></td>
+<td>Tìm kiếm theo ngữ nghĩa trên toàn bộ dữ liệu và tài liệu đã được quản trị: người dùng hỏi bằng ngôn ngữ tự nhiên, hệ thống hiểu ý định và trả về kết quả liên quan kể cả khi không trùng từ khoá.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Với người dùng nghiệp vụ, tầng AI &amp; GenAI hiện diện qua <strong>AI Chatbot &amp; Copilot</strong> ở lớp khai thác: <strong>ChatToData</strong> — hỏi đáp trực tiếp trên dữ liệu có cấu trúc (doanh thu, tồn kho, sản lượng) bằng ngôn ngữ tự nhiên, không cần viết truy vấn; và <strong>ChatToDoc</strong> — hỏi đáp trên kho tài liệu số hoá, hợp đồng, quy trình và quy định nội bộ. Cả hai đều dựa trên RAG và semantic search, nên mỗi câu trả lời đi kèm nguồn dữ liệu hoặc tài liệu gốc để người dùng kiểm chứng.</p>
+<aside class="callout"><p class="callout-title">AI chỉ đáng tin khi chạy trên dữ liệu đã quản trị</p>
+<p>Ba cơ chế của nền tảng áp dụng nguyên vẹn cho tầng AI. <strong>Phân quyền RBAC/ABAC theo OPA:</strong> chatbot chỉ trả lời trong phạm vi dữ liệu người hỏi được phép xem. <strong>Lineage và trích dẫn nguồn:</strong> mỗi câu trả lời truy vết được về bảng dữ liệu hoặc tài liệu gốc. <strong>Audit log:</strong> mọi câu hỏi, câu trả lời và tác vụ của AI agent đều được ghi vết — điều kiện để đáp ứng Luật Bảo vệ dữ liệu cá nhân và các yêu cầu về AI governance đang hình thành.</p>
+<p>Kết hợp với mô hình mở chạy on-premise, doanh nghiệp triển khai GenAI mà dữ liệu không rời khỏi phạm vi kiểm soát của mình — và không bị khoá vào một nhà cung cấp mô hình.</p></aside>
+<h3 id="bon-dac-tinh-kien-truc">Bốn đặc tính kiến trúc</h3>
+<ul>
+<li><p><strong>Modular.</strong> Mỗi lớp là một ranh giới thay thế được. Doanh nghiệp có thể đổi công cụ ở một lớp mà không phải xây lại toàn bộ nền tảng.</p></li>
+<li><p><strong>Hybrid.</strong> On-premise và cloud vận hành như một hệ thống thống nhất, với chính sách dữ liệu chung áp dụng cho cả hai vùng.</p></li>
+<li><p><strong>Scalable.</strong> Mở rộng theo chiều ngang bằng cách thêm node compute hoặc storage, độc lập với nhau.</p></li>
+<li><p><strong>Secure.</strong> Kiểm soát truy cập chi tiết, mã hoá khi lưu trữ và truyền tải, ghi vết đầy đủ mọi thao tác trên dữ liệu.</p></li>
+</ul>
+<h2 id="muc-5-hybrid-ready-loi-the-chien-luoc">5. Hybrid-ready — lợi thế chiến lược</h2>
+<p>Doanh nghiệp Việt Nam đứng trước một mâu thuẫn tưởng chừng không giải được: dữ liệu nhạy cảm bắt buộc phải nằm trong nước theo quy định pháp luật, nhưng năng lực tính toán và các mô hình AI mạnh nhất lại nằm trên đám mây quốc tế. Kiến trúc hybrid của Data Ocean được thiết kế để hoá giải chính mâu thuẫn này.</p>
+<h3 id="muc-5-1-ket-hop-on-premise-va-cloud">5.1. Kết hợp on-premise và cloud</h3>
+<p>Ở mô hình hybrid, doanh nghiệp giữ dữ liệu nhạy cảm và các workload trọng yếu tại hệ thống nội bộ, đồng thời dùng cloud cho phân tích dữ liệu lớn, huấn luyện mô hình AI/ML, dashboard nâng cao và lưu trữ dài hạn chi phí thấp. Data Ocean hỗ trợ cả ba nhà cung cấp cloud lớn.</p>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>Nền tảng cloud</strong></th>
+<th><strong>Điểm mạnh khi kết hợp với Data Ocean</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Microsoft Fabric + OneLake</strong></td>
+<td>Tích hợp tự nhiên với hệ sinh thái Microsoft 365, Entra ID và Power BI. OneLake cung cấp lớp lake thống nhất; Fabric hỗ trợ pipeline, AI và BI theo kiến trúc all-in-one.</td>
+</tr>
+<tr>
+<td><strong>Google Cloud Platform</strong></td>
+<td>BigQuery cho phân tích tốc độ cao trên khối lượng lớn; Vertex AI cho AI/ML và mô hình ngôn ngữ lớn; hạ tầng autoscale tối ưu chi phí.</td>
+</tr>
+<tr>
+<td><strong>Amazon Web Services</strong></td>
+<td>S3 là tiêu chuẩn thực tế của object storage; Glue, EMR và Athena hỗ trợ pipeline và lakehouse; SageMaker cho AI/ML chuyên sâu.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Vì kết nối đi qua Data Ocean, doanh nghiệp không phụ thuộc vào một cloud duy nhất và có thể chọn nền tảng phù hợp nhất cho từng loại nghiệp vụ — hoặc chuyển đổi khi điều kiện thương mại thay đổi.</p>
+<h3 id="muc-5-2-can-cu-phap-ly">5.2. Căn cứ pháp lý</h3>
+<p>Giai đoạn 2023–2025 chứng kiến Việt Nam hoàn thiện gần như toàn bộ khung pháp lý về dữ liệu — từ luật khung, luật chuyên ngành đến nghị định hướng dẫn và các quyết định về kiến trúc, quản trị dữ liệu quốc gia. Đây là thay đổi lớn nhất về môi trường pháp lý dữ liệu kể từ trước tới nay, và nó biến nhiều yêu cầu vốn được coi là "nên có" thành nghĩa vụ bắt buộc. Kiến trúc và năng lực của Data Ocean được thiết kế bám sát khung văn bản dưới đây.</p>
+<h4 id="a-luat">a) Luật</h4>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>Văn bản</strong></th>
+<th><strong>Phạm vi điều chỉnh</strong></th>
+<th><strong>Yêu cầu đặt ra với nền tảng dữ liệu</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><strong>Luật Dữ liệu</strong></p>
+<p><strong>số 60/2024/QH15</strong></p>
+<p><strong>(30/11/2024)</strong></p></td>
+<td>Luật khung về xây dựng, phát triển, xử lý, quản trị, khai thác và bảo vệ dữ liệu; nền tảng cho cơ sở dữ liệu tổng hợp quốc gia và hoạt động chia sẻ dữ liệu</td>
+<td>Quản trị dữ liệu theo vòng đời; phân loại và đăng ký dữ liệu; khả năng kết nối, chia sẻ và khai thác dữ liệu theo chuẩn thống nhất</td>
+</tr>
+<tr>
+<td><p><strong>Luật Chuyển đổi số</strong></p>
+<p><strong>số 148/2025/QH15</strong></p>
+<p><strong>(11/12/2025)</strong></p></td>
+<td>Khung pháp lý cho hoạt động chuyển đổi số của cơ quan nhà nước, tổ chức và doanh nghiệp</td>
+<td>Hạ tầng dữ liệu dùng chung; chuẩn hoá dữ liệu và quy trình số; khả năng liên thông giữa các hệ thống</td>
+</tr>
+<tr>
+<td><p><strong>Luật Bảo vệ dữ liệu cá nhân</strong></p>
+<p><strong>số 91/2025/QH15</strong></p>
+<p><strong>(26/6/2025)</strong></p></td>
+<td>Bảo vệ dữ liệu cá nhân, quyền của chủ thể dữ liệu, nghĩa vụ của bên kiểm soát và bên xử lý dữ liệu</td>
+<td>Ghi nhật ký truy cập dữ liệu cá nhân; phát hiện và báo cáo xâm phạm; hỗ trợ thực hiện quyền của chủ thể dữ liệu; đánh giá tác động xử lý dữ liệu</td>
+</tr>
+<tr>
+<td><p><strong>Luật An ninh mạng</strong></p>
+<p><strong>số 116/2025/QH15</strong></p>
+<p><strong>(10/12/2025)</strong></p></td>
+<td>Bảo vệ an ninh mạng, an toàn hệ thống thông tin và dữ liệu trên không gian mạng</td>
+<td>Phân loại dữ liệu theo cấp độ; kiểm soát truy cập; mã hoá; giám sát và ứng phó sự cố; yêu cầu lưu trữ dữ liệu tại Việt Nam đối với dữ liệu thuộc diện điều chỉnh</td>
+</tr>
+<tr>
+<td><p><strong>Luật Giao dịch điện tử</strong></p>
+<p><strong>số 20/2023/QH15</strong></p>
+<p><strong>(22/6/2023)</strong></p></td>
+<td>Thông điệp dữ liệu, chữ ký điện tử, hợp đồng điện tử và giá trị pháp lý của dữ liệu điện tử</td>
+<td>Bảo đảm tính toàn vẹn và khả năng chứng minh của dữ liệu điện tử; lưu vết thay đổi; truy xuất nguồn gốc</td>
+</tr>
+<tr>
+<td><p><strong>Luật Lưu trữ</strong></p>
+<p><strong>số 33/2024/QH15</strong></p>
+<p><strong>(21/6/2024)</strong></p></td>
+<td>Lưu trữ tài liệu, trong đó có tài liệu lưu trữ số và cơ sở dữ liệu tài liệu lưu trữ</td>
+<td>Chính sách vòng đời và thời hạn lưu trữ; bảo đảm tính xác thực và khả năng đọc được của dữ liệu theo thời gian</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="b-nghi-dinh-va-quyet-dinh">b) Nghị định và Quyết định</h4>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>Văn bản</strong></th>
+<th><strong>Nội dung</strong></th>
+<th><strong>Ý nghĩa với nền tảng dữ liệu</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><p><strong>Nghị định 165/2025/NĐ-CP</strong></p>
+<p><strong>(30/6/2025)</strong></p></td>
+<td>Quy định chi tiết và biện pháp thi hành Luật Dữ liệu</td>
+<td>Cụ thể hoá nghĩa vụ về quản trị, kết nối và chia sẻ dữ liệu mà nền tảng phải đáp ứng ở mức kỹ thuật</td>
+</tr>
+<tr>
+<td><p><strong>Nghị định 356/2025/NĐ-CP</strong></p>
+<p><strong>(31/12/2025)</strong></p></td>
+<td>Quy định chi tiết và biện pháp thi hành Luật Bảo vệ dữ liệu cá nhân</td>
+<td>Xác định các biện pháp bảo vệ, hồ sơ và quy trình mà hệ thống xử lý dữ liệu cá nhân bắt buộc phải có</td>
+</tr>
+<tr>
+<td><p><strong>Quyết định 20/2025/QĐ-TTg</strong></p>
+<p><strong>(01/7/2025)</strong></p></td>
+<td>Ban hành danh mục dữ liệu quan trọng, dữ liệu cốt lõi</td>
+<td>Là căn cứ để phân loại dữ liệu và quyết định dữ liệu nào bắt buộc ở lại on-premise hoặc hạ tầng trong nước</td>
+</tr>
+<tr>
+<td><p><strong>Quyết định 2439/QĐ-TTg</strong></p>
+<p><strong>(04/11/2025)</strong></p></td>
+<td>Ban hành Khung kiến trúc dữ liệu quốc gia, Khung quản trị và quản lý dữ liệu quốc gia, Từ điển dữ liệu dùng chung (phiên bản 1.0)</td>
+<td>Chuẩn tham chiếu về kiến trúc, mô hình quản trị và ngữ nghĩa dữ liệu mà kiến trúc doanh nghiệp nên bám theo để bảo đảm khả năng liên thông</td>
+</tr>
+<tr>
+<td><p><strong>Quyết định 142/QĐ-TTg</strong></p>
+<p><strong>(02/02/2024)</strong></p></td>
+<td>Phê duyệt Chiến lược dữ liệu quốc gia đến năm 2030</td>
+<td>Định hướng dài hạn về phát triển và khai thác dữ liệu, làm cơ sở để doanh nghiệp hoạch định lộ trình dữ liệu 5–10 năm</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout"><p class="callout-title">Bám chuẩn kiến trúc dữ liệu quốc gia</p>
+<p>Quyết định 2439/QĐ-TTg đặt ra Khung kiến trúc dữ liệu quốc gia, Khung quản trị dữ liệu quốc gia và Từ điển dữ liệu dùng chung. Data Ocean ánh xạ lớp metadata và semantic layer của mình theo khung này, nên dữ liệu doanh nghiệp có thể liên thông với hệ thống dữ liệu quốc gia và dữ liệu ngành mà không phải chuẩn hoá lại từ đầu — một chi phí ẩn thường bị bỏ qua khi lựa chọn nền tảng.</p></aside>
+<p>Ngoài khung văn bản chung, doanh nghiệp còn chịu các yêu cầu chuyên ngành của Ngân hàng Nhà nước, Bộ Công Thương, Bộ Công an và cơ quan quản lý ngành tương ứng — chủ yếu xoay quanh khả năng chứng minh nguồn gốc dữ liệu khi thanh tra, audit trail đầy đủ và phân quyền chặt chẽ.</p>
+<h4 id="c-data-ocean-dap-ung-nhu-the-nao">c) Data Ocean đáp ứng như thế nào</h4>
+<p>Data Ocean giải quyết bài toán tuân thủ bằng ba nguyên tắc vận hành được cố định ngay trong kiến trúc:</p>
+<ol type="1">
+<li><p>Dữ liệu cá nhân, dữ liệu vận hành trọng yếu và dữ liệu thuộc danh mục dữ liệu quan trọng / dữ liệu cốt lõi theo Quyết định 20/2025/QĐ-TTg luôn nằm ở on-premise hoặc cloud trong nước.</p></li>
+<li><p>Chỉ dữ liệu đã được xử lý, tổng hợp hoặc ẩn danh mới được đưa lên cloud quốc tế.</p></li>
+<li><p>Governance, lineage và audit đảm bảo mọi luồng di chuyển dữ liệu đều minh bạch và kiểm soát được.</p></li>
+</ol>
+<h3 id="muc-5-3-mo-rong-theo-mo-hinh-scale-out">5.3. Mở rộng theo mô hình scale-out</h3>
+<p>Data Ocean dùng kiến trúc scale-out: khi nhu cầu tăng, chỉ cần thêm node để mở rộng hiệu năng và dung lượng, thay vì thay thế toàn bộ máy chủ bằng máy mạnh hơn như mô hình scale-up truyền thống. Mô hình này áp dụng được cho cả on-premise (tăng số server vật lý), cloud (autoscaling) và hybrid. Doanh nghiệp có thể bắt đầu ở quy mô nhỏ và mở rộng bất cứ lúc nào mà không gián đoạn hệ thống.</p>
+<h3 id="muc-5-4-api-mo-de-xay-dung-he-sinh-thai-du-lieu">5.4. API mở để xây dựng hệ sinh thái dữ liệu</h3>
+<p>Data Ocean cung cấp các chuẩn API hiện đại — REST, GraphQL, OpenAPI/Swagger cho mô tả, OAuth2/OpenID/Keycloak cho xác thực liên thông. Nhờ đó doanh nghiệp dễ dàng tích hợp với ERP, CRM, HRM hiện hữu, kết nối ứng dụng bên thứ ba, xây dựng dịch vụ dữ liệu cho đối tác và chia sẻ dữ liệu giữa cloud và on-premise một cách an toàn.</p>
+<p>API mở biến Data Ocean thành trục dữ liệu trung tâm — mỗi hệ thống mới kết nối vào trục này thay vì kết nối chéo với từng hệ thống khác, giúp độ phức tạp tích hợp tăng tuyến tính thay vì tăng theo cấp số nhân.</p>
+<h2 id="muc-6-data-governance-dung-du-sach-va-luon-san-sang">6. Data Governance — đúng, đủ, sạch và luôn sẵn sàng</h2>
+<p>Khi dữ liệu trở thành tài sản cốt lõi, việc kiểm soát chất lượng, ý nghĩa, nguồn gốc và quyền truy cập của nó trở nên quan trọng ngang với quản lý tài chính. Nhưng ở phần lớn doanh nghiệp, dữ liệu vẫn được tạo ra và sử dụng mà không có ai chịu trách nhiệm, không có tiêu chuẩn và không có quy trình phê duyệt.</p>
+<p>Data Governance là tập hợp các quy trình, tiêu chuẩn và công cụ nhằm đảm bảo dữ liệu đúng, đầy đủ, sạch và luôn sẵn sàng phục vụ phân tích, vận hành và AI. Điểm mấu chốt: governance chỉ vận hành được khi có nền tảng kỹ thuật bên dưới. Không có Data Platform, các quy chế quản trị dữ liệu chỉ tồn tại trên giấy. Data Ocean tích hợp sẵn năm thành phần cốt lõi.</p>
+<h3 id="muc-6-1-metadata-tap-trung-mot-ngon-ngu-du-lieu-chung">6.1. Metadata tập trung — một ngôn ngữ dữ liệu chung</h3>
+<p>Metadata là dữ liệu mô tả dữ liệu: định nghĩa, đơn vị đo, nguồn gốc, ý nghĩa nghiệp vụ và chủ sở hữu. Khi metadata được quản lý tập trung, mọi bộ phận hiểu dữ liệu theo cùng một cách.</p>
+<p>Điều này chấm dứt tình trạng "mỗi phòng ban tính một kiểu" với các khái niệm tưởng chừng hiển nhiên như "khách hàng hoạt động", "doanh thu thuần" hay "sản lượng thực tế" — nguyên nhân phổ biến nhất khiến hai báo cáo cùng chủ đề đưa ra hai con số khác nhau trong cùng một cuộc họp.</p>
+<h3 id="muc-6-2-data-quality-tu-dong-du-lieu-duoc-lam-sach-lien-tuc">6.2. Data Quality tự động — dữ liệu được làm sạch liên tục</h3>
+<p>Chất lượng dữ liệu quyết định trực tiếp chất lượng báo cáo và mô hình AI. Data Ocean tự động kiểm tra các lỗi phổ biến: dữ liệu trống hoặc thiếu cột, sai định dạng, giá trị bất thường, bản ghi trùng lặp, số liệu không khớp giữa các nguồn và vi phạm logic nghiệp vụ.</p>
+<p>Các rule được định nghĩa một lần và áp dụng tự động cho mọi lần dữ liệu chảy qua, thay vì phụ thuộc vào Excel hay quy trình kiểm tra thủ công vốn chỉ chạy khi có người nhớ ra.</p>
+<h3 id="muc-6-3-data-lineage-end-to-end-minh-bach-toan-bo-hanh-trinh">6.3. Data Lineage end-to-end — minh bạch toàn bộ hành trình dữ liệu</h3>
+<p>Lineage là khả năng truy vết đường đi của dữ liệu từ lúc phát sinh đến khi xuất hiện trong một báo cáo BI hoặc một mô hình AI. Data Ocean hiển thị trực quan: dữ liệu lấy từ hệ thống nào, qua pipeline nào, biến đổi ra sao, phụ thuộc vào bảng nào và cuối cùng được dùng ở dashboard nào.</p>
+<p>Năng lực này trở nên thiết yếu trong bốn tình huống: khi kiểm toán, khi giải trình với cơ quan quản lý, khi xác minh một lỗi dữ liệu, và khi cần đánh giá tác động trước lúc thay đổi một pipeline.</p>
+<h3 id="muc-6-4-rbac-abac-theo-opa-dung-nguoi-dung-du-lieu-dung-muc">6.4. RBAC/ABAC theo OPA — đúng người, đúng dữ liệu, đúng mục đích</h3>
+<p>Data Ocean sử dụng hai mô hình phân quyền bổ sung cho nhau. RBAC (Role-Based Access Control) phân quyền theo vai trò — kế toán, nhân sự, vận hành. ABAC (Attribute-Based Access Control) phân quyền theo thuộc tính — phòng ban, cấp độ nhạy cảm của dữ liệu, chi nhánh, cấp phê duyệt.</p>
+<p>Toàn bộ chính sách được định nghĩa bằng OPA (Open Policy Agent), một chuẩn mở đã được áp dụng rộng rãi trong ngành. Chính sách nằm ở một nơi duy nhất dưới dạng mã nguồn, được version và review như code — thay vì rải rác trong cấu hình của từng hệ thống.</p>
+<h3 id="muc-6-5-quy-trinh-phe-duyet-du-lieu-duoc-van-hanh-nhu-tai-sa">6.5. Quy trình phê duyệt — dữ liệu được vận hành như tài sản có kiểm soát</h3>
+<p>Dữ liệu không thể thay đổi tuỳ tiện. Data Ocean thiết lập workflow phê duyệt cho các thay đổi có tác động: thay đổi schema, thêm bảng mới, chỉnh sửa pipeline, thay đổi phân quyền, chia sẻ dữ liệu ra bên ngoài và cập nhật quy tắc chất lượng.</p>
+<p>Mỗi thay đổi đều ghi nhận người yêu cầu, người phê duyệt, thời gian, nội dung và lịch sử truy vết đầy đủ — cùng một chuẩn kiểm soát mà doanh nghiệp áp dụng cho tài chính và tài sản.</p>
+<aside class="callout"><p class="callout-title">Kết quả sau khi governance vận hành đầy đủ</p>
+<p>Dữ liệu của doanh nghiệp trở nên đúng (accuracy), đầy đủ (completeness), sạch (quality), minh bạch về nguồn gốc (lineage), an toàn (access control) và có người chịu trách nhiệm rõ ràng (stewardship) — sáu thuộc tính mà mọi khung quản trị dữ liệu quốc tế đều lấy làm chuẩn.</p></aside>
+<h2 id="muc-7-lo-trinh-120-ngay-nhanh-kiem-soat-duoc-rui-ro-thap">7. Lộ trình 120 ngày — nhanh, kiểm soát được, rủi ro thấp</h2>
+<p>Triển khai Data Platform thường bị coi là dự án phức tạp kéo dài nhiều năm. Data Ocean áp dụng cách tiếp cận ngược lại: chia thành năm giai đoạn ngắn, mỗi giai đoạn có đầu ra kiểm chứng được, và đưa hệ thống chạy thật với dữ liệu thật vào tay lãnh đạo càng sớm càng tốt. Tổng thời gian khoảng 17 tuần, tương đương 120 ngày.</p>
+<div class="table-wrap cols-4"><table>
+<thead>
+<tr>
+<th><strong>Giai đoạn</strong></th>
+<th><strong>Thời gian</strong></th>
+<th><strong>Nội dung chính</strong></th>
+<th><strong>Đầu ra</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Đánh giá hiện trạng</strong></td>
+<td>2 tuần</td>
+<td>Rà soát hệ thống nguồn, chất lượng và mức độ phân tán dữ liệu; xác định các điểm nghẽn; thống nhất use case ưu tiên; đánh giá yêu cầu pháp lý và bảo mật</td>
+<td>Báo cáo hiện trạng dữ liệu và roadmap tổng thể</td>
+</tr>
+<tr>
+<td><strong>2. Thiết kế kiến trúc</strong></td>
+<td>3 tuần</td>
+<td>Xây dựng Data Architecture Blueprint cho 3–5 năm: mô hình dữ liệu chủ, quy chuẩn metadata / chất lượng / lineage, policy bảo mật và phân quyền, kiến trúc hybrid</td>
+<td>Blueprint kiến trúc được ban lãnh đạo phê duyệt</td>
+</tr>
+<tr>
+<td><strong>3. POC</strong></td>
+<td>5 tuần</td>
+<td>Ingestion thật từ 2–3 hệ thống; dựng bảng Iceberg chuẩn; cấu hình metadata, quality và lineage; tạo Golden Record cho một domain; dựng dashboard BI mẫu; demo pipeline thời gian thực</td>
+<td>Hệ thống chạy thật trên dữ liệu thật, lãnh đạo trực tiếp kiểm chứng</td>
+</tr>
+<tr>
+<td><strong>4. Pilot</strong></td>
+<td>3 tuần</td>
+<td>Kết nối 5–10 hệ thống; hoàn thiện MDM cho 1–2 domain; triển khai RBAC/ABAC; thiết lập giám sát pipeline; tối ưu hiệu năng</td>
+<td>Bản chạy thử ở quy mô vừa, đã tinh chỉnh cho môi trường thật</td>
+</tr>
+<tr>
+<td><strong>5. Mở rộng toàn doanh nghiệp</strong></td>
+<td>4 tuần</td>
+<td>Kết nối toàn bộ hệ thống; hoàn thiện MDM cho các domain chính; mở rộng governance toàn tổ chức; kích hoạt tầng AI &amp; GenAI và BI ở quy mô lớn; xây dựng data marketplace và API chia sẻ dữ liệu</td>
+<td>Nền tảng dữ liệu hoàn chỉnh, sẵn sàng cho AI</td>
+</tr>
+</tbody>
+</table></div>
+<aside class="callout"><p class="callout-title">Vì sao chia giai đoạn lại giảm rủi ro</p>
+<p>Mỗi giai đoạn kết thúc bằng một quyết định đầu tư riêng. Doanh nghiệp có thể dừng hoặc điều chỉnh hướng đi sau giai đoạn 1, 2 hoặc 3 mà chi phí đã bỏ ra vẫn tạo ra giá trị sử dụng được — báo cáo hiện trạng, blueprint kiến trúc và hệ thống POC đều là tài sản độc lập. Đây là điểm khác biệt cơ bản so với mô hình dự án trọn gói, nơi giá trị chỉ xuất hiện ở cuối và rủi ro dồn toàn bộ vào một lần quyết định.</p></aside>
+<h2 id="muc-8-ket-luan-va-buoc-tiep-theo">8. Kết luận và bước tiếp theo</h2>
+<p>Data Ocean Platform được thiết kế cho một bối cảnh cụ thể: doanh nghiệp Việt Nam đang chịu áp lực pháp lý ngày càng chặt, nhu cầu ứng dụng AI tăng nhanh, yêu cầu vận hành thời gian thực trở thành mặc định, và ngân sách công nghệ luôn phải chứng minh hiệu quả.</p>
+<p>Nền tảng mang lại năm kết quả cụ thể: dữ liệu được hợp nhất về một nguồn duy nhất; quản trị dữ liệu vận hành theo chuẩn quốc tế thay vì tồn tại trên giấy; chi phí cố định theo phạm vi và được tối ưu thêm nhờ kiến trúc mở, scale-out; bảo mật cùng tuân thủ pháp lý được đảm bảo từ thiết kế; và tầng AI &amp; GenAI vận hành ngay trên nền dữ liệu đã quản trị, ở quy mô thật thay vì dừng ở thử nghiệm.</p>
+<p>Quan trọng hơn cả, đây là một khoản đầu tư có tuổi thọ. Kiến trúc lakehouse trên chuẩn mở là hướng đi mà toàn ngành đang hội tụ về, nên nền tảng xây hôm nay vẫn còn dư địa phát triển trong 5–10 năm tới thay vì phải làm lại sau ba năm.</p>
+<aside class="callout"><p class="callout-title">Bước tiếp theo</p>
+<p><strong>Buổi làm việc đánh giá hiện trạng dữ liệu (2 giờ).</strong> Data Ocean cùng đội ngũ của doanh nghiệp rà soát nhanh các hệ thống nguồn, xác định ba điểm nghẽn dữ liệu đang gây tốn kém nhất và phác thảo use case ưu tiên. Không mất phí, không ràng buộc.</p>
+<p><strong>Đầu ra:</strong> một bản đánh giá ngắn về hiện trạng dữ liệu của doanh nghiệp và đề xuất phạm vi triển khai phù hợp.</p></aside>
+<p><strong>Liên hệ</strong></p>
+<p><strong>Data Ocean — an IMIP company</strong></p>
+<p>Email: <a href="mailto:info@dataocean.vn"><span>info@dataocean.vn</span></a> · Website: <a href="https://dataocean.vn/">dataocean.vn</a></p>
+<h2 id="phu-luc-a-data-platform-va-chuan-ky-thuat-phan-mem">Phụ lục A. Data Platform và chuẩn kỹ thuật phần mềm</h2>
+<p><em>Phụ lục này dành cho đội ngũ kỹ thuật và kiến trúc sư hệ thống.</em></p>
+<p>Một lý do quan trọng nhưng thường bị bỏ qua khi đánh giá Data Platform: đây là nền tảng duy nhất cho phép Data Engineering áp dụng đầy đủ các thực tiễn tốt nhất của Software Engineering. Hạ tầng dữ liệu truyền thống — DWH, ETL thủ công, xử lý Excel, tích hợp point-to-point — không hỗ trợ những khả năng này, khiến hoạt động dữ liệu không thể mở rộng, dễ lỗi và khó kiểm soát.</p>
+<div class="table-wrap cols-3"><table>
+<thead>
+<tr>
+<th><strong>Thực tiễn</strong></th>
+<th><strong>Khi có Data Platform</strong></th>
+<th><strong>Giá trị mang lại</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>CI/CD</strong></td>
+<td>Version dữ liệu, pipeline và schema như version code; tự động triển khai pipeline mới không gián đoạn; phát hiện lỗi sớm; rollback nhanh khi có sự cố</td>
+<td>Thay đổi dữ liệu trở nên an toàn và có thể hoàn tác, thay vì mỗi lần sửa pipeline là một lần đánh cược</td>
+</tr>
+<tr>
+<td><strong>DataOps</strong></td>
+<td>Quản lý pipeline như code với quy trình review và approval; tự động test chất lượng dữ liệu; build-deploy tự động; monitoring và alerting thời gian thực; container và orchestration (Docker, Kubernetes)</td>
+<td>Rút ngắn thời gian đưa một luồng dữ liệu mới vào vận hành</td>
+</tr>
+<tr>
+<td><strong>Reproducibility</strong></td>
+<td>Versioning bảng dữ liệu bằng Iceberg; versioning pipeline; lineage đầy đủ; metadata chuẩn hoá semantic layer</td>
+<td>Tái lập chính xác kết quả của một báo cáo hay một lần huấn luyện mô hình tại bất kỳ thời điểm nào trong quá khứ</td>
+</tr>
+<tr>
+<td><strong>Infrastructure as Code</strong></td>
+<td>Khai báo toàn bộ hạ tầng bằng mã (Terraform, Ansible); tái triển khai bằng một lệnh; audit mọi thay đổi hạ tầng; rollback phiên bản hạ tầng</td>
+<td>Loại bỏ cấu hình thủ công — nguồn gốc phổ biến nhất của sự cố hạ tầng và của tình trạng môi trường lệch nhau</td>
+</tr>
+<tr>
+<td><strong>Observability</strong></td>
+<td>Log chi tiết pipeline; metric thời gian thực; tracing hành trình dữ liệu (OpenTelemetry); dashboard cảnh báo dữ liệu lỗi</td>
+<td>Phát hiện sự cố dữ liệu trước khi báo cáo sai đến tay lãnh đạo, thay vì sau</td>
+</tr>
+<tr>
+<td><strong>Change Management</strong></td>
+<td>Phê duyệt thay đổi schema và data contract; kiểm thử dữ liệu trước triển khai; QA/UAT cho pipeline; kiểm soát ai thay đổi gì, lúc nào, tác động ra sao</td>
+<td>Data Governance trở thành quy trình vận hành thực tế thay vì một tập tài liệu</td>
+</tr>
+</tbody>
+</table></div>
+<p>Data Platform không chỉ là nơi lưu dữ liệu. Nó là cơ sở hạ tầng giúp Data Engineering trở thành một ngành kỹ thuật thực thụ, thừa hưởng toàn bộ thành tựu tích luỹ của Software Engineering trong hai thập kỷ: CI/CD, Infrastructure as Code, Observability, Versioning và Reproducibility. Chỉ khi đó doanh nghiệp mới vận hành được dữ liệu một cách chính xác, minh bạch, tự động và mở rộng được.</p>
+<h2 id="phu-luc-b-thuat-ngu">Phụ lục B. Thuật ngữ</h2>
+<div class="table-wrap cols-2"><table>
+<thead>
+<tr>
+<th><strong>Thuật ngữ</strong></th>
+<th><strong>Giải thích</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ABAC</strong></td>
+<td>Attribute-Based Access Control — phân quyền theo thuộc tính (phòng ban, cấp độ nhạy cảm, chi nhánh).</td>
+</tr>
+<tr>
+<td><strong>ACID</strong></td>
+<td>Bốn đảm bảo của giao dịch dữ liệu: tính nguyên tử, nhất quán, cô lập và bền vững.</td>
+</tr>
+<tr>
+<td><strong>AI Agent</strong></td>
+<td>Tác nhân AI — phần mềm dùng mô hình ngôn ngữ lớn để tự thực hiện tác vụ nhiều bước (tra cứu, tổng hợp, khởi tạo yêu cầu) qua các công cụ được cấp quyền.</td>
+</tr>
+<tr>
+<td><strong>CDC</strong></td>
+<td>Change Data Capture — cơ chế bắt thay đổi ở hệ thống nguồn theo thời gian thực.</td>
+</tr>
+<tr>
+<td><strong>Data Lineage</strong></td>
+<td>Khả năng truy vết đường đi của dữ liệu từ nguồn phát sinh đến báo cáo hoặc mô hình cuối cùng.</td>
+</tr>
+<tr>
+<td><strong>DataOps</strong></td>
+<td>Áp dụng nguyên tắc DevOps vào vòng đời dữ liệu: tự động hoá, kiểm thử, giám sát và triển khai liên tục.</td>
+</tr>
+<tr>
+<td><strong>Embedding</strong></td>
+<td>Biểu diễn vector của văn bản, hình ảnh hay bản ghi, cho phép so sánh và tìm kiếm theo ý nghĩa thay vì theo từ khoá.</td>
+</tr>
+<tr>
+<td><strong>Golden Record</strong></td>
+<td>Bản ghi chuẩn, duy nhất và chính xác nhất về một thực thể, được hợp nhất từ nhiều nguồn.</td>
+</tr>
+<tr>
+<td><strong>IaC</strong></td>
+<td>Infrastructure as Code — quản lý hạ tầng bằng mã nguồn thay vì cấu hình thủ công.</td>
+</tr>
+<tr>
+<td><strong>Lakehouse</strong></td>
+<td>Kiến trúc kết hợp tính linh hoạt của Data Lake với độ tin cậy và quản trị của Data Warehouse.</td>
+</tr>
+<tr>
+<td><strong>LLM</strong></td>
+<td>Large Language Model — mô hình ngôn ngữ lớn. Data Ocean dùng các mô hình mã nguồn mở (Llama, Qwen, Mistral) triển khai on-premise.</td>
+</tr>
+<tr>
+<td><strong>MCP</strong></td>
+<td>Model Context Protocol — giao thức mở để AI agent kết nối an toàn với dữ liệu và công cụ của nền tảng trong phạm vi quyền được cấp.</td>
+</tr>
+<tr>
+<td><strong>MDM</strong></td>
+<td>Master Data Management — quản trị dữ liệu chủ, tạo và duy trì Golden Record.</td>
+</tr>
+<tr>
+<td><strong>Metadata</strong></td>
+<td>Dữ liệu mô tả dữ liệu: định nghĩa, đơn vị đo, nguồn gốc, ý nghĩa nghiệp vụ, chủ sở hữu.</td>
+</tr>
+<tr>
+<td><strong>Object storage</strong></td>
+<td>Lớp lưu trữ dữ liệu dạng đối tượng, chi phí thấp và mở rộng gần như không giới hạn (Amazon S3, ADLS và các hệ thống tương thích chuẩn S3).</td>
+</tr>
+<tr>
+<td><strong>Observability</strong></td>
+<td>Khả năng quan sát sâu hệ thống qua log, metric và trace để phát hiện sự cố sớm.</td>
+</tr>
+<tr>
+<td><strong>OPA</strong></td>
+<td>Open Policy Agent — chuẩn mở để định nghĩa và thực thi chính sách truy cập dưới dạng mã.</td>
+</tr>
+<tr>
+<td><strong>Open Table Format</strong></td>
+<td>Chuẩn định dạng bảng mở (Iceberg, Delta Lake, Hudi) mang ACID và versioning lên object storage.</td>
+</tr>
+<tr>
+<td><strong>RAG</strong></td>
+<td>Retrieval-Augmented Generation — truy xuất dữ liệu và tài liệu liên quan từ nền tảng trước khi mô hình sinh câu trả lời, để câu trả lời bám vào dữ liệu thật và có trích dẫn nguồn.</td>
+</tr>
+<tr>
+<td><strong>RBAC</strong></td>
+<td>Role-Based Access Control — phân quyền theo vai trò công việc.</td>
+</tr>
+<tr>
+<td><strong>Reproducibility</strong></td>
+<td>Khả năng tái lập chính xác một kết quả phân tích hoặc một lần huấn luyện mô hình.</td>
+</tr>
+<tr>
+<td><strong>Scale-out</strong></td>
+<td>Mở rộng bằng cách thêm node, đối lập với scale-up (thay bằng máy mạnh hơn).</td>
+</tr>
+<tr>
+<td><strong>Semantic Search</strong></td>
+<td>Tìm kiếm ngữ nghĩa — tìm theo ý nghĩa của câu hỏi, trả về kết quả liên quan kể cả khi không trùng từ khoá.</td>
+</tr>
+<tr>
+<td><strong>Single Source of Truth</strong></td>
+<td>Một nguồn dữ liệu chính thống duy nhất mà toàn doanh nghiệp cùng tham chiếu.</td>
+</tr>
+<tr>
+<td><strong>Time travel</strong></td>
+<td>Khả năng truy vấn dữ liệu ở trạng thái tại một thời điểm bất kỳ trong quá khứ.</td>
+</tr>
+<tr>
+<td><strong>Vector Database</strong></td>
+<td>Cơ sở dữ liệu lưu và truy vấn embedding — nền tảng kỹ thuật của semantic search và RAG.</td>
+</tr>
+</tbody>
+</table></div>
+  </article>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="../"><img src="../assets/logo-mark-160.png" alt="" width="38" height="38"><b>DATA OCEAN</b></a>
+        <p>Công ty Cổ phần Data Ocean</p>
+        <p>Mã số thuế: 0111541519</p>
+        <p>Tầng 5, Toà nhà Lucky, số 81 Trần Thái Tông, phường Cầu Giấy, TP. Hà Nội</p>
+        <p>Email: <a href="mailto:info@dataocean.vn">info@dataocean.vn</a></p>
+      </div>
+      <nav aria-label="Mục cuối trang">
+        <a href="../">Trang chủ</a>
+        <a href="../#nen-tang">Nền tảng</a>
+        <a href="../#tuan-thu">Tuân thủ</a>
+        <a href="../#lo-trinh">Lộ trình</a>
+        <a href="../#hoi-dap">Hỏi đáp</a>
+        <a href="../#lien-he">Liên hệ</a>
+      </nav>
+    </div>
+    <p class="copy">© <span id="year">2026</span> Data Ocean. Tên các sản phẩm mã nguồn mở và nền tảng cloud thuộc về chủ sở hữu tương ứng. Nội dung trang không phải ý kiến pháp lý.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  document.getElementById('year').textContent = new Date().getFullYear();
+  var toc = document.querySelector('.wp-toc details');
+  if(toc && window.matchMedia('(max-width:1020px)').matches) toc.open = false;
+  if(toc) toc.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.matchMedia('(max-width:1020px)').matches) toc.open = false;
+  });
+})();
+</script>
+</body>
+</html>
