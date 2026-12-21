@@ -54,6 +54,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 .btn-light:hover{background:#E6EEFF}
 .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
 .btn-ghost:hover{border-color:#fff}
+.btn-outline{background:transparent;color:var(--abyss);border-color:var(--abyss)}
+.btn-outline:hover{background:#E6EEFF}
 .link{font-weight:600;color:var(--signal-ink);text-underline-offset:4px}
 
 /* ---------- Hero ---------- */

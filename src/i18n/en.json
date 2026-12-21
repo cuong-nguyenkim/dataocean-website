@@ -290,6 +290,7 @@
  "t291": "Footer sections",
  "t292": ".",
  "t293": "White paper (in Vietnamese)",
+ "t294": "Read the white paper (Vietnamese)",
  "x_app_desc": "An enterprise data platform on an open lakehouse architecture with 9 functional layers: ingestion and integration, orchestration, a lakehouse on Apache Iceberg, data governance, MDM with Golden Records, AI and GenAI, analytics, security and observability. Compliant with Vietnamese data law by design.",
  "x_conseq": "Consequence: ",
  "x_copied": "Address copied.",
