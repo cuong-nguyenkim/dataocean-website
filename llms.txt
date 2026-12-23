@@ -19,6 +19,7 @@ In English: Data Ocean JSC (an IMIP company, Hanoi, Vietnam) builds the Data Oce
 ## Đối tác
 
 - Cognify (https://cognify.com.vn/): nền tảng học tập thích ứng và quản trị chuẩn đầu ra (OBE); đối tác triển khai và hợp tác nghiên cứu, phát triển của Data Ocean
+- BPECH (https://bpech.com/): đơn vị thiết kế, tích hợp và vận hành giải pháp an ninh mạng, dữ liệu, AI và hạ tầng số cho cơ quan nhà nước và doanh nghiệp lớn; đối tác của Data Ocean
 
 ## Trang
 
