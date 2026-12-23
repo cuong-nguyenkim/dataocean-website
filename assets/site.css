@@ -316,3 +316,23 @@ html:lang(ko) body{word-break:keep-all;line-height:1.75}
 html:lang(ja) .hero h1,html:lang(ko) .hero h1,html:lang(zh-Hans) .hero h1{line-height:1.3}
 html:lang(ja) .hero h1,html:lang(ko) .hero h1{font-size:clamp(1.8rem,2.9vw,2.35rem)}
 html:lang(ja) h1,html:lang(ja) h2{word-break:keep-all;overflow-wrap:anywhere}
+
+/* ---------- Nút chat nổi (Zalo, WhatsApp) ---------- */
+.fabchat{position:fixed;right:20px;bottom:20px;z-index:60;font-family:var(--body)}
+.fabchat summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:9px;background:var(--signal);color:#fff;font-weight:600;font-size:.95rem;line-height:1.2;padding:13px 19px 13px 16px;border-radius:99px;box-shadow:0 8px 24px rgba(10,29,77,.3)}
+.fabchat summary::-webkit-details-marker{display:none}
+.fabchat summary svg{width:20px;height:20px;flex:none}
+.fabchat summary:hover,.fabchat[open] summary{background:var(--abyss)}
+.fabchat summary:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--signal)}
+.fabchat-menu{position:absolute;right:0;bottom:calc(100% + 10px);min-width:216px;display:grid;gap:2px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(10,29,77,.2)}
+.fabchat-menu a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:9px;color:var(--ink);text-decoration:none;line-height:1.3}
+.fabchat-menu a:hover{background:#EEF3FC}
+.fabchat-menu i{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--abyss);color:#fff;font:700 .85rem/1 var(--body);font-style:normal}
+.fabchat-menu b{font-weight:600}
+.fabchat-menu span{display:block;font-weight:400;font-size:.82rem;color:var(--slate)}
+.chat-inline{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-deep);display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.93rem;color:#C9D5F2}
+.chat-inline span{margin-right:4px}
+.chat-inline a{color:#fff;font-weight:600;text-decoration:none;border:1.5px solid rgba(255,255,255,.45);border-radius:99px;padding:6px 14px}
+.chat-inline a:hover{border-color:#fff}
+@media (max-width:720px){.fabchat{right:14px;bottom:14px}}
+@media print{.fabchat{display:none !important}}

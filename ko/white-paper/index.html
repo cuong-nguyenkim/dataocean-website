@@ -28,7 +28,7 @@
 <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
 <link rel="preload" href="../../assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../assets/fonts/bevietnampro-regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../assets/site.css?v=06d91bef38">
+<link rel="stylesheet" href="../../assets/site.css?v=ad3ddf0cd7">
 <link rel="stylesheet" href="../../assets/white-paper.css?v=9b0e474606">
 <script type="application/ld+json">
 {
@@ -974,6 +974,13 @@
     <nav class="langs" aria-label="언어"><a href="../../white-paper/" lang="vi" hreflang="vi">Tiếng Việt</a><a href="../../en/white-paper/" lang="en" hreflang="en">English</a><a href="../../ja/white-paper/" lang="ja" hreflang="ja">日本語</a><a href="../../ko/white-paper/" lang="ko" hreflang="ko" aria-current="page">한국어</a><a href="../../zh/white-paper/" lang="zh-Hans" hreflang="zh-Hans">简体中文</a></nav>
   </div>
 </footer>
+<details class="fabchat">
+  <summary><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 20.5l1.6-5A8.4 8.4 0 1 1 21 11.5z"/></svg>채팅 상담</summary>
+  <div class="fabchat-menu">
+    <a href="https://zalo.me/0903432534" target="_blank" rel="noopener"><i aria-hidden="true">Z</i><b>Zalo<span>0903 432 534</span></b></a>
+    <a href="https://wa.me/84903432534" target="_blank" rel="noopener"><i aria-hidden="true">W</i><b>WhatsApp<span>+84 903 432 534</span></b></a>
+  </div>
+</details>
 <script>
 (function(){
   document.getElementById('year').textContent = new Date().getFullYear();
@@ -982,6 +989,11 @@
   if(toc) toc.addEventListener('click', function(e){
     if(e.target.tagName === 'A' && window.matchMedia('(max-width:1020px)').matches) toc.open = false;
   });
+  var chat = document.querySelector('.fabchat');
+  if(chat){
+    document.addEventListener('click', function(e){ if(chat.open && !chat.contains(e.target)) chat.open = false; });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') chat.open = false; });
+  }
   var lang = document.querySelector('.lang');
   if(lang){
     document.addEventListener('click', function(e){ if(lang.open && !lang.contains(e.target)) lang.open = false; });

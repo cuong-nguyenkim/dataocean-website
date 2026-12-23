@@ -34,5 +34,11 @@
     document.addEventListener('keydown', function(e){ if(e.key === 'Escape') lang.open = false; });
   }
 
+  var chat = document.querySelector('.fabchat');
+  if(chat){
+    document.addEventListener('click', function(e){ if(chat.open && !chat.contains(e.target)) chat.open = false; });
+    document.addEventListener('keydown', function(e){ if(e.key === 'Escape') chat.open = false; });
+  }
+
   document.getElementById('year').textContent = new Date().getFullYear();
 })();
