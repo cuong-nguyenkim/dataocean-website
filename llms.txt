@@ -21,6 +21,15 @@ In English: Data Ocean JSC (an IMIP company, Hanoi, Vietnam) builds the Data Oce
 - Cognify (https://cognify.com.vn/): nền tảng học tập thích ứng và quản trị chuẩn đầu ra (OBE); đối tác triển khai và hợp tác nghiên cứu, phát triển của Data Ocean
 - BPECH (https://bpech.com/): đơn vị thiết kế, tích hợp và vận hành giải pháp an ninh mạng, dữ liệu, AI và hạ tầng số cho cơ quan nhà nước và doanh nghiệp lớn; đối tác của Data Ocean
 
+## Công cụ miễn phí
+
+Hai công cụ trên trang Học Dữ Liệu (https://cdmp-train.web.app) do Công ty Cổ phần Data Ocean thực hiện, giao diện tiếng Việt:
+
+- Tự đánh giá mức trưởng thành dữ liệu của tổ chức, 10 câu hỏi, khoảng 5 phút: https://cdmp-train.web.app/danh-gia
+- Luyện thi chứng chỉ quản trị dữ liệu CDMP, làm thử 10 câu không cần đăng ký, hơn 700 câu song ngữ Việt, Anh có giải thích: https://cdmp-train.web.app/lam-thu
+
+CDMP® là nhãn hiệu của DAMA International. Trang luyện thi độc lập với DAMA International.
+
 ## Trang
 
 - [Trang chủ, tiếng Việt](https://dataocean.vn/): giới thiệu nền tảng, kiến trúc, tuân thủ, lộ trình, câu hỏi thường gặp

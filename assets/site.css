@@ -188,6 +188,13 @@ ul,ol{margin:0;padding:0;list-style:none}
 .faq summary{font-size:1.06rem;padding:18px 34px 18px 0}
 .faq summary::after{top:14px}
 .faq details p{padding:0 0 22px;color:#35405C;font-size:1rem}
+.tools{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.tools li{display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:30px 32px}
+.tools h3{font-size:1.24rem;color:var(--abyss)}
+.tools p{margin:12px 0 24px;color:#35405C;max-width:44ch}
+.tools .btn{margin-top:auto}
+.tools-note{margin-top:22px;font-size:.88rem;color:var(--slate)}
+@media (max-width:760px){.tools{grid-template-columns:1fr}.tools li{padding:24px 22px}}
 .about-en{margin-top:44px;padding-top:26px;border-top:1px solid var(--line-deep);max-width:920px;color:#C9D5F2;font-size:.97rem}
 .about-en b{color:#fff;font-weight:600}
 .partners{margin-top:44px;padding-top:26px;border-top:1px solid var(--line-deep);max-width:920px}
