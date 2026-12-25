@@ -301,6 +301,7 @@
  "t302": "Try 10 questions without signing up. The bank has more than 700 questions in Vietnamese and English, each with an explanation.",
  "t303": "Try 10 questions",
  "t304": "CDMP® is a trademark of DAMA International. The practice site is independent of DAMA International.",
+ "t305": "Self-assessment",
  "x_app_desc": "An enterprise data platform on an open lakehouse architecture with 9 functional layers: ingestion and integration, orchestration, a lakehouse on Apache Iceberg, data governance, MDM with Golden Records, AI and GenAI, analytics, security and observability. Compliant with Vietnamese data law by design.",
  "x_conseq": "Consequence: ",
  "x_copied": "Address copied.",
