@@ -14,7 +14,7 @@ In English: Data Ocean JSC (an IMIP company, Hanoi, Vietnam) builds the Data Oce
 - Phần mềm thương mại của Data Ocean: DataOcean MDM, DataOcean CMP, AI Chatbot và Copilot (ChatToData, ChatToDoc), Policy Pack (gói tuân thủ dữ liệu)
 - Năm điểm khác biệt: kiến trúc mở; hybrid và tuân thủ pháp lý Việt Nam từ thiết kế; dữ liệu thời gian thực; Golden Record qua MDM; chi phí cố định theo số domain dữ liệu
 - Lộ trình triển khai: 120 ngày, năm giai đoạn (đánh giá hiện trạng, thiết kế kiến trúc, POC, pilot, mở rộng)
-- Khung pháp lý bám theo: Luật Dữ liệu 60/2024/QH15, Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15, Luật An ninh mạng 116/2025/QH15, Quyết định 20/2025/QĐ-TTg, Quyết định 2439/QĐ-TTg
+- Khung pháp lý bám theo (cập nhật đến 25/12/2026): Luật Dữ liệu 60/2024/QH15, Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15, Luật An ninh mạng 116/2025/QH15, Luật An ninh dữ liệu 39/2026/QH16 (hiệu lực từ 01/7/2027), Luật Chuyển đổi số 148/2025/QH15, Luật Trí tuệ nhân tạo 134/2025/QH15, Luật Giao dịch điện tử 20/2023/QH15, Luật Lưu trữ 33/2024/QH15; các Nghị định 165/2025, 356/2025 (sửa đổi bởi 392/2026), 333/2026, 224/2026, 142/2026, 330/2026, 363/2026; Quyết định 20/2025/QĐ-TTg, Quyết định 2439/QĐ-TTg, Quyết định 1308/QĐ-TTg
 
 ## Đối tác
 
